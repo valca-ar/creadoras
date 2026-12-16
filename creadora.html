@@ -1,0 +1,2553 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" id="theme-color" content="#F7F6F4">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Creadoras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  
+  --bg:#F7F6F4;
+  --bg2:#F4EDE4;
+  --sup:#FFFFFF;
+  --sup2:#F6EFE6;
+  --linea:#EBE0D2;
+  --linea2:#DFD1BE;
+  --tx:#2A231D;
+  --tx2:#6B5E51;
+  --tx3:#9C8D7C;
+  --rosa:#7A7A7A;
+  --acento-rgb:122,122,122;
+  --tinte1:rgba(0,0,0,0); --tinte2:rgba(0,0,0,0);
+  --ok:#4F8C63;
+  --alerta:#C08A2E;
+  --no:#C0524C;
+  --grad:linear-gradient(135deg,#9A9A9A 0%,#7A7A7A 48%,#5E5E5E 100%);
+  --r:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--tx);
+  font-family:Manrope,-apple-system,system-ui,sans-serif;
+  font-size:15px;line-height:1.5;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(880px 400px at 10% -10%, var(--tinte1), transparent 62%),
+    radial-gradient(720px 360px at 95% 2%, var(--tinte2), transparent 60%);
+  background-attachment:fixed;
+}
+.wrap{max-width:460px;margin:0 auto;padding:0 18px 40px}
+
+h1{font-size:1.6rem;font-weight:800;line-height:1.15;margin:0 0 6px;letter-spacing:-.03em}
+h2{font-size:1.06rem;font-weight:700;margin:0 0 10px;letter-spacing:-.02em}
+.lead{color:var(--tx2);margin:0 0 22px;font-size:.94rem}
+.eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--rosa);margin:0 0 8px}
+small{color:var(--tx3);font-size:.8rem;line-height:1.45;display:block}
+
+
+.head{display:flex;align-items:center;gap:13px;padding:24px 0 20px}
+.head .av{
+  width:54px;height:54px;border-radius:50%;flex:0 0 auto;
+  background:var(--grad);display:grid;place-items:center;font-weight:800;font-size:1.05rem;color:#fff;
+  box-shadow:0 8px 18px -8px rgba(var(--acento-rgb),.6)
+}
+.head .hi{flex:1;min-width:0}
+.head .hi span{display:block;color:var(--tx3);font-size:.82rem}
+.head .hi b{display:block;font-size:1.2rem;font-weight:800;letter-spacing:-.03em}
+body.logo-grande .head .av{width:64px;height:64px;font-size:1.25rem}
+body.logo-grande .head .hi b{font-size:1.4rem}
+
+.segm{display:flex;gap:6px;margin:0 0 14px;background:var(--bg2);border:1px solid var(--linea);border-radius:13px;padding:4px}
+.segm button{flex:1;border:0;background:none;border-radius:10px;padding:9px 6px;font:inherit;font-size:.82rem;font-weight:700;color:var(--tx2);cursor:pointer}
+.segm button.on{background:var(--sup);color:var(--rosa);box-shadow:0 1px 3px rgba(42,35,29,.1)}
+.segm button small{display:block;font-size:.68rem;font-weight:600;color:var(--tx3)}
+.kitlista{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.kitlista div{display:flex;align-items:center;gap:11px;padding:11px 13px;border:1px solid var(--linea);border-radius:13px;background:var(--bg2)}
+.kitlista i{flex:0 0 30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800}
+.kitlista b{display:block;font-size:.9rem}
+.kitlista small{font-size:.74rem}
+
+
+.card{
+  background:var(--sup);border:1px solid var(--linea);border-radius:var(--r);
+  box-shadow:0 1px 2px rgba(42,35,29,.04);
+  padding:20px;margin-bottom:12px
+}
+.card.sutil{background:var(--bg2)}
+.glass{
+  background:rgba(255,255,255,.6);border:1px solid var(--linea2);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)
+}
+
+
+.hero{
+  background:var(--grad);color:#fff;border-radius:24px;padding:24px;margin-bottom:14px;
+  position:relative;overflow:hidden;box-shadow:0 16px 34px -16px rgba(var(--acento-rgb),.45)
+}
+.hero::after{
+  content:"";position:absolute;right:-52px;top:-52px;width:190px;height:190px;
+  border-radius:50%;background:rgba(255,255,255,.12)
+}
+.hero .lb{font-size:.78rem;color:rgba(255,255,255,.82);position:relative;z-index:1}
+.hero .big{
+  font-size:3.1rem;font-weight:800;line-height:1;margin:8px 0 4px;
+  letter-spacing:-.04em;position:relative;z-index:1
+}
+.hero .sub2{font-size:.9rem;color:rgba(255,255,255,.9);position:relative;z-index:1}
+.hero .badge{
+  display:inline-block;margin-top:14px;padding:6px 13px;border-radius:99px;
+  background:rgba(255,255,255,.22);color:#fff;font-size:.78rem;font-weight:700;position:relative;z-index:1
+}
+
+
+.hero.con-anillo{display:flex;align-items:center;gap:18px}
+.hero-anillo{flex:0 0 132px;position:relative;z-index:1;display:none}
+.hero.con-anillo .hero-anillo{display:block}
+.hero-tx{flex:1;min-width:0;position:relative;z-index:1}
+.hero.con-anillo .big{font-size:1.35rem!important;line-height:1.2;margin:0 0 6px}
+.hero.con-anillo .lb{display:none}
+#anillo-arco{transition:stroke-dashoffset .6s cubic-bezier(.4,0,.2,1)}
+#anillo text{font-family:Manrope,sans-serif}
+#anillo #anillo-num{letter-spacing:-2px}
+
+
+.card.meta{display:flex;align-items:center;gap:13px;padding:15px 17px}
+.ic-meta{flex:0 0 26px;height:26px;color:var(--rosa)}
+.ic-meta svg{width:100%;height:100%;display:block}
+.meta-tx{flex:1;min-width:0}
+.meta-tx b{display:block;font-size:.88rem;font-weight:700}
+.meta-tx small{margin-top:1px}
+.puntos{display:flex;gap:4px;flex:0 0 auto}
+.puntos i{width:9px;height:9px;border-radius:50%;background:var(--bg2);display:block}
+.puntos i.on{background:var(--rosa)}
+
+
+.accesos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+
+.accesos.dos{grid-template-columns:repeat(2,1fr)}
+.accesos.tres{grid-template-columns:repeat(3,1fr)}
+.accesos.cuatro{grid-template-columns:repeat(4,1fr)}
+.accesos.cinco{grid-template-columns:repeat(5,1fr);gap:7px}
+.accesos.cinco .acceso{padding:13px 2px 10px}
+.accesos.cinco .ic{width:21px;height:21px;margin-bottom:6px}
+.accesos.cinco span{font-size:.63rem;letter-spacing:-.02em}
+.acceso{
+  background:var(--sup);border:1px solid var(--linea);border-radius:18px;
+  box-shadow:0 1px 2px rgba(42,35,29,.04);
+  padding:15px 6px 12px;text-align:center;text-decoration:none;color:var(--tx);
+  display:block;transition:border-color .15s,transform .1s
+}
+.acceso:active{transform:scale(.96)}
+.acceso:hover{border-color:var(--linea2)}
+.acceso .ic{width:23px;height:23px;display:block;margin:0 auto 7px;color:var(--rosa)}
+.acceso span{font-size:.7rem;color:var(--tx2);font-weight:600}
+
+
+.fila{display:flex;align-items:center;gap:13px;padding:12px 0;border-top:1px solid var(--linea)}
+.fila:first-of-type{border-top:0;padding-top:0}
+.fila .cua{
+  flex:0 0 42px;height:42px;border-radius:13px;background:var(--sup2);
+  display:grid;place-items:center;color:var(--tx3)
+}
+.fila .cua svg{width:20px;height:20px;display:block}
+.fila.hecho .cua{background:rgba(79,140,99,.13);color:var(--ok)}
+.fila.activo .cua{background:var(--grad);color:#fff;box-shadow:0 6px 16px -6px rgba(var(--acento-rgb),.6)}
+.fila.activo .tx b{color:var(--rosa)}
+.fila.activo .tx small{color:var(--tx)}
+.fila.hecho .tx b{color:var(--ok)}
+.fila.pend .cua{opacity:.45}
+.fila.pend .tx small{color:var(--tx3)}
+.aca{display:inline-block;font-style:normal;font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--rosa);color:#fff;border-radius:99px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+.fila .tx{flex:1;min-width:0}
+.fila .tx b{display:block;font-size:.92rem;font-weight:700}
+.fila.pend .tx b{color:var(--tx3);font-weight:600}
+.fila .tx small{margin-top:1px}
+
+
+label{display:block;margin:0 0 15px}
+label .lb{display:block;font-size:.8rem;font-weight:600;margin-bottom:7px;color:var(--tx2)}
+label .hint{font-weight:400;color:var(--tx3)}
+input,select{
+  width:100%;padding:14px 15px;font:inherit;font-size:16px;color:var(--tx);
+  background:var(--bg2);border:1px solid var(--linea);border-radius:14px;outline:none;
+}
+input::placeholder{color:var(--tx3)}
+input:focus,select:focus{border-color:var(--rosa);background:var(--sup);box-shadow:0 0 0 3px rgba(var(--acento-rgb),.12)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--tx3) 50%),linear-gradient(135deg,var(--tx3) 50%,transparent 50%);background-position:calc(100% - 19px) 22px,calc(100% - 14px) 22px;background-size:5px 5px;background-repeat:no-repeat}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:var(--no);font-size:.76rem;margin-top:6px;display:none}
+label.malo input,label.malo select{border-color:var(--no)}
+label.malo .err{display:block}
+
+.check{display:flex;gap:12px;align-items:flex-start;margin:0 0 16px;cursor:pointer}
+.check input{width:21px;height:21px;flex:0 0 auto;margin-top:1px;accent-color:var(--rosa)}
+.check span{font-size:.85rem;line-height:1.5;color:var(--tx2)}
+
+
+.pasos-barra{display:flex;gap:6px;margin:0 0 16px}
+.pasos-barra i{flex:1;height:4px;border-radius:99px;background:var(--linea);display:block;transition:background .25s}
+.pasos-barra i.on{background:var(--rosa)}
+.par{display:grid;grid-template-columns:auto 1fr;gap:9px}
+.par .btn.sec{padding-left:22px;padding-right:22px}
+
+
+.btn{
+  display:block;width:100%;padding:16px;border:0;border-radius:15px;
+  background:var(--grad);color:#fff;font:inherit;font-weight:700;font-size:1rem;
+  cursor:pointer;text-align:center;text-decoration:none;letter-spacing:-.01em;
+  box-shadow:0 10px 22px -10px rgba(var(--acento-rgb),.55)
+}
+.btn:disabled{background:var(--sup2);color:var(--tx3);box-shadow:none;cursor:default}
+.btn.sec{background:var(--sup2);color:var(--tx);box-shadow:none;border:1px solid var(--linea)}
+
+
+dialog.pop{
+  border:0;border-radius:20px;padding:0;max-width:400px;width:calc(100% - 36px);
+  background:var(--sup);color:var(--tx);box-shadow:0 24px 60px -18px rgba(42,35,29,.4)
+}
+dialog.pop::backdrop{background:rgba(42,35,29,.45)}
+.pop .cuerpo{padding:24px}
+.pop h2{margin:0 0 4px;font-size:1.35rem;letter-spacing:-.03em}
+.pop .cuando{
+  display:flex;align-items:baseline;gap:8px;margin:14px 0 16px;padding:14px 16px;
+  border-radius:14px;background:var(--bg2);border:1px solid var(--linea)
+}
+.pop .cuando b{font-size:1.05rem}
+.pop .cuando span{color:var(--tx2);font-size:.92rem}
+.pop ul{margin:0 0 16px;padding-left:18px;color:var(--tx2);font-size:.94rem;line-height:1.6}
+.pop ul li{margin-bottom:5px}
+.pop .nota{font-size:.85rem;color:var(--tx3);margin:0 0 18px;line-height:1.5}
+.pop .cerrar{margin-top:9px}
+
+
+.r2-fotos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 6px}
+.r2-slot{aspect-ratio:1;border:2px dashed var(--linea);border-radius:14px;display:grid;place-items:center;cursor:pointer;overflow:hidden;color:var(--tx2);font-size:.85rem;text-align:center;padding:6px}
+.r2-slot img{width:100%;height:100%;object-fit:cover}
+.r2-slot{position:relative}
+.r2-slot input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}   
+.r2-err{color:#b3412f;font-size:.88rem;margin:8px 0 0}
+
+.lz-req{border:2px solid #EF4A65;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:.92rem;line-height:1.45}
+.lz-haces{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}
+.lz-haces div{background:var(--sup2);border-radius:10px;padding:9px 10px;font-size:.85rem;line-height:1.35}
+.lz-gana{background:#0B3F46;color:#fff;border-radius:14px;padding:12px 14px;font-size:.92rem;line-height:1.4;margin-bottom:12px}
+.lz-q{margin:14px 0 6px;font-weight:700}
+.lz-ops{display:flex;flex-direction:column;gap:6px}
+.lz-ops label{display:flex;align-items:center;gap:10px;margin:0;border:1px solid var(--linea);border-radius:12px;padding:10px 12px;font-size:.92rem;line-height:1.3;cursor:pointer}
+.lz-ops label:has(input:checked){border-color:var(--rosa);box-shadow:inset 0 0 0 1px var(--rosa)}
+.lz-ops input[type=radio],.lz-sec input[type=checkbox],.lz-dia input[type=checkbox]{flex:0 0 20px;width:20px;height:20px;padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;accent-color:var(--rosa)}
+.lz-sec input[type=checkbox],.lz-dia input[type=checkbox]{margin-top:2px}
+.lz-sec{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;line-height:1.4;margin:14px 0 4px;color:var(--tx2)}
+.lz-secreto{background:#FDE7EB;color:#8E1D31;border-radius:12px;padding:10px 12px;font-size:.85rem;line-height:1.4;margin-top:12px}
+.lz-dia{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--linea);font-size:.9rem;line-height:1.4}
+.lz-dia input{margin-top:3px;width:20px;height:20px;flex-shrink:0}
+.lz-dia.hecho span{color:var(--tx3)}
+.lz-ent{border-top:1px solid var(--linea);padding:12px 0 4px}
+.lz-ent input[type=url]{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--linea);border-radius:10px;font:inherit;margin:6px 0}
+.lz-broll ol{margin:8px 0 0;padding-left:20px;font-size:.88rem;line-height:1.5}
+
+
+.tonos{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:6px}
+.tono{cursor:pointer;text-align:center}
+.tono input{display:none}
+.tono .sw{
+  aspect-ratio:1;border-radius:50%;border:2px solid var(--linea);display:block;
+  position:relative;transition:transform .13s,border-color .13s
+}
+.tono input:checked + .sw{border-color:var(--rosa);transform:scale(1.09);box-shadow:0 0 0 3px rgba(var(--acento-rgb),.2)}
+.tono .sw.txt{display:grid;place-items:center;background:var(--bg2);font-weight:800;color:var(--tx2);font-size:.95rem}
+.tono input:checked + .sw::after{
+  content:"✓";position:absolute;inset:0;display:grid;place-items:center;
+  color:#fff;font-size:1.05rem;font-weight:800;text-shadow:0 1px 4px rgba(0,0,0,.6)
+}
+.tono .nm{font-size:.64rem;color:var(--tx3);margin-top:6px;display:block;line-height:1.2}
+.tono.off{opacity:.28;pointer-events:none}
+
+
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cifras div{background:var(--bg2);border-radius:14px;padding:13px 10px;text-align:center}
+.cifras b{display:block;font-size:1.3rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cifras span{display:block;font-size:.68rem;color:var(--tx3);font-weight:600;margin-top:3px}
+
+
+.bono{padding:14px 0;border-top:1px solid var(--linea)}
+.bono:first-of-type{border-top:0;padding-top:0}
+.bono-cab{display:flex;align-items:baseline;gap:10px;margin-bottom:3px}
+.bono-cab b{font-size:.95rem;font-weight:700}
+.bono-cab span{margin-left:auto;font-size:.95rem;font-weight:800;color:var(--rosa);white-space:nowrap}
+.progreso{height:6px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:9px}
+.progreso i{display:block;height:100%;border-radius:99px;background:var(--grad);width:0;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.bono.ganado .bono-cab span{color:var(--ok)}
+.bono.ganado .progreso i{background:var(--ok)}
+
+.rk-fila{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--linea);font-size:.9rem}
+.rk-fila:first-child{border-top:0}
+.rk-fila .rk-n{width:26px;font-weight:800;color:var(--sub,#888)}
+.rk-fila .rk-ig{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-fila .rk-v{font-weight:700;white-space:nowrap}
+.rk-fila .rk-p{font-size:.75rem;font-weight:800;color:var(--rosa);white-space:nowrap}
+.rk-fila.vos{background:rgba(0,0,0,.04);border-radius:8px;padding-left:6px;padding-right:6px}
+.rk-fila.vos .rk-ig{font-weight:800}
+
+
+.codigo{
+  border:1.5px dashed var(--linea2);border-radius:16px;padding:18px;text-align:center;
+  background:var(--bg2);cursor:pointer;user-select:none
+}
+.codigo b{
+  display:block;font-size:1.7rem;font-weight:800;letter-spacing:.05em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent
+}
+.codigo span{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3);margin-top:8px}
+.codigo.ok{border-color:var(--ok)} .codigo.ok span{color:var(--ok)}
+
+
+.link{
+  display:flex;align-items:center;gap:12px;margin-top:11px;padding:12px 14px;
+  border:1px solid var(--linea);border-radius:14px;background:var(--sup)
+}
+.link-tx{flex:1;min-width:0}
+.link-tx b{display:block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3)}
+.link-tx span{
+  display:block;font-size:.82rem;color:var(--tx2);margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.link-btn{
+  flex:0 0 auto;border:1px solid var(--linea);background:var(--bg2);color:var(--rosa);
+  border-radius:11px;padding:9px 14px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer
+}
+.link-btn:hover{background:var(--rosa);color:#fff;border-color:var(--rosa)}
+.link-btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+
+
+.chip{
+  display:inline-block;padding:6px 13px;border-radius:99px;font-size:.72rem;font-weight:700;
+  letter-spacing:.05em;text-transform:uppercase;background:rgba(var(--acento-rgb),.12);color:var(--rosa)
+}
+.oculto{display:none!important}
+.centro{text-align:center}
+.spinner{
+  width:26px;height:26px;border:2.5px solid var(--sup2);border-top-color:var(--rosa);
+  border-radius:50%;animation:g .7s linear infinite;margin:70px auto
+}
+@keyframes g{to{transform:rotate(360deg)}}
+ul.limpia{margin:0;padding-left:1.05rem}
+#cy-cuerpo ul.limpia{list-style:none;padding-left:0}
+.cy-banner{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 14px;padding:13px 15px;border:0;border-radius:16px;background:#111;color:#fff;font:inherit;text-align:left;cursor:pointer}
+.cy-banner b{font-size:.9rem;line-height:1.35}
+
+.in-banner{background:var(--rosa)}
+.in-filtros{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.in-filtros button{border:1px solid var(--sup2);background:#fff;border-radius:99px;padding:8px 13px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;color:inherit}
+.in-filtros button.on{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.in-card{padding:0;overflow:hidden}
+.in-vid{position:relative;display:block;background:#111;aspect-ratio:4/5;width:100%;overflow:hidden;color:#fff;text-decoration:none}
+.in-vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.in-vid .play{position:absolute;inset:auto 12px 12px 12px;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:14px;background:rgba(0,0,0,.72);font-weight:700;font-size:.92rem}
+.in-cuerpo{padding:14px 16px 16px}
+.in-cifras{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
+.in-cifras span{background:rgba(var(--acento-rgb),.1);color:var(--rosa);border-radius:99px;padding:4px 10px;font-size:.75rem;font-weight:700}
+.in-cuerpo .gancho{font-size:1rem;font-weight:700;margin:0 0 8px}
+.in-cuerpo p{margin:0 0 8px;font-size:.9rem;line-height:1.5}
+.in-guion{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--linea)}
+.in-guion h4{margin:0 0 8px;font-size:.95rem}
+.in-angs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.in-angs button{border:1px solid var(--sup2);background:#fff;border-radius:99px;padding:7px 12px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;color:inherit}
+.in-angs button.on{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.in-guion .ej-filas{display:grid;gap:10px}
+.in-guion .ej-f small{display:block;font-size:.8rem;line-height:1.4;opacity:.8}.cy-banner span{margin-left:auto;font-weight:700;white-space:nowrap;font-size:.85rem}
+ul.limpia li{margin-bottom:.5rem;font-size:.88rem;color:var(--tx2)}
+.brief h3{font-size:.96rem;font-weight:700;margin:1.5rem 0 .5rem;color:var(--tx)}
+.brief h3:first-child{margin-top:0}
+.brief p{font-size:.88rem;color:var(--tx2);margin:0 0 .7rem}
+.no{color:var(--no);font-weight:700}
+.si{color:var(--ok);font-weight:700}
+.ref{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--linea);text-decoration:none;color:inherit}
+.ref:first-child{border-top:0}
+.ref .play{flex:0 0 38px;height:38px;border-radius:12px;background:var(--sup2);display:grid;place-items:center;color:var(--rosa)}
+.ref b{display:block;font-size:.86rem;font-weight:700}
+.ref small{font-size:.74rem}
+.nivel{display:flex;align-items:center;gap:13px}
+.nivel .n{
+  width:46px;height:46px;border-radius:15px;background:var(--grad);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:1.15rem
+}
+
+#demonav{
+  position:fixed;left:0;right:0;bottom:0;z-index:99;
+  background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(16px);border-top:1px solid var(--linea2);
+  padding:9px 10px calc(9px + env(safe-area-inset-bottom));
+  display:flex;gap:6px;overflow-x:auto;justify-content:flex-start
+}
+#demonav button{
+  flex:0 0 auto;background:var(--sup2);color:var(--tx2);border:1px solid var(--linea);
+  border-radius:9px;padding:8px 12px;font:inherit;font-size:.72rem;font-weight:700;cursor:pointer;white-space:nowrap
+}
+#demonav button:hover{background:var(--rosa);color:#fff;border-color:var(--rosa)}
+#demonav .lbl{color:var(--tx3);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;align-self:center;padding:0 6px}
+body.condemo .wrap{padding-bottom:84px}
+.refs{display:flex;flex-direction:column;gap:8px}
+.kit-h{margin-top:22px;padding-top:16px;border-top:2px solid var(--linea)}
+.logo-bar{display:flex;justify-content:center;padding:6px 0 14px}.logo-bar img{height:30px;width:auto}
+.angulos{display:flex;flex-direction:column;gap:10px;margin:10px 0 6px}
+.angulo{background:var(--sup2,rgba(0,0,0,.035));border:1px solid var(--linea);border-radius:14px;padding:12px 14px}
+.angulo>b{display:block;font-size:.9rem;margin-bottom:6px;color:var(--rosa)}
+.angulo .l{display:grid;grid-template-columns:22px 70px 1fr;gap:6px;align-items:start;font-size:.84rem;line-height:1.35;color:var(--tx);padding:3px 0}
+.angulo .l span{font-size:.95rem;line-height:1.2}
+.angulo .l i{font-style:normal;font-weight:700;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--tx3);padding-top:2px}
+.demo-kits{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;font-size:.78rem;color:var(--tx3)}
+.demo-kits button{border:1px solid var(--linea);background:var(--bg,#fff);border-radius:999px;padding:6px 12px;font:inherit;font-weight:600;color:var(--tx);cursor:pointer}
+.demo-kits button.on{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.principio{background:var(--sup2,rgba(0,0,0,.035));border-left:3px solid var(--rosa);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.principio h3{margin-top:0}
+.pasos-cima li{line-height:1.5}
+details.ej{border:1px solid var(--linea);border-radius:14px;padding:10px 13px;margin:0 0 10px;background:var(--sup)}
+details.ej summary{cursor:pointer;font-size:.9rem;color:var(--tx)}
+.ej-filas{margin-top:10px;display:flex;flex-direction:column;gap:9px}
+.ej-f{border-left:3px solid var(--rosa);padding:2px 0 2px 10px}
+.ej-f i{display:block;font-style:normal;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rosa);margin-bottom:2px}
+.ej-f b{display:block;font-weight:600;color:var(--tx);font-size:.9rem;line-height:1.45}
+.ej-f small{margin-top:2px}
+.gpt-prompt{width:100%;box-sizing:border-box;font:inherit;font-size:.78rem;line-height:1.45;color:var(--tx2);background:var(--sup2);border:1px solid var(--linea);border-radius:12px;padding:11px 12px;resize:vertical}
+.gpt-btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.gpt-btns .btn{flex:1;min-width:140px;text-align:center;text-decoration:none}
+.g-nuevo{font-style:normal;font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tx3);background:var(--bg,#fff);border:1px solid var(--linea);border-radius:999px;padding:2px 7px;margin-left:4px;vertical-align:middle}
+.brief ul:not(.limpia){margin:6px 0 6px 18px}
+.row.calle-nro{grid-template-columns:1fr 110px}
+#kit2-estado .kit2-fix{margin:0 0 14px}
+.kit2-fix{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--rosa);background:var(--sup2,rgba(0,0,0,.035));font-size:.88rem;line-height:1.4}
+.kit2-ops{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.kit2-ops button{display:flex;align-items:center;gap:6px;border:1px solid var(--linea);background:var(--bg,#fff);border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;color:var(--tx);cursor:pointer}
+.kit2-ops button i{width:10px;height:10px;border-radius:50%}
+.kit2-fix small{color:var(--tx3)}
+.chk-lista{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.chk-it{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--linea);border-radius:12px;background:var(--sup2,rgba(0,0,0,.035));font-size:.86rem;line-height:1.4;cursor:pointer}
+.chk-it input{width:18px;height:18px;margin-top:1px;accent-color:var(--rosa)}
+.chk-it:has(input:checked){opacity:.6}
+.chk-it:has(input:checked) span{text-decoration:line-through}
+.chk-res{font-size:.86rem;color:var(--tx3)}
+.chk-res.listo{color:var(--tx);background:var(--sup2,rgba(0,0,0,.035));border-radius:12px;padding:10px 12px}
+.btn.bloq{opacity:.45}
+.chk-link{display:block;margin:-6px 0 14px;font-size:.84rem;font-weight:600;color:var(--rosa);cursor:pointer}
+.g-trad{margin-top:6px;font-size:.76rem;color:var(--tx3)}
+.g-trad summary{cursor:pointer;font-weight:600;color:var(--rosa)}
+.g-trad p{margin:6px 0 0;line-height:1.4;color:var(--tx)}
+.g-guion{margin:6px 0 0;padding-left:18px;color:var(--tx);line-height:1.45}
+.g-guion li{margin:4px 0}
+.nota-pantalla{font-size:.84rem;background:var(--sup2,rgba(0,0,0,.035));border-radius:10px;padding:9px 12px}
+.g-ref{display:flex;align-items:center;gap:10px;margin-top:10px;padding:9px 11px;border-radius:12px;background:var(--bg,#fff);border:1px solid var(--linea);text-decoration:none;color:var(--tx)}
+.g-ref .play{flex:0 0 30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--rosa);color:#fff;font-size:.8rem}
+.g-ref b{display:block;font-size:.82rem}
+.g-ref small{display:block;font-size:.74rem;color:var(--tx3);line-height:1.3}
+.guion .angulo{border-left:3px solid var(--rosa)}
+.guion .angulo>b{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+.guion .nota{display:block;margin-top:6px;font-size:.74rem;line-height:1.35;color:var(--tx3)}
+.guion-nota{font-size:.84rem;background:var(--sup2,rgba(0,0,0,.035));border-radius:10px;padding:10px 12px}
+.fotos3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}.fotos3 figure{margin:0}.fotos3 img{width:100%;aspect-ratio:1.22;object-fit:cover;border-radius:12px;display:block}.fotos3 figcaption{margin-top:6px;font-size:.72rem;line-height:1.3;color:var(--tx2,#6b6b6b)}.fotos3 figcaption b{display:block;color:var(--tx);font-size:.74rem}@media(max-width:420px){.fotos3{grid-template-columns:1fr 1fr 1fr;gap:6px}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="logo-bar oculto" id="logo-bar"></div>
+  <div class="head">
+    <div class="av" id="av"></div>
+    <div class="hi">
+      <span id="saludo">Hola</span>
+      <b id="quien">Creadoras</b>
+    </div>
+  </div>
+
+  
+  <section id="v-load">
+    <div class="spinner"></div>
+    <p class="centro"><small>Un segundo…</small></p>
+  </section>
+
+  
+  <section id="v-error" class="oculto">
+    <div class="card">
+      <h2>Entrá a tu app</h2>
+      <small style="margin-bottom:14px">No hay usuario ni contraseña: entrás con tu @ de Instagram y el celular con el que aplicaste, y te llevamos a tu link personal.</small>
+      <label><span class="lb">Tu @ de Instagram</span><input id="en-ig" autocapitalize="none" autocomplete="off" placeholder="@tuusuario"></label>
+      <label><span class="lb">Tu celular</span><input id="en-tel" inputmode="tel" placeholder="11 2345 6789"></label>
+      <span class="err" id="en-err"></span>
+      <button class="btn" id="btn-entrar">Entrar</button>
+      <small style="margin-top:12px">Si aplicaste y todavía no te aprobamos, no vas a poder entrar: te avisamos por mensaje cuando estés adentro.</small>
+      <small style="margin-top:8px">¿Algo no funciona? <a id="soporte-entrar" href="#" target="_blank" rel="noopener">Escribile al soporte de la app</a>.</small>
+    </div>
+  </section>
+
+  
+  <section id="v-ficha" class="oculto">
+    <div class="hero" id="hero-bienvenida">
+      <div class="lb">Buenas noticias</div>
+      <div class="big" style="font-size:1.9rem">¡Entraste<br>al equipo!</div>
+      <div class="sub2">Revisamos tu perfil y nos encantó.</div>
+      <span class="badge" id="hero-paso">Paso 1 de 3</span>
+    </div>
+
+    <div class="pasos-barra" id="pasos-barra">
+      <i class="on"></i><i></i><i></i>
+    </div>
+    <h1 id="paso-tit">Tus datos</h1>
+    <p class="lead" id="paso-sub">Empezamos por lo básico.</p>
+
+    <form id="form-ficha" novalidate>
+      <div class="paso" data-paso="1">
+      <div class="card">
+        <label>
+          <span class="lb">Nombre y apellido</span>
+          <input name="nombre" autocomplete="name" required>
+          <span class="err">Completá tu nombre</span>
+        </label>
+        <div class="row">
+          <label>
+            <span class="lb">DNI</span>
+            <input name="dni" inputmode="numeric" required>
+            <span class="err">Falta el DNI</span>
+          </label>
+          <label>
+            <span class="lb">Nacimiento</span>
+            <input name="nacimiento" type="date" required>
+            <span class="err">Falta la fecha</span>
+          </label>
+        </div>
+        <label>
+          <span class="lb">WhatsApp <span class="hint">con código de área</span></span>
+          <input name="tel" inputmode="tel" placeholder="11 5555 5555" required>
+          <span class="err">Falta tu WhatsApp</span>
+        </label>
+        <label style="margin-bottom:0">
+          <span class="lb">Email</span>
+          <input name="email" type="email" autocomplete="email" required>
+          <span class="err">Revisá el email</span>
+        </label>
+      </div>
+      <button class="btn" type="button" data-ir="2">Seguir</button>
+      </div>
+
+      <div class="paso oculto" data-paso="2">
+      <div class="card">
+        <div class="row calle-nro">
+          <label>
+            <span class="lb">Calle</span>
+            <input name="calle" autocomplete="address-line1" placeholder="Almirante Brown" required>
+            <span class="err">Falta la calle</span>
+          </label>
+          <label>
+            <span class="lb">Número</span>
+            <input name="numero" inputmode="numeric" placeholder="1424 o S/N" required>
+            <span class="err">Falta el número</span>
+          </label>
+        </div>
+        <div class="row">
+          <label>
+            <span class="lb">Piso / depto <span class="hint">opcional</span></span>
+            <input name="piso">
+          </label>
+          <label>
+            <span class="lb">Código postal</span>
+            <input name="cp" inputmode="numeric" required>
+            <span class="err">Falta el CP</span>
+          </label>
+        </div>
+        <div class="row">
+          <label>
+            <span class="lb">Localidad</span>
+            <input name="localidad" required>
+            <span class="err">Falta la localidad</span>
+          </label>
+          <label>
+            <span class="lb">Provincia</span>
+            <select name="provincia" required><option value="">Elegí…</option></select>
+            <span class="err">Elegí una</span>
+          </label>
+        </div>
+        <label style="margin-bottom:0">
+          <span class="lb">Referencia <span class="hint">opcional</span></span>
+          <input name="referencia" placeholder="Portón negro, timbre 3B">
+        </label>
+      </div>
+      <div class="par">
+        <button class="btn sec" type="button" data-ir="1">Atrás</button>
+        <button class="btn" type="button" data-ir="3">Seguir</button>
+      </div>
+      </div>
+
+      <div class="paso oculto" data-paso="3">
+      <div class="card" id="card-tonos">
+        <small style="margin-bottom:14px" id="kit-nota"></small>
+        <div class="tonos" id="tonos"></div>
+        <span class="err" id="err-tonos">Elegí exactamente dos</span>
+      </div>
+      
+      <div class="card oculto" id="card-kits">
+        <h2 id="kits-tit">Tu kit</h2>
+        <small id="kits-nota"></small>
+        <div class="kitlista" id="kits-lista"></div>
+      </div>
+
+      <div class="card sutil">
+        <label class="check">
+          <input type="checkbox" name="terminos" required>
+          <span id="terminos-txt"></span>
+        </label>
+        <span class="err" id="err-terminos" style="margin-top:-8px">Necesitamos tu confirmación</span>
+        <div class="par">
+          <button class="btn sec" type="button" data-ir="2">Atrás</button>
+          <button class="btn" type="submit" id="btn-ficha">Listo, mandá mi kit</button>
+        </div>
+      </div>
+      </div>
+    </form>
+  </section>
+
+  
+  <section id="v-brief" class="oculto">
+    <p class="eyebrow">Paso 2 de 2</p>
+    <h1>Cómo hacemos el video</h1>
+    <p class="lead">Cinco minutos de lectura. Es la diferencia entre un video que funciona y uno que no.</p>
+    <div class="demo-kits oculto" id="demo-kits"></div>
+    <div class="card brief" id="brief-cuerpo"></div>
+    <button class="cy-banner in-banner oculto" id="in-banner2">💡 <b>Inspiración: videos virales que vendieron millones. Copiá la idea.</b><span>Ver →</span></button>
+    <div class="card sutil">
+      <label class="check">
+        <input type="checkbox" id="chk-brief">
+        <span>Lo leí y entiendo lo que tengo que hacer.</span>
+      </label>
+      <button class="btn" id="btn-brief" disabled>Confirmar y activar mi envío</button>
+      <small style="margin-top:12px;text-align:center">Recién cuando confirmes entrás en la lista de envíos.</small>
+    </div>
+  </section>
+
+  
+  <section id="v-cyber" class="oculto">
+    <p class="eyebrow" id="cy-fechas">Cyber Monday</p>
+    <h1 id="cy-tit">Cyber Monday</h1>
+    <p class="lead" id="cy-intro"></p>
+    <div class="card brief" id="cy-cuerpo"></div>
+    <button class="btn sec" id="cy-volver">Volver</button>
+  </section>
+
+  
+  <section id="v-inspi" class="oculto">
+    <p class="eyebrow">Inspiración</p>
+    <h1 id="in-tit">Videos que vendieron millones</h1>
+    <p class="lead" id="in-intro"></p>
+    <div class="in-filtros" id="in-filtros"></div>
+    <div id="in-lista"></div>
+    <button class="btn sec" id="in-volver">Volver</button>
+  </section>
+
+  
+  <section id="v-estado" class="oculto">
+    <button class="cy-banner oculto" id="lz-banner">👣 <b>Valca Talones: buscamos 30 creadoras. $50.000 fijos + 15%.</b><span>Postulate →</span></button>
+    <button class="cy-banner in-banner oculto" id="in-banner">💡 <b>Inspiración: videos virales que vendieron millones. Copiá la idea.</b><span>Ver →</span></button>
+
+    <div class="hero" id="hero">
+      <div class="hero-anillo" id="hero-anillo">
+        <svg width="132" height="132" viewBox="0 0 132 132" id="anillo">
+          <circle cx="66" cy="66" r="55" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="11"></circle>
+          <circle id="anillo-arco" cx="66" cy="66" r="55" fill="none" stroke="#fff" stroke-width="11"
+                  stroke-linecap="round" stroke-dasharray="345.6" stroke-dashoffset="345.6"
+                  transform="rotate(-90 66 66)"></circle>
+          <text id="anillo-num" x="66" y="70" text-anchor="middle" font-size="46" font-weight="800" fill="#fff">—</text>
+          <text id="anillo-de" x="66" y="90" text-anchor="middle" font-size="11.5" font-weight="600" fill="rgba(255,255,255,.85)"></text>
+        </svg>
+      </div>
+      <div class="hero-tx">
+        <div class="lb" id="hero-lb">Tu estado</div>
+        <div class="big" id="hero-big">—</div>
+        <div class="sub2" id="hero-sub">—</div>
+        <span class="badge" id="hero-badge">En curso</span>
+      </div>
+    </div>
+
+    
+    <div class="card meta" id="bloque-meta">
+      <span class="ic-meta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.4 1.3 6.4L12 17l-5.6 3.2 1.3-6.4L2.9 9.4l6.4-.7z"/></svg>
+      </span>
+      <div class="meta-tx">
+        <b id="meta-tit">—</b>
+        <small id="meta-sub">—</small>
+      </div>
+      <span class="puntos" id="meta-puntos"></span>
+    </div>
+
+    <div class="accesos">
+      <a class="acceso" id="a-brief"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"/><path d="M6.5 6H5.5A1.5 1.5 0 0 0 4 7.5v12A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-12A1.5 1.5 0 0 0 18.5 6h-1"/><path d="M8.5 12h7M8.5 16h4.5"/></svg><span>Briefing</span></a>
+      <a class="acceso" id="a-grupo" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17a8 8 0 1 0-5.3-2L3 21l5.4-1.6A8 8 0 0 0 9 17z"/><circle cx="9" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="12.5" cy="12" r=".9" fill="currentColor" stroke="none"/></svg><span>Comunidad</span></a>
+      <a class="acceso" id="a-llamada"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 11l5-2.6v7.2l-5-2.6z"/></svg><span>Llamada</span></a>
+      <a class="acceso" id="a-bonos"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.4 1.3 6.4L12 17l-5.6 3.2 1.3-6.4L2.9 9.4l6.4-.7z"/></svg><span>Bonos</span></a>
+      <a class="acceso" id="a-codigo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5h16V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><rect x="2.8" y="7" width="18.4" height="3.5" rx="1.2"/><path d="M12 7v13.5"/><path d="M12 7c-2 0-3.4-.8-3.4-2.1S9.9 3.2 12 7zM12 7c2 0 3.4-.8 3.4-2.1S14.1 3.2 12 7z"/></svg><span>Código</span></a>
+      <a class="acceso" id="a-talones" style="display:none"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16v4M17 18h4"/></svg><span>Talones</span></a>
+    </div>
+
+    
+    <div class="card" id="bloque-llego">
+      <div id="seg-envio" class="oculto" style="margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--acento-suave,#f3f1ee)">
+        <small style="display:block;opacity:.75">Tu envío · <span id="seg-correo"></span> · <span id="seg-tipo"></span></small>
+        <b id="seg-codigo" style="display:block;font-size:1.05rem;letter-spacing:.02em;margin:2px 0 4px"></b>
+        <small id="seg-nota" style="display:block;margin:0 0 8px;line-height:1.45"></small>
+        <a class="btn sec" id="seg-link" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Seguir mi envío</a>
+      </div>
+      <h2>¿Ya te llegó el kit?</h2>
+      <small style="margin-bottom:14px" id="llego-txt">Tocá acá cuando lo tengas en la mano. Ahí arrancan tus días — no antes, así el correo no te come el plazo.</small>
+      <button class="btn" id="btn-llego">Sí, ya me llegó</button>
+    </div>
+
+    
+    <div class="card oculto" id="bloque-collab">
+      <h2 id="collab-tit">¿Ya aceptaste la collab?</h2>
+      <small style="margin-bottom:14px" id="collab-txt">En Instagram: Notificaciones → «te invitó a colaborar» → Aceptar. Cuando lo hagas, tocá acá y lo verificamos al toque.</small>
+      <button class="btn" id="btn-collab">Ya la acepté</button>
+    </div>
+
+    
+    <div class="card oculto" id="bloque-lanz"></div>
+
+    
+    <div class="card oculto" id="bloque-ronda2"></div>
+
+    <div id="kit2-estado"></div>
+
+    <div class="card" id="bloque-recorrido">
+      <h2>Tu recorrido</h2>
+      <div id="pasos"></div>
+    </div>
+
+    <div class="card" id="bloque-subir">
+      <h2 id="subir-tit">Entregá tu contenido</h2>
+      <small style="margin-bottom:14px" id="subir-txt"></small>
+      <a class="chk-link" id="a-chk">✅ Antes de entregar, repasá tu checklist →</a>
+      
+      <div class="segm oculto" id="segm-videos">
+        <button type="button" data-n="1" class="on">Video 1<small id="segm-k1"></small></button>
+        <button type="button" data-n="2">Video 2<small id="segm-k2"></small></button>
+      </div>
+      <label id="lab-drive">
+        <span class="lb">Link de tu carpeta compartida</span>
+        <input id="in-drive" inputmode="url" placeholder="Link de Drive, iCloud, WeTransfer…">
+        <span class="err" id="err-drive">Pegá el link de la carpeta compartida (Drive, iCloud, WeTransfer, Dropbox). No sirve un link de Instagram o TikTok.</span>
+      </label>
+      
+      <label class="oculto" id="lab-ig">
+        <span class="lb">Link de tu reel en Instagram</span>
+        <input id="in-ig" inputmode="url" placeholder="instagram.com/reel/...">
+        <span class="err" id="err-ig">Pegá el link del reel (instagram.com/reel/...)</span>
+      </label>
+      <label class="oculto" id="lab-tt">
+        <span class="lb">Link de tu TikTok</span>
+        <input id="in-tt" inputmode="url" placeholder="tiktok.com/@tuusuario/video/...">
+        <span class="err" id="err-tt">Pegá el link de tu TikTok (tiktok.com/...)</span>
+      </label>
+      <button class="btn" id="btn-drive">Entregar</button>
+    </div>
+
+    
+    <div class="card oculto" id="bloque-extras"></div>
+
+    
+    <div class="card" id="bloque-rendimiento">
+      <h2>Tu collab</h2>
+      <div class="cifras">
+        <div><b id="r-views">—</b><span>views</span></div>
+        <div><b id="r-ventas">—</b><span>ventas</span></div>
+        <div><b id="r-comision">—</b><span>tu comisión</span></div>
+      </div>
+      <small id="r-nota" style="margin-top:12px"></small>
+    </div>
+
+    <div class="card" id="bloque-tiktok">
+      <h2>Subilo también a TikTok</h2>
+      <small style="margin-bottom:14px" id="tt-intro">El mismo video, en tu cuenta de TikTok. <b style="color:var(--tx)">Esas views se suman a las del reel</b> para el bono viral y el podio. Pegá el link cuando lo subas.</small>
+      <div id="tt-hecho" class="oculto" style="margin-bottom:10px"><small>Tu TikTok: <a id="tt-link" target="_blank" rel="noopener" style="color:var(--tx)">ver</a> · <b id="tt-views">—</b> views</small></div>
+      <label>
+        <span class="lb">Link de tu TikTok</span>
+        <input id="in-tiktok" inputmode="url" placeholder="tiktok.com/@tuusuario/video/...">
+        <span class="err" id="err-tiktok">Pegá un link de TikTok válido</span>
+      </label>
+      <button class="btn" id="btn-tiktok">Sumar mis views</button>
+    </div>
+
+    
+    <div class="card" id="bloque-bonos">
+      <h2>Tus bonos</h2>
+      <small style="margin-bottom:14px" id="bonos-intro">Además del kit, hay plata en juego todos los meses. Y no es una sola: cuando terminás una collab podés pedir otro kit y hacer <b style="color:var(--tx)">+1</b>. Las views y los bonos se van sumando.</small>
+
+      <div class="bono" id="bono-viral">
+        <div class="bono-cab">
+          <b>Bono viral</b>
+          <span id="bono-viral-monto">$50.000</span>
+        </div>
+        <small id="bono-viral-cond">—</small>
+        <div class="progreso"><i id="bono-viral-barra"></i></div>
+        <small id="bono-viral-txt" style="margin-top:6px"></small>
+      </div>
+
+      <div class="bono" id="bono-podio">
+        <div class="bono-cab">
+          <b>Podio del mes</b>
+          <span id="bono-podio-monto">$150.000</span>
+        </div>
+        <small id="bono-podio-txt">Las tres collabs con más views del mes cobran premio, desde 10.000 views.</small>
+      </div>
+
+      <div class="bono oculto" id="bono-ranking">
+        <div class="bono-cab">
+          <b id="rk-titulo">Ranking del mes</b>
+          <span id="rk-puesto"></span>
+        </div>
+        <small id="rk-intro" style="margin-bottom:8px">Cuentan las views (Instagram + TikTok) de los videos que se publican este mes. El día 1 arranca de cero.</small>
+        <div id="rk-lista"></div>
+        <small id="rk-pie" style="margin-top:6px"></small>
+      </div>
+
+      <div class="bono">
+        <div class="bono-cab">
+          <b>Comisión por ventas</b>
+          <span id="bono-comision-pct">10%</span>
+        </div>
+        <small id="bono-comision-txt">De todo lo que se venda con tu código. Se liquida a fin de mes.</small>
+      </div>
+    </div>
+
+    
+    <div class="card oculto" id="bloque-cobro">
+      <h2>Tu plata</h2>
+      <div style="display:flex;gap:10px;margin:6px 0 12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:90px"><small>Ganado</small><b id="pl-ganado" style="display:block;font-size:1.2rem">$0</b></div>
+        <div style="flex:1;min-width:90px"><small>Cobrado</small><b id="pl-pagado" style="display:block;font-size:1.2rem">$0</b></div>
+        <div style="flex:1;min-width:90px"><small>Para cobrar</small><b id="pl-saldo" style="display:block;font-size:1.2rem;color:var(--ok)">$0</b></div>
+      </div>
+      <details id="pl-detalle" style="margin:0 0 14px"><summary style="cursor:pointer;font-weight:600">Ver de qué es cada venta</summary><div id="pl-pedidos" style="margin-top:8px;font-size:.92rem;line-height:1.6"></div></details>
+      <h3 style="margin:6px 0 4px;font-size:1rem">¿A dónde te transferimos?</h3>
+      <small style="margin-bottom:10px">Tu alias o CBU y el nombre del titular de la cuenta.</small>
+      <input id="pl-alias" placeholder="Alias o CBU" autocomplete="off" style="width:100%;box-sizing:border-box;margin:0 0 8px">
+      <input id="pl-titular" placeholder="Nombre y apellido del titular" autocomplete="off" style="width:100%;box-sizing:border-box;margin:0 0 10px">
+      <button class="btn" id="btn-cobro">Guardar mis datos</button>
+      <small id="pl-ok" class="oculto" style="margin-top:8px;color:var(--ok)">✓ Guardado. Te transferimos ahí.</small>
+    </div>
+
+    <div class="card" id="bloque-codigo">
+      <h2>Tu código de descuento</h2>
+      <small style="margin-bottom:14px">Nombralo en el video y dejalo fijado en los comentarios. Tus seguidoras compran con descuento y vos ganás comisión por cada venta.</small>
+      <div class="codigo" id="codigo" role="button" tabindex="0">
+        <b id="codigo-txt">—</b>
+        <span id="codigo-copiar">Tocá para copiar</span>
+      </div>
+
+      <div class="link" id="bloque-link">
+        <div class="link-tx">
+          <b>Tu link</b>
+          <span id="link-url">—</span>
+        </div>
+        <button class="link-btn" id="link-copiar">Copiar</button>
+      </div>
+      <small style="margin-top:10px">El código es para las que te ven y compran después.
+      El link es para tu historia y tu bio: cuenta la venta aunque no se acuerden del código.</small>
+    </div>
+
+    <div class="card" id="bloque-ref">
+      <h2>Traé amigas</h2>
+      <small>Por cada amiga que entra con tu link y cumple su primera collab, ganás <b style="color:var(--tx)" id="rf-monto">$10.000</b>. Sin tope: se suma a tu liquidación.</small>
+      <div class="cifras" style="margin-top:12px">
+        <div><b id="rf-apl">0</b><span>aplicaron</span></div>
+        <div><b id="rf-cum">0</b><span>cumplieron</span></div>
+        <div><b id="rf-gan">$0</b><span>ganaste</span></div>
+      </div>
+      <button class="btn" id="btn-ref" style="margin-top:14px">Compartir mi link</button>
+      <small id="rf-ok" style="margin-top:8px;display:none">Link copiado ✓ Pegalo donde quieras.</small>
+    </div>
+
+    <div class="card sutil">
+      <h2>¿Dudas?</h2>
+      <small id="dudas-txt"></small>
+    </div>
+  </section>
+
+</div>
+
+<dialog class="pop" id="pop-llamada">
+  <div class="cuerpo">
+    <h2>Llamada de entrenamiento</h2>
+    <div class="cuando"><b id="ll-dia">Jueves</b><span>de <b id="ll-hora">16:00</b> a 17:00</span></div>
+    <ul>
+      <li>Los reels que mejor funcionaron y por qué</li>
+      <li>Cómo grabar para que se vea el antes y el después</li>
+      <li>Dudas en vivo: luz, encuadre, edición</li>
+    </ul>
+    <p class="nota">Traé tu video si querés que lo miremos antes de que lo subas. Se graba, así que si no llegás la ves después en la comunidad.</p>
+    <a class="btn" id="ll-entrar" target="_blank" rel="noopener">Entrar a la llamada</a>
+    <button class="btn sec cerrar" id="ll-cerrar">Cerrar</button>
+  </div>
+</dialog>
+
+<script>
+const API = 'https://us-central1-valca-creadoras.cloudfunctions.net/canje';
+const QS = new URLSearchParams(location.search);
+const DEMO = QS.has('demo') || location.protocol === 'data:';
+
+const MARCA = (QS.get('marca') || 'valca').toLowerCase().replace(/[^a-z0-9_-]/g, '') || 'valca';
+
+(function(){
+  try {
+    if (location.hostname !== 'creadoras.valca.com.ar' || !history.replaceState) return;
+
+    const q = new URLSearchParams(location.search);
+    const demo = q.has('demo');
+    if (demo && 'app' !== 'app') return;
+    q.delete('marca'); q.delete('demo'); q.delete('v');
+    const path = '/' + MARCA + ('app' === 'app' ? (demo ? '/demo' : '/app') : ('app' ? '/app' : ''));
+    const resto = q.toString();
+    const corto = path + (resto ? '?' + resto : '') + location.hash;
+
+    fetch('/' + MARCA + '/', { method: 'HEAD', cache: 'no-store' }).then(r => { if (r.ok) history.replaceState(history.state, '', corto); }).catch(() => {});
+  } catch {}
+})();
+
+let CFG = null;
+
+async function cargarConfig(){
+  const k = 'canje_cfg_' + MARCA;
+  try {
+    const c = JSON.parse(sessionStorage.getItem(k) || 'null');
+    if (c && c.cfg && Date.now() - c.t < 10 * 60e3) return c.cfg;
+  } catch {}
+  const r = await fetch(API, { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ accion:'config', marca:MARCA }) });
+  const d = await r.json();
+  if (!d || !d.ok) throw new Error('config');
+  try { sessionStorage.setItem(k, JSON.stringify({ t: Date.now(), cfg: d.marca })); } catch {}
+  return d.marca;
+}
+
+function rgbDe(hex){
+  const m = /^#?([\da-f]{6})$/i.exec(String(hex || '').trim());
+  if (!m) return null;
+  const n = parseInt(m[1], 16);
+  return [n >> 16 & 255, n >> 8 & 255, n & 255];
+}
+function aplicarEstilo(e){
+  if (!e) return;
+  const r = document.documentElement.style;
+  const g = e.gradiente && e.gradiente.length ? e.gradiente : [e.acento, e.acento];
+  if (e.fondo){ r.setProperty('--bg', e.fondo); document.getElementById('theme-color').setAttribute('content', e.fondo); }
+  if (e.acento){ r.setProperty('--rosa', e.acento); const c = rgbDe(e.acento); if (c) r.setProperty('--acento-rgb', c.join(',')); }
+  r.setProperty('--grad', g.length >= 3
+    ? `linear-gradient(135deg,${g[0]} 0%,${g[1]} 48%,${g[2]} 100%)`
+    : `linear-gradient(135deg,${g[0]} 0%,${g[g.length-1]} 100%)`);
+  const t1 = rgbDe(g[0]), t2 = rgbDe(g[g.length-1]);
+  if (t1) r.setProperty('--tinte1', `rgba(${t1.join(',')},.13)`);
+  if (t2) r.setProperty('--tinte2', `rgba(${t2.join(',')},.09)`);
+  Object.entries(e.vars || {}).forEach(([k, v]) => r.setProperty('--' + k, v));
+}
+
+const opcionesTodas = () => (CFG.opciones || []).concat(CFG.opcionesViejas || []);
+
+const CREADORA_PUBLICA = () => CFG.publica === 'creadora';
+const kitInfo = id => (CFG.opciones || []).find(o => o.id === id) || null;
+const nombreKit = id => (kitInfo(id) || {}).nom || id || '';
+
+const kitActual = () => (D && D.kit) || (CFG.kitPorRespuesta && CFG.opciones && CFG.opciones[0] && CFG.opciones[0].id) || null;
+
+function briefKit(){
+  const bk = CFG.briefingPorKit;
+  if (!bk) return null;
+  return bk[kitActual()] || bk[Object.keys(bk)[0]] || null;
+}
+function pintarBriefing(){ $('#brief-cuerpo').innerHTML = armarBriefing(); pintarChk(); pintarDemoKits(); pintarInspiBanner(); }
+
+function pintarDemoKits(){
+  const box = $('#demo-kits');
+  const ops = (CFG.kitPorRespuesta && CFG.briefingPorKit) ? (CFG.opciones || []).filter(o => CFG.briefingPorKit[o.id] && o.id !== CFG.kit2Fijo) : [];
+  if (!DEMO || ops.length < 2 || !D){ box.classList.add('oculto'); return; }
+  box.classList.remove('oculto');
+  box.innerHTML = `<span>Demo · ver el briefing de:</span>` + ops.map(o =>
+    `<button type="button" class="${D.kit === o.id && !D.kit2 ? 'on' : ''}" data-kit="${o.id}">${o.nom}</button>`).join('');
+  box.querySelectorAll('button').forEach(b => b.onclick = () => {
+    const k = b.dataset.kit;
+    D.kit = k; D.kit2 = null; D.videos = 'uno';
+
+    const g = CFG.guionesPorAngulo || {};
+    D.angulo = Object.keys(g).find(a => g[a].kit === k) || null;
+    try { _ls.guardar(D); } catch {}
+    pintarBriefing(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+function seccionGanchos(ganchos, br, hayGuion){
+  if (!ganchos.length) return '';
+  return `<h3>${hayGuion ? 'Si preferís otro ángulo' : 'Los primeros 3 segundos'}</h3>
+     <p>${B('Lo que se ve + lo que se lee + lo que se escucha')} tienen que contar la misma historia desde el primer segundo, aunque esté sin sonido. No arranques simplemente hablando a cámara.</p>
+     <p>${hayGuion ? 'Ya tenés tu hook arriba. Si querés abrir con otro, elegí uno de estos.' : CFG.hooksOpcionales ? `Estos son ${B('ideas, no obligación')}: si alguno se parece a lo que te pasó, abrí con él; si no, abrí con tu propia frase.` : `Elegí ${B('un ángulo')} que se parezca a tu experiencia y abrí con él.`} En cada uno tenés qué se ve, qué decís, ${B('el texto en pantalla')} y, si ya ganó, ${B('el video')}: miralo antes de grabar.</p>
+     <p class="nota-pantalla">📝 ${B('«En pantalla»')} es el texto que escribís arriba del video, bien visible desde el primer segundo. Mucha gente mira sin sonido: si no está escrito, el hook no existe.</p>
+     <div class="angulos">${ganchos.map((g, n) => typeof g === 'string'
+       ? `<div class="angulo"><b>${n+1} · Ángulo</b><div class="l"><span>💬</span>${g}</div></div>`
+       : `<div class="angulo"><b>${n+1} · ${g.t}${g.nuevo ? ' <em class="g-nuevo">Nuevo · para probar</em>' : ''}</b>
+            <div class="l"><span>🎬</span><i>Se ve</i>${g.ve}</div>
+            <div class="l"><span>📝</span><i>En pantalla</i>«${g.lee}»</div>
+            <div class="l"><span>🗣️</span><i>Decís</i>«${g.dice}»</div>${g.nota ? `<small class="nota">${g.nota}</small>` : ''}${botonRef(g.ref)}</div>`).join('')}</div>
+     <p>${CFG.hooksOpcionales ? `${B('No es obligatorio usar uno de estos.')} Lo que sí: que en los primeros 3 segundos se vea y se entienda tu problema. Si usás uno, decilo tal cual; lo que viene después, contalo con tus palabras.` : `${B('El hook se dice tal cual')}, como está escrito. Lo que viene después, contalo con tus palabras. Un video que no abre con un hook de la lista no se aprueba.`}${br.ganchosDoc ? ` <a href="${br.ganchosDoc}" target="_blank" rel="noopener">Ver todos los ángulos con ejemplos →</a>` : ''}</p>`;
+}
+
+function botonRef(r){
+  if (!r || !r.u) return '';
+  return `<a class="g-ref" href="${r.u}" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Mirá el video que ganó</b><small>${r.t}</small></span></a>` +
+    ((r.trad || r.guion) ? `<details class="g-trad"><summary>El video está en inglés · ver el guion en castellano</summary>
+      ${r.trad ? `<p><b>Qué pasa en el video:</b> ${r.trad}</p>` : ''}
+      ${(r.guion || []).length ? `<p><b>Tu guion, paso a paso</b> (mismo orden que el video):</p><ol class="g-guion">${r.guion.map(l => `<li>${l}</li>`).join('')}</ol>` : ''}
+    </details>` : '');
+}
+function seccionReferencias(referencias){
+  if (!referencias.length) return '';
+  return `<h3>Mirá estos antes de grabar</h3>
+     <p>Videos de ${CFG.nombre} que ya funcionaron. Copiá la estructura, no el contenido.</p>
+     <div class="refs">${referencias.map(r => `
+       <a class="ref" href="${r.u}" target="_blank" rel="noopener">
+         <span class="play">▶</span>
+         <span><b>${r.t}</b><small>${r.n}</small></span></a>`).join('')}</div>`;
+}
+
+function guionDe(kitId){
+  const g = CFG.guionesPorAngulo && D && D.angulo && CFG.guionesPorAngulo[D.angulo];
+  return (g && g.kit === kitId) ? g : null;
+}
+function seccionGuion(g){
+  if (!g) return '';
+  const h = g.filas[0];
+  return `<h3>Tu hook: ${g.t}</h3>
+     <p>Sale de lo que contaste al aplicar y de un video que ya vendió en ${CFG.nombre}. ${B('Abrí con esto y decilo tal cual.')} Lo que viene después, contalo con tus palabras. ${B('«En pantalla»')} es el texto que escribís arriba del video desde el primer segundo.</p>
+     <div class="angulos guion"><div class="angulo">
+       <b>Primeros 3 segundos</b>
+       <div class="l"><span>🎬</span><i>Se ve</i>${h.ve}</div>
+       ${h.lee ? `<div class="l"><span>📝</span><i>En pantalla</i>«${h.lee}»</div>` : ''}
+       <div class="l"><span>🗣️</span><i>Decís</i>«${h.dice}»</div>
+       ${h.nota ? `<small class="nota">${h.nota}</small>` : ''}${botonRef(g.ref)}</div></div>
+     ${g.nota ? `<p class="guion-nota">⚠️ ${g.nota}</p>` : ''}`;
+}
+
+function seccionesKit(kitId, numero, br){
+  const bk = (CFG.briefingPorKit || {})[kitId]; if (!bk) return [];
+  const k = kitInfo(kitId) || { nom: kitId };
+  const out = [`<h3 class="kit-h">${numero === 2 ? 'Tu segundo kit' : (D && D.kit2 ? 'Tu primer kit' : 'Tu kit')}: ${k.nom}</h3><p>${k.desc ? k.desc + '. ' : ''}${numero === 2 ? 'Este es el briefing de tu segundo video.' : 'Este briefing es el de tu kit.'}</p>`];
+  (bk.intro || []).forEach(x => out.push(`<h3>${x.t}</h3>${x.html}`));
+  if ((bk.reglas || []).length) out.push(`<h3>Reglas técnicas${numero === 2 ? ` · ${k.nom}` : ''}</h3><ul class="limpia">${bk.reglas.map(r => `<li>${r}</li>`).join('')}</ul>`);
+  const guion = numero === 1 ? guionDe(kitId) : null;
+  if (guion) out.push(seccionGuion(guion));
+
+  let gs = bk.ganchos || [];
+  const gpr = CFG.ganchosPorRespuesta, pref = gpr && D && (gpr.prefijo || {})[D[gpr.campo]];
+  if (pref && numero === 1){
+    const suyo = g => typeof g !== 'string' && String(g.t || '').startsWith(pref);
+    const n1 = gs.filter(suyo).length;
+    if (n1) { gs = gs.filter(suyo).concat(gs.filter(g => !suyo(g)));
+      out.push(`<p class="nota-pantalla">🎯 Los primeros ${n1} hooks son de ${B(pref)}, lo que elegiste al anotarte. Abajo siguen los otros, por si alguno se parece más a tu caso.</p>`); }
+  }
+  out.push(seccionGanchos(gs, br, !!guion));
+  if (conEstructura(bk)) out.push(numero === 1 ? seccionEstructura() : '', seccionEditados(bk), seccionEjemplos(bk), seccionBroll(bk), seccionGpt(bk, kitId));
+  if (bk.casos) out.push(`<h3>Casos reales</h3>${bk.casos.html}${bk.casos.drive
+    ? `<p><a href="${bk.casos.drive}" target="_blank" rel="noopener">Abrir la carpeta con los casos →</a></p>`
+    : `<p class="guion-nota">La carpeta con los casos la compartimos en la comunidad. Si no la ves, pedila ahí.</p>`}`);
+  out.push(seccionReferencias(bk.referencias || []));
+  return out;
+}
+
+function seccionCta(){
+  const c = CFG.cta || {};
+  const cod = (D && D.codigo) || '';
+  const ej = (c.ejemplos || []).slice(0, 2).map(x => x.replace(/\{codigo\}/g, cod || 'TUCÓDIGO'));
+  const viejo = !conEstructura(briefKit());
+  return (viejo ? `<h3>Cómo armar tu video</h3>
+     <p>No hace falta un guion. Contalo como se lo contarías ${CFG.genero === 'm' ? 'a un amigo' : 'a una amiga'}, en este orden:</p>
+     <ul class="limpia">
+       <li><span class="si">1</span> ${(CFG.briefing || {}).paso1 || `${B('El hook')}: uno de los de arriba, tal cual, en los primeros 3 segundos, con tu cara y el producto.`}</li>
+       <li><span class="si">2</span> ${B('Tu problema')}: qué te pasaba antes, con tus palabras.</li>
+       <li><span class="si">3</span> ${B('El producto')}: decí el nombre y mostrá cómo lo usás.</li>
+       <li><span class="si">4</span> ${B('Qué cambió')}: lo que notaste y en cuánto tiempo.</li>
+       <li><span class="si">5</span> ${B('El cierre')}: recomendalo y decí dónde se compra.</li>
+     </ul>
+     ${((CFG.briefing || {}).tips || []).length ? `<p>${B('Podés sumar:')}</p><ul class="limpia">${CFG.briefing.tips.map(t => `<li><span class="si">+</span> ${t}</li>`).join('')}</ul>` : ''}` : '') + `
+     <h3>El cierre</h3>
+     <p>Recomendalo como ${CFG.genero === 'm' ? 'a un amigo' : 'a una amiga'} (${B('probalo, pedilo')}) y decí dónde: ${CFG.cupon ? ((CFG.briefing || {}).codigoHablado === false ? `${c.donde || B('el link de tu perfil')} (tu código va ${B('escrito en la descripción')}, no lo digas)` : B('con tu código')) : (c.donde || B('el link de tu perfil'))}${(c.ofertas || []).length ? ` · ${c.ofertas.join(' · ')}` : ''}.</p>
+     ${ej.length ? `<div class="angulos">${ej.map(x => `<div class="angulo"><div class="l"><span>🗣️</span><i>Ejemplo</i>«${x}»</div></div>`).join('')}</div>` : ''}`;
+}
+
+function itemsChecklist(){
+  const br = CFG.briefing || {};
+  const nFotos = br.fotosProceso || 5, nCrudos = br.crudos || 0;
+  const it = [
+    CFG.hooksOpcionales ? `¿Los primeros 3 segundos ${B('muestran tu problema')} (con un hook de la lista o con uno tuyo)?` : `¿Dijiste ${B('uno de los hooks')} que te recomendamos, tal cual?`,
+    br.checkInicio || `¿Aparece ${B('tu cara al inicio, con el producto')}?`,
+    `¿Dura ${B(`${CFG.duracionMin || 30} segundos o más`)}?`,
+    `¿Dijiste ${B('el nombre del producto')} en voz alta?`,
+    ...(conEstructura(briefKit()) ? [`¿El nombre aparece ${B('recién después del segundo 20')}?`, `¿Contaste ${B('quién te lo pasó y qué te explicó')}, antes del producto?`, ...(CFG.sinBroll ? [] : [`¿Pusiste ${B('b-roll')} arriba de lo que decís?`])] : []),
+    ...(br.checksExtra || []),
+    ((((CFG.briefingPorKit || {})[kitActual()]) || {}).checkUso) || `¿Mostraste ${B('cómo lo usás')}?`,
+    `¿Cerraste ${B('como te recomendamos')}, diciendo dónde se compra?`,
+    `¿Es ${B('vertical, con buena luz y sin marca de agua')}?`,
+  ];
+  if ((CFG.noDecir || []).length) it.push(`¿Evitaste ${B('lo que no se puede decir')}?`);
+  if (br.codigoHablado === false && CFG.cupon) it.push(`¿Dejaste ${B('el código fuera del video')}? Va escrito en la descripción.`);
+  it.push(`¿Subiste ${B(`las ${nFotos} fotos`)}${nCrudos ? ` y ${B(`los ${nCrudos} crudos`)}` : ''} a la carpeta de Drive?`);
+  it.push(`¿La carpeta es ${B('pública')}? (Compartir → «Cualquier persona con el enlace»)`);
+  return it;
+}
+const CHK_KEY = () => `chk_${MARCA}_${(D && D.ig) || 'demo'}`;
+function leerChk(){ try { return JSON.parse(localStorage.getItem(CHK_KEY()) || '[]'); } catch { return []; } }
+function seccionChecklist(){
+  const it = itemsChecklist(), ok = leerChk();
+  return `<h3 id="checklist">Antes de entregar: tu checklist</h3>
+     <p>Mirá tu video y tildá. Si alguna es «no», regrabalo antes de mandarlo.</p>
+     <div class="chk-lista">${it.map((t, n) => `<label class="chk-it"><input type="checkbox" data-n="${n}" ${ok.includes(n) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>
+     <p class="chk-res" id="chk-res"></p>`;
+}
+function pintarChk(){
+  const cajas = [...document.querySelectorAll('.chk-it input')];
+  if (!cajas.length) return;
+  const hechos = cajas.filter(c => c.checked).length;
+  const res = $('#chk-res');
+  res.className = 'chk-res' + (hechos === cajas.length ? ' listo' : '');
+  res.innerHTML = hechos === cajas.length ? '✅ <b>¡Listo! Tu video cumple todo. Ya podés entregarlo.</b>' : `${hechos} de ${cajas.length} listos`;
+}
+document.addEventListener('change', e => {
+  if (!e.target.matches('.chk-it input')) return;
+  const ok = [...document.querySelectorAll('.chk-it input')].filter(c => c.checked).map(c => +c.dataset.n);
+  try { localStorage.setItem(CHK_KEY(), JSON.stringify(ok)); } catch {}
+  pintarChk(); if (D) pintarCandado();
+});
+
+function fotosEjemplo(bk){
+  const fotos = (bk && bk.fotos) || CFG.fotos || [];
+  if (fotos.length < 3) return '';
+  const caps = (bk && bk.fotosCaps) || [['01 · Escena','Da contexto y muestra el momento.'],['02 · Gesto','Acerca la acción sin forzar la postura.'],['03 · Detalle','Hace visible la materia.']];
+  return `<div class="fotos3">${fotos.slice(0, 3).map((f, n) => `<figure><img src="${f}" alt="${caps[n][0]}" loading="lazy"><figcaption><b>${caps[n][0]}</b><span>${caps[n][1]}</span></figcaption></figure>`).join('')}</div>`;
+}
+
+const PASOS_CIMA_F = [
+  ['Hook', '0 a 3 s', 'Tu dolor, que se vea. Uno de la lista, <b>tal cual</b>.'],
+  ['Lo que te pasaba', '', 'Qué te pasaba y qué probaste sin resultado, o qué creías que era.'],
+  ['Quién te lo pasó', '', 'Una persona de tu vida (amiga, hermana, compañera) que estaba igual o peor, <b>apareció con el resultado</b> y le preguntaste.'],
+  ['Lo que te explicó', '', '«Me explicó que…»: el porqué, <b>una sola cosa</b>. Cerrás con «por eso nada de lo que probaba funcionaba».'],
+  ['El producto', 'después del segundo 20', '«Lo que usa ella es…», en una frase. <b>Recién acá</b> se dice el nombre. Después, qué hace y cómo se usa.'],
+  ['Qué cambió', '', 'Dos momentos: lo primero que notaste (con plazo) y el resultado: plazo + zona + <b>alguien que te dijo algo</b>, con sus palabras.'],
+  ['El cierre', '', 'Retomás el hook: «Si a vos también…, probalo». Y dónde se compra.'],
+];
+const pasosCima = () => CFG.genero !== 'm' ? PASOS_CIMA_F : PASOS_CIMA_F.map(p =>
+  p[0] === 'Quién te lo pasó' ? [p[0], p[1], 'Una persona de tu vida (un amigo, tu hermano, tu cuñado, un compañero) que estaba igual o peor, <b>apareció con el resultado</b> y le preguntaste.']
+  : p[0] === 'El producto' ? [p[0], p[1], p[2].replace('Lo que usa ella es', 'Lo que toma él es')] : p);
+const datoKit = (bk, k) => (bk && bk[k]) || (CFG.briefing || {})[k] || null;
+const conEstructura = bk => !!(datoKit(bk, 'guionesEjemplo') || []).length;
+
+function seccionEstructura(){
+  return `<h3>Cómo armar tu video</h3>
+     <div class="principio"><p>${B('No es una publicidad: es una historia.')} Los videos que venden no arrancan con el producto: arrancan con lo que te pasaba. ${B('El nombre del producto no se dice antes del segundo 20.')} Si aparece antes, parece un aviso y la gente sigue de largo.</p></div>
+     <ul class="limpia pasos-cima">${pasosCima().map((p, n) => `<li><span class="si">${n+1}</span> ${B(p[0])}${p[1] ? ` <em class="g-nuevo">${p[1]}</em>` : ''}<br>${p[2]}</li>`).join('')}</ul>
+     <p>Abajo tenés ${B('3 guiones completos')} armados así. El hook se dice tal cual; lo demás podés decirlo con tus palabras, ${B('sin cambiar el orden')}.</p>`;
+}
+
+function seccionEjemplos(bk){
+  const gs = datoKit(bk, 'guionesEjemplo') || [];
+  if (!gs.length) return '';
+  const fila = f => `<div class="ej-f"><i>${f.e.replace(/ ← PICO| · alivio/g, '')}</i><b>«${f.dice}»</b>${f.lee ? `<small>📝 ${f.lee}</small>` : ''}${f.ve ? `<small>🎬 ${f.ve}</small>` : ''}</div>`;
+  return `<h3>3 guiones de ejemplo</h3>
+     <p>Tocá cada uno para verlo entero. ${B('«📝»')} es el texto en pantalla y ${B('«🎬»')} lo que se ve en ese momento.</p>
+     ${gs.map((g, n) => `<details class="ej"${n === 0 ? ' open' : ''}><summary>${B(`Ejemplo ${n+1}`)} · «${g.t}» · ${g.seg} s</summary>
+       ${g.nota ? `<p class="guion-nota">⚠️ ${g.nota[0].toUpperCase() + g.nota.slice(1)}.</p>` : ''}
+       ${botonVideo(g.video)}
+       <div class="ej-filas">${g.filas.map(fila).join('')}</div></details>`).join('')}`;
+}
+
+const botonVideo = v => v && v.u ? `<a class="g-ref" href="${v.u}" target="_blank" rel="noopener"><span class="play">▶</span><span><b>${v.t || 'Mirá cómo quedó editado'}</b><small>Grabado con este guion</small></span></a>` : '';
+function seccionEditados(bk){
+  const vs = datoKit(bk, 'editados') || [];
+  if (!vs.length) return '';
+  return `<h3>Así quedan editados</h3>
+     <p>Estos los grabaron creadores nuestros ${B('con esta misma estructura')} y ya están editados. Mirá al menos uno ${B('antes de grabar')}: fijate cuándo aparece el producto y cómo cuenta quién se lo pasó.</p>
+     ${vs.map(v => `<a class="g-ref" href="${v.u}" target="_blank" rel="noopener"><span class="play">▶</span><span><b>${v.t}</b><small>${v.quien ? `Lo grabó ${v.quien}` : 'Video editado'}</small></span></a>`).join('')}`;
+}
+
+function seccionBroll(bk){
+  const tomas = CFG.sinBroll ? [] : (datoKit(bk, 'broll') || []);
+  if (!tomas.length) return '';
+  return `<h3>B-roll: lo que se ve mientras hablás</h3>
+     <p>Un video de una sola toma a cámara se cae. Grabá ${B('tomas cortas de 3 a 5 segundos')} y ponelas ${B('arriba de lo que estás diciendo')}: lo que se ve y lo que se escucha cuentan lo mismo. Estas son las que más sirven:</p>
+     <ul class="limpia">${tomas.map((t, n) => `<li><span class="si">${n+1}</span> ${B(t.t)}${t.ve ? ': ' + t.ve : ''}${t.fila && t.fila !== '—' ? ` <small>Va en: ${t.fila.toLowerCase()}</small>` : ''}</li>`).join('')}</ul>`;
+}
+
+function promptGpt(bk, kitId){
+  const g = datoKit(bk, 'gpt'); if (!g) return '';
+  const ej = (datoKit(bk, 'guionesEjemplo') || [])[0];
+  const gu = kitId ? guionDe(kitId) : null;
+  const hook = gu && gu.filas ? gu.filas[0].dice : null;
+  const sinPunto = t => String(t).trim().replace(/[.]+$/, '');
+  const lista = [hook, ...(datoKit(bk, 'ganchos') || CFG.ganchos || []).map(h => h.dice)].filter(Boolean).map(sinPunto);
+  const hooks = [...new Set(lista)].map(h => `«${h}»`).join(' · ');
+  const limpio = s => String(s).replace(/<[^>]+>/g, '');
+  return limpio(`Sos guionista de videos UGC para Instagram y TikTok. Escribime el guion de MI video de ${g.producto} (${g.que}), contando mi caso real.
+
+MI CASO: [contá acá, con tus palabras: qué te pasaba, hace cuánto, qué probaste antes, quién te lo recomendó y qué notaste]
+
+REGLAS
+1. Hook (primeros 3 segundos, máximo 9 palabras): ${CFG.hooksOpcionales ? 'si alguno de estos se parece a lo que me pasó, usalo; si no, escribí uno con mis palabras que muestre el problema' : 'elegí el que más se parezca a lo que te pasó y usalo tal cual'}: ${hooks}.
+2. Este orden, sin saltear pasos:
+   HOOK → DOLOR (qué me pasaba, algo que se vea) → CULPA (qué creía que era o qué probé) → VALIDADOR (una persona de mi vida —${g.validador || 'amiga, hermana, compañera'}— que estaba igual o peor, apareció con el resultado y le pregunté; máximo 30 palabras) → CONCIENTIZACIÓN («Me explicó que…», el porqué, una sola cosa) → PROBLEMA (cierra con «por eso nada de lo que probaba funcionaba») → PRESENTACIÓN («Lo que ${g.ella === false ? 'toma él' : 'usa ella'} es ${g.producto}», una frase) → SOLUCIÓN (qué hace, con «por eso» o «para que», + el modo de uso: ${g.uso}) → TRANSFORMACIÓN 1 (lo primero que noté, con plazo) → TRANSFORMACIÓN 2 (plazo + número + zona + alguien que me dijo algo, con sus palabras) → CIERRE (alivio, una frase) → CTA (retoma el hook: «Si a vos también…, probalo: está en ${g.sitio}»).
+3. El nombre del producto NO se dice antes del segundo 20. Se dice dos veces: en PRESENTACIÓN y en TRANSFORMACIÓN 1.
+4. Largo: ${g.ritmo}. Frases cortas, como hablo yo, en argentino (con «vos»).
+5. Que NO parezca publicidad: nada de «increíble», «no te lo pierdas», «te lo recomiendo 100%», ni hablar como vendedora.
+6. Nunca: ${g.noDecir}.${g.extra ? `\n7. ${g.extra}` : ''}
+
+LO QUE TENÉS QUE SABER DEL PRODUCTO
+${g.mecanismo}
+A quién le hablo: ${g.publico}.
+
+FORMATO
+Una tabla de 4 columnas: Paso · Lo que digo · Texto en pantalla (máximo 5 palabras, solo en algunas filas) · Qué se ve (${CFG.sinBroll ? 'lo que muestro mientras hablo' : 'tomas cortas de b-roll arriba de lo que digo'}).
+${ej ? `\nEJEMPLO de cómo tiene que quedar («${ej.t}»):\n${ej.filas.map(f => `${f.e}: ${f.dice}`).join('\n')}` : ''}`);
+}
+
+function seccionGpt(bk, kitId){
+  const p = promptGpt(bk, kitId); if (!p) return '';
+  const id = 'gpt-' + (kitId || 'marca');
+  return `<h3>Armá tu guion con ChatGPT</h3>
+     <p>Copiá esto, pegalo en tu ChatGPT y ${B('completá «MI CASO»')} con tu historia. Te devuelve el guion con esta misma estructura. ${B('Leelo antes de grabar')}: si el producto aparece antes del segundo 20, pedile que lo corra.</p>
+     <textarea class="gpt-prompt" id="${id}" readonly rows="9">${p.replace(/</g, '&lt;')}</textarea>
+     <div class="gpt-btns"><button type="button" class="btn gpt-copiar" data-p="${id}">Copiar el prompt</button>
+       <a class="btn sec" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir ChatGPT</a></div>`;
+}
+document.addEventListener('click', e => {
+  if (!e.target.classList.contains('gpt-copiar')) return;
+  copiar(document.getElementById(e.target.dataset.p).value, e.target, '¡Copiado! Pegalo en ChatGPT');
+});
+
+const B = t => `<b style="color:var(--tx)">${t}</b>`;
+function armarBriefing(){
+  const br = CFG.briefing || {};
+  const nFotos = br.fotosProceso || 5;
+  const nCrudos = br.crudos || 0;
+  const conCodigo = !!CFG.cupon;
+  const bk = briefKit();
+  const intro = (bk && bk.intro && bk.intro.length) ? bk.intro : (br.intro || []);
+  const ganchos = (bk && bk.ganchos && bk.ganchos.length) ? bk.ganchos : (CFG.ganchos || []);
+  const referencias = (bk && bk.referencias && bk.referencias.length) ? bk.referencias : (CFG.referencias || []);
+  const secciones = [];
+
+  if (D && (D.ronda || 1) >= 2 && CFG.ronda2 && (CFG.ronda2.briefing || []).length){
+    secciones.push(`<div class="principio"><h3>Tu segunda collab: un testimonio</h3><p>Ya hiciste el tratamiento: ahora contás tu experiencia real, con tus palabras. No hay guion.</p></div>`);
+    CFG.ronda2.briefing.forEach(x => secciones.push(`<h3>${x.t}</h3>${x.html}`));
+    if ((CFG.reglas || []).length) secciones.push(`<h3>Reglas técnicas</h3><ul class="limpia">${CFG.reglas.map(r => `<li>${r}</li>`).join('')}</ul>`);
+    return secciones.join('\n');
+  }
+  if (br.principio) secciones.push(`<div class="principio"><h3>Lo más importante</h3><p>${br.principio}</p></div>`);
+  const dosKits = !!(bk && CFG.kitPorRespuesta && D && D.kit2 && CFG.briefingPorKit && CFG.briefingPorKit[D.kit2]);
+  if (bk && CFG.kitPorRespuesta){
+    seccionesKit(kitActual(), 1, br).forEach(x => secciones.push(x));
+  } else {
+    intro.forEach(x => secciones.push(`<h3>${x.t}</h3>${x.html}`));
+  }
+
+  if ((CFG.reglas || []).length && !(bk && bk.reglas && bk.reglas.length)) secciones.push(`<h3>Reglas técnicas</h3><ul class="limpia">${CFG.reglas.map(r => `<li>${r}</li>`).join('')}</ul>`);
+  if (!(bk && CFG.kitPorRespuesta)) secciones.push(seccionGanchos(ganchos, br));
+  if (!(bk && CFG.kitPorRespuesta) && conEstructura(bk)) secciones.push(seccionEstructura(), seccionEditados(bk), seccionEjemplos(bk), seccionBroll(bk), seccionGpt(bk));
+  if (dosKits) seccionesKit(D.kit2, 2, br).forEach(x => secciones.push(x));
+  if ((CFG.noDecir || []).length) secciones.push(`<h3>Lo que NO se puede decir</h3><ul class="limpia">${CFG.noDecir.map(r => `<li>${r}</li>`).join('')}</ul>`);
+
+  const notaFotos = (bk && bk.fotosNota) || br.fotosProcesoNota;
+  const bk2 = dosKits ? CFG.briefingPorKit[D.kit2] : null;
+  const fotosBloque = notaFotos
+    ? `<h3>Las ${nFotos} fotos</h3><p>${notaFotos}</p>${bk2 && bk2.fotosNota && bk2.fotosNota !== notaFotos ? `<p><b>Para tu segundo kit (${nombreKit(D.kit2)}):</b> ${bk2.fotosNota}</p>` : ''}`
+    : `<h3>Las ${nFotos} fotos: qué buscamos</h3>
+     <p>No son selfies ni fotos de catálogo: son fotos ${B('del momento')}, con luz natural. Mezclá estos tres tipos:</p>
+     <ul class="limpia">
+       <li><span class="si">01</span> ${B('Escena')} — vos usando el producto en tu lugar (la mesa, la ventana, el bata). Da contexto y muestra el momento.</li>
+       <li><span class="si">02</span> ${B('Gesto')} — la acción de cerca: el pincel llegando a la uña, las manos apoyadas. Sin forzar la postura.</li>
+       <li><span class="si">03</span> ${B('Detalle')} — el producto solo, bien de cerca: el frasco, la gota, la textura. Hace visible la materia.</li>
+     </ul>`;
+  const comoEntregar = CREADORA_PUBLICA()
+    ? `<h3>Cómo entregar</h3>
+     <p>Primero ${B('nos mandás el video')} y lo revisamos. ${B('Cuando te lo aprobamos')}, lo publicás vos en tu Instagram y tu TikTok.</p>
+     <ul class="limpia">
+       <li><span class="si">1</span> Creá una carpeta en Google Drive con ${B('el video')} y ${B(`las ${nFotos} fotos`)}${nCrudos ? ` y ${B(`${nCrudos} videos crudos`)}` : ''}, compartida con ${B('"Cualquier persona con el enlace"')}, y pegá el link en tu app.</li>
+       <li><span class="si">2</span> ${B('Todavía no lo publiques.')} Lo revisamos y te avisamos si está aprobado o si hay que ajustar algo.</li>
+       <li><span class="si">3</span> Con el video aprobado, publicalo en tu Instagram (reel) y en tu TikTok ${B(`etiquetando a @${CFG.cuentaIg}`)}, sin marca de agua, y cargá los dos links en tu app.${D && D.videos === 'dos' ? ' Con dos videos, cada uno va por separado (Video 1 / Video 2).' : ''}</li>
+     </ul>`
+    : `<h3>Cómo entregar</h3>
+     <p>Vos ${B('no publicás el reel')}: nos mandás el video y lo subimos nosotras desde @${CFG.cuentaIg} como collab con vos.</p>
+     <ul class="limpia">
+       <li><span class="si">1</span> Creá una carpeta en Google Drive con ${B('el video')}, ${B(`${nFotos} fotos del proceso`)}${nCrudos ? ` y ${B(`${nCrudos} videos crudos`)}` : ''}.</li>
+       <li><span class="si">2</span> Compartila con ${B('"Cualquier persona con el enlace"')}.</li>
+       <li><span class="si">3</span> Pegá el link en tu app, en "Entregá tu contenido".</li>
+     </ul>`;
+  const cuandoSuba = CREADORA_PUBLICA()
+    ? `<h3>Cuando lo publiques</h3>
+     <p>${B('Resubilo a tus historias')} ese mismo día. ${BONO_VIEWS() ? `Las views de Instagram y de TikTok ${B('se suman')} para el bono viral y el podio del mes: por eso van los dos links.` : ''}${br.hashtag ? ` Usá ${B(br.hashtag)}.` : ''}</p>`
+    : `<h3>Cuando lo subamos</h3>
+     <p>Te va a llegar una ${B('invitación de colaboración')} en Instagram (Notificaciones → "te invitó a colaborar"). <span class="si">Aceptala</span>: así el reel aparece también en tu perfil y cuenta como tu collab. Y ${B('resubilo a tus historias')} ese mismo día.</p>
+     <p>${B('Subilo también a tu TikTok.')} El mismo video, en tu cuenta. Después pegá el link en tu app${BONO_VIEWS() ? `: las views de TikTok ${B('se suman a las del reel')} para el bono viral y el podio del mes` : ''}.${br.hashtag ? ` En TikTok arrobá a @${CFG.cuentaIg} y usá ${B(br.hashtag)}.` : ''}</p>`;
+  secciones.push(comoEntregar + fotosBloque +
+    fotosEjemplo(bk) + (bk2 && bk2.fotos ? fotosEjemplo(bk2) : '') +
+    (nCrudos ? `<h3>Los ${nCrudos} videos crudos</h3>
+     <p>Clips ${B('de 3 a 5 segundos')}, sin editar, sin texto ni música: los usamos para armar más piezas. ${br.crudosNota || ''}${br.crudosEjemplo ? ` <a href="${br.crudosEjemplo}" target="_blank" rel="noopener">Ver la carpeta de ejemplo →</a>` : ''}</p>
+     ${(br.crudosLista || []).length ? `<ul class="limpia">${br.crudosLista.map((c, n) => `<li><span class="si">${n+1}</span> ${c}</li>`).join('')}</ul>` : ''}` : '') +
+    cuandoSuba +
+    (conCodigo ? `<h3>Tu código de descuento</h3>
+     <p>${br.codigoHablado === false
+       ? `${B('No lo digas en el video.')} Ponelo escrito en la descripción de tu publicación y fijalo en los comentarios: así el video queda limpio y sirve para pauta.`
+       : 'Nombralo en el video y dejalo fijado en los comentarios.'} Tus seguidoras compran con descuento y vos ganás comisión por cada venta.</p>` : '') +
+    `<h3>El plazo</h3>
+     <p>Tenés ${B(`${CFG.diasParaPublicar} días desde que el kit llega a tu casa`)} para ${CREADORA_PUBLICA() ? 'publicar y cargar los links' : 'mandarnos el video'}. Avisanos en la app cuando lo recibas.</p>`);
+  if (!(bk && CFG.kitPorRespuesta)) secciones.push(seccionReferencias(referencias));
+  secciones.push(seccionCta());
+  secciones.push(seccionChecklist());
+  if (br.docCompleto) secciones.push(`<h3>¿Querés leer más?</h3><p>Esto es lo esencial. Si querés entender la marca a fondo (qué transmite, a quién le habla, cómo explicar cada producto): <a href="${br.docCompleto}" target="_blank" rel="noopener">guía completa de ${CFG.nombre} →</a></p>`);
+  return secciones.join('\n');
+}
+
+let D = null;
+const $ = s => document.querySelector(s);
+const ver = id => {
+  ['v-load','v-error','v-ficha','v-brief','v-estado','v-cyber','v-inspi'].forEach(v =>
+    $('#'+v).classList.toggle('oculto', v !== id));
+  window.scrollTo(0,0);
+};
+const TOKEN = QS.get('t');
+
+const SOPORTE_WA = '5492617167270';
+const soporteLink = (motivo) => 'https://wa.me/' + SOPORTE_WA + '?text=' + encodeURIComponent(`Hola! Vengo de la app de collabs de ${(CFG && CFG.nombre) || 'la marca'}${D && D.ig ? ' (soy @' + D.ig + ')' : ''}. Necesito ayuda con: ${motivo || ''}`);
+
+const R2 = { fotos: [], tonos: [] };
+
+const BONO_VIEWS = () => !!(CFG && CFG.plata && (CFG.plata.viralMonto > 0 || (CFG.plata.podio || []).length));
+
+async function achicarR2(file, lado = 900, calidad = .82){
+  const dibujar = (src, w, h) => { const k = Math.min(1, lado / Math.max(w, h)), c = document.createElement('canvas');
+    c.width = Math.round(w * k); c.height = Math.round(h * k); c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', calidad); };
+  if (window.createImageBitmap) { try { const bm = await createImageBitmap(file); const u = dibujar(bm, bm.width, bm.height); bm.close && bm.close(); return u; } catch (e) {} }
+  try {
+    return await new Promise((ok, mal) => { const url = URL.createObjectURL(file), img = new Image();
+      img.onerror = () => { URL.revokeObjectURL(url); mal(new Error('imagen')); };
+      img.onload = () => { try { ok(dibujar(img, img.naturalWidth || img.width, img.naturalHeight || img.height)); } catch (e) { mal(e); } finally { URL.revokeObjectURL(url); } };
+      img.src = url; });
+  } catch (e) {}
+  if (/jpe?g|png/i.test(file.type) && file.size < 4e6) return await new Promise((ok, mal) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = () => mal(new Error('leer')); fr.readAsDataURL(file); });
+  throw new Error('formato');
+}
+function pintarRonda2(e){
+  const b = $('#bloque-ronda2'), C = CFG.ronda2;
+  const r = D && D.ronda2;
+  const ver = !!(C && D && (e === 'cumplida' || (r && r.estado === 'pedida')));
+  b.classList.toggle('oculto', !ver);
+  if (!ver) return;
+  if (r && r.estado === 'pedida'){
+    b.innerHTML = `<h2>${C.titulo} 💛</h2><small>Recibimos tus fotos y tus colores. Las revisamos y te avisamos por WhatsApp si quedaste.</small>`;
+    return;
+  }
+  if (r && r.estado === 'rechazada'){
+    b.innerHTML = `<h2>${C.titulo}</h2><small>Esta vez no quedaste para la segunda collab. Gracias por mandarnos tus fotos 💛 Te avisamos cuando abramos otra campaña.</small>`;
+    return;
+  }
+  const ops = CFG.opciones || [], elegir = CFG.elegir || 0;
+  b.innerHTML = `<h2>${C.titulo} ✨</h2>
+    <small style="margin-bottom:10px">${C.intro}</small>
+    <p style="margin:12px 0 0;font-weight:700">${C.fotos.q}</p><small>${C.fotos.a}</small>
+    <div class="r2-fotos">${[0,1].map(n => `<label class="r2-slot" data-n="${n}">${R2.fotos[n] ? `<img src="${R2.fotos[n]}" alt="Foto ${n+1}">` : (n === 0 ? '📷 Tocá para subir tu foto' : '📷 Otra foto (opcional)')}<input type="file" accept="image/*"></label>`).join('')}</div>
+    ${elegir ? `<p style="margin:14px 0 0;font-weight:700">Elegí tus ${elegir} colores</p>
+    <div class="tonos" id="r2-tonos">${ops.map(t => `<label class="tono"><input type="checkbox" value="${t.id}" ${R2.tonos.includes(t.id) ? 'checked' : ''}><span class="sw" style="background:${t.hex || '#ddd'}"></span><small>${t.nom}</small></label>`).join('')}</div>` : ''}
+    <button class="btn" id="r2-enviar" style="margin-top:16px">Quiero mi segunda collab</button>
+    <p class="r2-err oculto" id="r2-err"></p>`;
+  b.querySelectorAll('.r2-slot input').forEach(inp => inp.addEventListener('change', async ev => {
+    const fl = ev.target.files && ev.target.files[0]; if (!fl) return;
+    const n = Number(ev.target.closest('.r2-slot').dataset.n);
+    try { R2.fotos[n] = await achicarR2(fl); } catch { alert('No pudimos abrir esa foto. Sacale una captura de pantalla y subí la captura. Si sigue sin andar, abrí este link en Safari o Chrome en vez de dentro de WhatsApp o Instagram.'); }
+    pintarRonda2(e);
+  }));
+  const tz = b.querySelector('#r2-tonos');
+  if (tz) tz.addEventListener('change', () => {
+    let sel = [...tz.querySelectorAll('input:checked')].map(i => i.value);
+    if (sel.length > elegir){ sel = sel.slice(-elegir); tz.querySelectorAll('input').forEach(i => { i.checked = sel.includes(i.value); }); }
+    R2.tonos = sel;
+  });
+  b.querySelector('#r2-enviar').addEventListener('click', async ev => {
+    const err = b.querySelector('#r2-err'), fotos = R2.fotos.filter(Boolean);
+    const mal = t => { err.textContent = t; err.classList.remove('oculto'); };
+    if (!fotos.length) return mal('Subí al menos una foto de tus uñas.');
+    if (elegir && R2.tonos.length !== elegir) return mal(`Elegí ${elegir} colores.`);
+    ev.target.disabled = true; ev.target.textContent = 'Enviando…';
+    try {
+      const j = await api('pedir_ronda2', { fotos, tonos: R2.tonos });
+      if (!j.ok) throw new Error(j.error || 'error');
+      if (j.creadora) D = Object.assign(D, j.creadora); else D.ronda2 = { estado: 'pedida', tonos: R2.tonos };
+      pintarRonda2(e);
+    } catch (x) { ev.target.disabled = false; ev.target.textContent = 'Quiero mi segunda collab'; mal('No se pudo enviar. Probá de nuevo en un ratito.'); }
+  });
+}
+
+const LZ = { fotos: [], resp: {}, sec: false };
+const ESTADOS_LZ = ['invitada','ficha_completa','briefing_ok','enviado','recibido','cambios','entregado','publicado','cumplida','vencida','sin_respuesta'];
+
+let LZ_ID = null;
+const LANZS = () => (CFG.lanzamientos && CFG.lanzamientos.length ? CFG.lanzamientos : (CFG.lanzamiento ? [CFG.lanzamiento] : []));
+const lzDe = id => (D && D.lanzs && D.lanzs[id]) || (D && CFG.lanzamiento && id === CFG.lanzamiento.id ? D.lanz : null) || null;
+const lzAbierta = L => !!(L && L.abierta && (!L.hasta || hoyAR() <= L.hasta));
+const lzVisibles = e => D ? LANZS().filter(L => lzDe(L.id) || (ESTADOS_LZ.includes(e) && (lzAbierta(L) || QS.get('ver') === L.id))) : [];
+function pintarLanz(e){
+  const b = $('#bloque-lanz'), vis = lzVisibles(e);
+  if (!LZ_ID || !vis.some(x => x.id === LZ_ID)){
+    const q = QS.get('ver'), est = x => (lzDe(x.id) || {});
+    LZ_ID = (vis.find(x => x.id === q) || vis.find(x => est(x).estado === 'elegida' && !est(x).aprobadoEn)
+      || vis.slice().reverse().find(x => lzAbierta(x) && !lzDe(x.id)) || vis[0] || {}).id || null;
+  }
+  const L = vis.find(x => x.id === LZ_ID) || null, l = L ? lzDe(L.id) : null;
+  const ver = !!L;
+  b.classList.toggle('oculto', !ver);
+  $('#a-talones').style.display = ver ? '' : 'none'; ajustarAccesos();
+  const lzA = $('#a-talones span'); if (lzA && L) lzA.textContent = vis.length > 1 ? 'Campañas' : (L.corto || L.titulo);
+  const paraBanner = vis.slice().reverse().find(x => lzAbierta(x) && !lzDe(x.id));
+  $('#lz-banner').classList.toggle('oculto', !paraBanner);
+  if (paraBanner){ $('#lz-banner').innerHTML = `${paraBanner.banner || `✨ <b>${paraBanner.titulo}</b>`}<span>Postulate →</span>`; $('#lz-banner').dataset.lz = paraBanner.id; }
+  if (!ver) return;
+  const SW = vis.length > 1 ? `<div class="lz-sw" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${vis.map(x => `<button class="btn sec" data-lzsw="${x.id}" style="width:auto;padding:6px 12px;font-size:.85rem;${x.id === L.id ? 'opacity:1;font-weight:700' : 'opacity:.6'}">${x.corto || x.titulo}</button>`).join('')}</div>` : '';
+  b.onclick = ev => { const sw = ev.target.closest('[data-lzsw]'); if (!sw || sw.dataset.lzsw === LZ_ID) return; LZ_ID = sw.dataset.lzsw; LZ.fotos = []; LZ.resp = {}; LZ.sec = false; pintarLanz(e); };
+  const secreto = L.mostrarSecreto === false ? '' : `<div class="lz-secreto">${L.secreto}</div>`;
+  if (l && l.estado === 'postulada'){
+    b.innerHTML = SW + `<h2>${L.titulo} 💛</h2><small>Recibimos tu postulación. Elegimos ${L.cupo} creadoras entre todas y te avisamos por WhatsApp si quedaste.</small>${secreto}`;
+    return;
+  }
+  if (l && l.estado === 'descartada'){
+    b.innerHTML = SW + `<h2>${L.titulo}</h2><small>Esta vez no quedaste para el lanzamiento. Gracias por postularte 💛 Te avisamos en la próxima.</small>`;
+    return;
+  }
+  if (l && l.estado === 'no_apta'){
+    b.innerHTML = SW + `<h2>${L.titulo}</h2><small>${L.noApta}</small>`;
+    return;
+  }
+  if (l && l.estado === 'elegida'){
+    const dias = l.dias || {}, links = l.links || {}, hechos = Object.keys(dias).length;
+    b.innerHTML = SW + `<h2>¡Quedaste en ${L.titulo}! 🎉</h2>
+      ${l.despachadoEn ? `<div class="lz-req" style="margin-top:10px">📦 <b>Tu producto ya salió.</b>${CFG.diasEnvio ? ` Llega en ${CFG.diasEnvio} días.` : ''}${l.seguimiento ? ` <a href="${l.seguimiento.url}" target="_blank" rel="noopener">Seguilo en ${l.seguimiento.correo} ↗</a>${l.seguimiento.tipo === 'remito' ? `<br><small>En la página elegí «Remito» y poné <b>${l.seguimiento.codigo}</b>.</small>` : ''}` : ''}</div>` : ''}
+      ${L.producto ? `<details class="lz-broll" style="margin-top:12px" open><summary><b>Qué es y qué contar</b></summary>
+        <p style="margin:8px 0">${L.producto.que}</p>
+        <p style="margin:10px 0 4px"><b>Lo que tiene que quedar claro</b></p><ul>${L.producto.decir.map(t => `<li>${t}</li>`).join('')}</ul>
+        <p style="margin:10px 0 4px"><b>Cómo se usa</b> (mostralo así)</p><ol>${L.producto.modo.map(t => `<li>${t}</li>`).join('')}</ol>
+        <p style="margin:10px 0 4px"><b>Qué tiene</b></p><ul>${L.producto.activos.map(([n, t]) => `<li><b>${n}</b>: ${t}</li>`).join('')}</ul>
+        <p style="margin:10px 0 0"><small>${L.producto.nota}</small></p></details>` : ''}
+      ${L.elegida ? `<small>${L.elegida}</small>` : ''}
+      ${(L.noDecir || []).length ? `<details class="lz-broll" style="margin-top:12px"><summary><b>Lo que no se dice ni se hace</b></summary><ul>${L.noDecir.map(t => `<li>${t}</li>`).join('')}</ul></details>` : ''}
+      ${L.semana.length ? `<small>Tu semana: tildá cada día cuando lo grabes. ${hechos} de ${L.semana.length} hechos.</small>` : ''}
+      ${L.semana.map((t, i) => `<label class="lz-dia ${dias[i+1] ? 'hecho' : ''}"><input type="checkbox" data-dia="${i+1}" ${dias[i+1] ? 'checked' : ''}><span><b>Día ${i+1}.</b> ${t}</span></label>`).join('')}
+      ${L.entregas.length ? '<h3 style="margin:18px 0 4px">Lo que entregás</h3>' : ''}
+      ${L.entregas.map(x => `<div class="lz-ent"><b>${x.t}</b>${links[x.id] ? ' <span style="color:var(--acento)">✓ cargado</span>' : ''}<small style="display:block;margin-top:2px">${x.a}</small>
+        <input type="url" data-ent="${x.id}" placeholder="Pegá el link acá" value="${links[x.id] ? links[x.id].url.replace(/"/g, '&quot;') : ''}">
+        <button class="btn sec" data-guardar="${x.id}" style="width:100%">${links[x.id] ? 'Cambiar el link' : 'Guardar el link'}</button></div>`).join('')}
+      ${(L.broll || []).length ? `<details class="lz-broll" style="margin-top:14px"><summary><b>Las ${L.broll.length} tomas de b-roll</b></summary><ol>${L.broll.map(t => `<li>${t}</li>`).join('')}</ol></details>` : ''}
+      ${L.gpt ? `<a class="btn sec" href="${L.gpt}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:12px">Armá tus guiones con el GPT</a>` : ''}
+      <div class="lz-gana" style="margin-top:14px">${L.ganas}.${D.codigo ? ` Tu código: <b>${D.codigo}</b>.` : ''}${l.aprobadoEn ? '<br><b>✓ Videos aprobados: ya se te acreditó el pago fijo.</b>' : ''}</div>
+      ${secreto}<p class="r2-err oculto" id="lz-err"></p>`;
+    const err = t => { const x = b.querySelector('#lz-err'); x.textContent = t; x.classList.remove('oculto'); };
+    b.querySelectorAll('[data-dia]').forEach(inp => inp.addEventListener('change', async () => {
+      const n = Number(inp.dataset.dia);
+      try {
+        if (DEMO){ if (inp.checked) dias[n] = Date.now(); else delete dias[n]; l.dias = dias; }
+        else { const j = await api('lanz_dia', { n, no: !inp.checked, lanz: L.id }); if (!j.ok) throw 0; if (j.creadora) D = Object.assign(D, j.creadora); }
+        pintarLanz(e);
+      } catch { inp.checked = !inp.checked; err('No se pudo guardar. Probá de nuevo.'); }
+    }));
+    b.querySelectorAll('[data-guardar]').forEach(bt => bt.addEventListener('click', async () => {
+      const tipo = bt.dataset.guardar, url = b.querySelector(`[data-ent="${tipo}"]`).value.trim();
+      if (!/^https?:\/\/\S+$/i.test(url)) return err('Pegá un link que empiece con https://');
+      bt.disabled = true; bt.textContent = 'Guardando…';
+      try {
+        if (DEMO){ l.links = Object.assign(l.links || {}, { [tipo]: { url, en: Date.now() } }); }
+        else { const j = await api('lanz_link', { tipo, url, lanz: L.id }); if (!j.ok) throw new Error(j.error || ''); if (j.creadora) D = Object.assign(D, j.creadora); }
+        pintarLanz(e);
+      } catch (x) { bt.disabled = false; bt.textContent = 'Guardar el link'; err(/instagram/.test(x.message) ? 'Ese no es un link de un reel de Instagram.' : 'No se pudo guardar. Probá de nuevo.'); }
+    }));
+    return;
+  }
+
+  b.innerHTML = SW + `<h2>${L.titulo} · postulate ✨</h2>
+    <small>${L.intro}</small>
+    <div class="lz-req"><b>Para postularte tenés que…</b><br>${L.requisito}</div>
+    <div class="lz-haces">${(L.haces || []).map(t => `<div>${t}</div>`).join('')}</div>
+    <div class="lz-gana">${L.ganas}</div>
+    <p style="margin:12px 0 0;font-weight:700">${L.fotos.q}</p><small>${L.fotos.a}</small>
+    <div class="r2-fotos">${[0,1].map(n => `<label class="r2-slot" data-n="${n}">${LZ.fotos[n] ? `<img src="${LZ.fotos[n]}" alt="Foto ${n+1}">` : ((L.fotos.slots || ['📷 De atrás', '📷 De cerca'])[n])}<input type="file" accept="image/*"></label>`).join('')}</div>
+    ${L.preguntas.map(p => `<p class="lz-q">${p.q}</p><div class="lz-ops">${p.ops.map(([id, t]) => `<label><input type="radio" name="lz-${p.id}" value="${id}" ${LZ.resp[p.id] === id ? 'checked' : ''}> ${t}</label>`).join('')}</div>`).join('')}
+    <label class="lz-sec"><input type="checkbox" id="lz-secreto" ${LZ.sec ? 'checked' : ''}> ${L.secreto}</label>
+    <button class="btn" id="lz-enviar" style="margin-top:14px">Enviar mi postulación</button>
+    <p class="r2-err oculto" id="lz-err"></p>`;
+  b.querySelectorAll('.r2-slot input').forEach(inp => inp.addEventListener('change', async ev => {
+    const fl = ev.target.files && ev.target.files[0]; if (!fl) return;
+    const n = Number(ev.target.closest('.r2-slot').dataset.n);
+    try { LZ.fotos[n] = await achicarR2(fl); } catch { alert('No pudimos abrir esa foto. Sacale una captura de pantalla y subí la captura. Si sigue sin andar, abrí este link en Safari o Chrome en vez de dentro de WhatsApp o Instagram.'); }
+    pintarLanz(e);
+  }));
+  b.querySelectorAll('.lz-ops input').forEach(inp => inp.addEventListener('change', () => { LZ.resp[inp.name.slice(3)] = inp.value; }));
+  b.querySelector('#lz-secreto').addEventListener('change', ev => { LZ.sec = ev.target.checked; });
+  b.querySelector('#lz-enviar').addEventListener('click', async ev => {
+    const err = b.querySelector('#lz-err'), fotos = LZ.fotos.filter(Boolean);
+    const mal = t => { err.textContent = t; err.classList.remove('oculto'); };
+    if (!fotos.length) return mal('Subí al menos una foto.');
+    if (L.preguntas.some(p => !LZ.resp[p.id])) return mal('Respondé las preguntas.');
+    if (!LZ.sec) return mal('Tildá la casilla de abajo.');
+    ev.target.disabled = true; ev.target.textContent = 'Enviando…';
+    try {
+      if (DEMO){ const no = L.preguntas.some(p => (p.noApta || []).includes(LZ.resp[p.id])); (D.lanzs = D.lanzs || {})[L.id] = { estado: no ? 'no_apta' : 'postulada', resp: LZ.resp, en: Date.now() }; if (CFG.lanzamiento && L.id === CFG.lanzamiento.id) D.lanz = D.lanzs[L.id]; }
+      else { const j = await api('lanz_postular', { fotos, resp: LZ.resp, lanz: L.id }); if (!j.ok) throw new Error(j.error || 'error'); if (j.creadora) D = Object.assign(D, j.creadora); }
+      pintarLanz(e);
+    } catch (x) { ev.target.disabled = false; ev.target.textContent = 'Enviar mi postulación'; mal('No se pudo enviar. Probá de nuevo en un ratito.'); }
+  });
+}
+
+function pintarCollab(e){
+  const b = $('#bloque-collab');
+  const ver = !CREADORA_PUBLICA() && e === 'publicado' && D.reel && D.reel.url && !D.reel.collab;
+  b.classList.toggle('oculto', !ver);
+  if (!ver) return;
+  if (D.dijoAceptoEn){
+    $('#collab-tit').textContent = 'Nos avisaste que la aceptaste';
+    $('#collab-txt').textContent = 'Todavía no la vemos en el reel. A veces Instagram tarda unos minutos: probá de nuevo en un rato. Si ya la aceptaste, quedó avisado y lo revisa el equipo.';
+    $('#btn-collab').textContent = 'Verificar de nuevo';
+  }
+}
+document.addEventListener('click', async ev => {
+  if (!ev.target || ev.target.id !== 'btn-collab') return;
+  const btn = ev.target; btn.disabled = true; const antes = btn.textContent; btn.textContent = 'Verificando…';
+  try {
+    const r = await api('acepte', {});
+    if (r && r.collab){ D.reel = { ...(D.reel || {}), collab: true }; }
+    else { D.dijoAceptoEn = Date.now(); }
+    pintarEstado();
+  } catch { alert('No se pudo verificar. Probá de nuevo en un rato.'); }
+  btn.disabled = false; if (btn.textContent === 'Verificando…') btn.textContent = antes;
+});
+
+async function api(accion, datos){
+  if (DEMO) return demo(accion, datos);
+  const r = await fetch(API, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ accion, marca: MARCA, token: TOKEN, ...datos })
+  });
+  if (!r.ok) throw new Error('http '+r.status);
+  return r.json();
+}
+
+let _mem = null;
+const _ls = {
+  leer(){ try { return JSON.parse(localStorage.getItem(MARCA + '_demo')||'null'); } catch { return _mem; } },
+  guardar(v){ _mem = v; try { localStorage.setItem(MARCA + '_demo', JSON.stringify(v)); } catch {} }
+};
+
+function demoRespuestas(){
+  const ps = (CFG.formulario || {}).preguntas || [], kpr = CFG.kitPorRespuesta || {};
+  const p1 = ps.find(p => p.campo === kpr.campo), pa = ps.find(p => p.campo === 'angulo');
+  const r1 = p1 && p1.ops && p1.ops[0] ? p1.ops[0][0] : null;
+  const ra = pa && pa.opsPor && r1 && (pa.opsPor[r1] || [])[0] ? pa.opsPor[r1][0][0] : null;
+  return r1 ? { [kpr.campo || 'problema']: r1, problema: r1, angulo: ra } : { problema: 'piel', angulo: 'manos' };
+}
+function demo(accion, datos){
+  const g = _ls.leer() || {
+    estado:'invitada', ig:'sofi.deco', nivel:1,
+    nombre:'Sofía Pérez', tel:'11 5555 1234', email:'sofi@mail.com',
+    provincia:'Córdoba', tonos: CFG.kitPorRespuesta ? [] : opcionesTodas().slice(-2).map(t => t.id),
+
+    ...(CFG.kitPorRespuesta ? { kit: CFG.opciones[0] && CFG.opciones[0].id, videos: 'dos', kit2: CFG.unKitDosVideos ? null : (CFG.opciones[1] || CFG.opciones[0] || {}).id, ...demoRespuestas() } : {})
+  };
+  if (accion === 'ficha'){ Object.assign(g, datos.ficha, {estado:'ficha_completa'}); }
+  if (accion === 'briefing'){ g.estado = 'briefing_ok'; }
+  if (accion === 'cobro'){ g.cobro = { alias: datos.alias, titular: datos.titular }; }
+  if (accion === 'entregar_cyber'){ g.cyberVideos = (g.cyberVideos || []).concat([{ n: (g.cyberVideos || []).length + 1, drive: datos.drive, reel: datos.ig ? { url: datos.ig, views: 0 } : null, tiktok: datos.tiktok ? { url: datos.tiktok, views: 0 } : null }]); }
+  if (accion === 'entregar_extra'){ g.extras = g.extras || []; const n = datos.n || g.extras.length + 1, p = g.extras[n-1] || {}, nuevo = p.drive !== datos.drive;
+    g.extras[n-1] = { ...p, n, drive: datos.drive, aprobadoEn: nuevo ? null : p.aprobadoEn, cambiosMotivo: nuevo ? null : p.cambiosMotivo,
+      reel: datos.ig ? { url: datos.ig, views: 0 } : p.reel || null, tiktok: datos.tiktok ? { url: datos.tiktok, views: 0 } : p.tiktok || null }; }
+  if (accion === 'llego'){ g.estado = 'recibido'; g.deadline = Date.now()+CFG.diasParaPublicar*864e5; }
+  if (accion === 'reel'){ g.estado = 'publicado'; g.reel = datos.url; }
+  if (accion === 'entregar'){
+    if (CREADORA_PUBLICA() && !datos.ig){
+      const n = datos.n === 2 ? 2 : 1;
+      g.entregas = g.entregas || [];
+      g.entregas[n-1] = { n, drive: datos.drive, aprobadoEn: null };
+      if (n === 1){ g.entrega = { drive: datos.drive }; g.aprobadoVideoEn = null; }
+      if (!['publicado','cumplida'].includes(g.estado)) g.estado = 'entregado';
+    } else if (CREADORA_PUBLICA()){
+      const n = datos.n === 2 ? 2 : 1;
+      g.entregas = g.entregas || [];
+      g.entregas[n-1] = { ...(g.entregas[n-1] || {}), n, drive: datos.drive, reel: { url: datos.ig, collab: true, views: 0 }, tiktok: datos.tiktok ? { url: datos.tiktok, views: 0 } : null };
+      if (n === 1){ g.entrega = { drive: datos.drive }; g.reel = { url: datos.ig, collab: true, views: 0 }; g.tiktok = datos.tiktok ? { url: datos.tiktok, views: 0 } : null; }
+      if (g.estado !== 'publicado' && g.estado !== 'cumplida') g.estado = 'publicado';
+    } else { g.estado = 'entregado'; g.entrega = { drive: datos.drive }; }
+  }
+  if (accion === 'kit2'){ if (datos.soloUno){ g.kit2 = null; g.videos = 'uno'; } else g.kit2 = datos.kit2; }
+  if (accion === 'aprobar_video'){
+    g.entregas = g.entregas || [];
+    g.entregas[0] = { ...(g.entregas[0] || { n: 1, drive: (g.entrega && g.entrega.drive) || 'https://drive.google.com/demo' }), aprobadoEn: Date.now() };
+    g.aprobadoVideoEn = Date.now(); g.estado = 'entregado';
+  }
+  if (accion === 'avanzar'){
+    g.estado = datos.a;
+    g.codigo = CFG.cupon ? 'SOFI10' : null;
+    if (datos.a === 'recibido') g.deadline = Date.now()+5*864e5;
+
+    if (datos.a === 'enviado') g.seguimiento = { codigo: '360003121621210', correo: 'Andreani', tipo: 'seguimiento', url: 'https://www.andreani.com/envio/360003121621210' };
+    if (datos.a === 'cumplida') g.nivel = 2;
+    if (['publicado','cumplida'].includes(datos.a)){
+      g.reel = { url:'#', views: 62400 };
+      g.ventas = 11; g.facturado = 220000; g.posicionMes = 2;
+    }
+  }
+  _ls.guardar(g);
+  return Promise.resolve({ok:true, creadora:g});
+}
+
+const ELEGIR = () => CFG.elegir || 0;
+
+function kit2Repetido(){
+  return !!(CFG.kitPorRespuesta && !CFG.kit2Igual && !CFG.unKitDosVideos && D && D.videos === 'dos' && D.kit2 && D.kit2 === D.kit &&
+    ['por_revisar','revisar','en_cola','invitada','ficha_completa','briefing_ok'].includes(D.estado));
+}
+function montarKit2Fix(){
+  document.querySelectorAll('.kit2-fix').forEach(x => x.remove());
+  if (!kit2Repetido()) return;
+  const lleno = id => { const c = CFG.cupos, u = CFG.cuposUsados; if (!c || !u) return false;
+    const tope = (c.tanda1 && c.tanda1[id] != null) ? c.tanda1[id] : (c.kit && c.kit[id]); return tope != null && ((u.kit[id] || {}).aprobadas || 0) >= tope; };
+  const ops = (CFG.opciones || []).filter(o => o.id !== D.kit && !lleno(o.id));
+  const html = `<div class="kit2-fix">
+      <b>Tus dos kits quedaron iguales (${nombreKit(D.kit)} y ${nombreKit(D.kit)}).</b> ${ops.length ? 'Elegí el producto de tu segundo video:' : 'Por ahora no queda cupo en otro producto.'}
+      <div class="kit2-ops">${ops.map(o => `<button type="button" data-k="${o.id}"><i style="background:${o.hex || 'var(--rosa)'}"></i>${o.nom}</button>`).join('')}<button type="button" data-uno="1">Hago 1 solo video</button></div>
+      <small>Si querés dos iguales, avisanos por la comunidad.</small></div>`;
+  const enFicha = $('#kits-lista'), enEstado = $('#kit2-estado');
+  if (enFicha && !$('#card-kits').classList.contains('oculto')) enFicha.insertAdjacentHTML('afterend', html);
+  if (enEstado) enEstado.innerHTML = html;
+  document.querySelectorAll('.kit2-fix button').forEach(b => b.onclick = async () => {
+    document.querySelectorAll('.kit2-fix button').forEach(x => x.disabled = true); b.textContent = 'Guardando…';
+    try {
+      D = (await api('kit2', b.dataset.uno ? { soloUno: true } : { kit2: b.dataset.k })).creadora;
+      pintarKits(); montarKit2Fix(); if (typeof pintarEstado === 'function' && $('#v-estado') && !$('#v-estado').classList.contains('oculto')) pintarEstado();
+      alert(b.dataset.uno ? 'Listo: quedaste con 1 video.' : `Listo: tu segundo kit es ${nombreKit(D.kit2)}.`);
+    } catch { alert('No se pudo guardar. Probá de nuevo.'); montarKit2Fix(); }
+  });
+}
+function pintarKits(){
+  if (!CFG.kitPorRespuesta || !D) return;
+  const ids = [D.kit, D.videos === 'dos' ? D.kit2 : null].filter(Boolean);
+  if (!ids.length) return;
+  $('#card-kits').classList.remove('oculto');
+  $('#kits-tit').textContent = ids.length > 1 ? ((CFG.eleccion && CFG.eleccion.tituloFicha) || 'Tus kits') : 'Tu kit';
+  $('#kits-nota').innerHTML = ids.length > 1 ? ((CFG.eleccion && CFG.eleccion.nota) || 'Un kit por video.') : 'Salió de lo que contaste al aplicar.';
+  $('#kits-lista').innerHTML = ids.map((id, n) => { const k = kitInfo(id) || { nom: id }; return `
+    <div><i style="background:${k.hex || 'var(--rosa)'}">${n + 1}</i><span><b>${k.nom}</b>${k.desc ? `<small>${k.desc}</small>` : ''}</span></div>`; }).join('')
+    + (() => { const tot = ids.reduce((a, id) => a + ((kitInfo(id) || {}).valor || 0), 0);
+        return tot ? `<p style="margin:10px 0 0"><b>Recibís $${tot.toLocaleString('es-AR')} en productos</b> (valor en la tienda).</p>` : ''; })();
+  montarKit2Fix();
+}
+function pintarTonos(){
+  if (!ELEGIR()){ $('#card-tonos').classList.add('oculto'); return; }
+  $('#kit-nota').innerHTML = (CFG.eleccion && CFG.eleccion.nota) || '';
+  $('#err-tonos').textContent = (CFG.eleccion && CFG.eleccion.error) || `Elegí exactamente ${ELEGIR()}`;
+  $('#tonos').innerHTML = CFG.opciones.map(t => `
+    <label class="tono">
+      <input type="checkbox" name="tono" value="${t.id}">
+      ${t.hex ? `<span class="sw" style="background:${t.hex}"></span>` : `<span class="sw txt">${t.nom.slice(0,2)}</span>`}
+      <span class="nm">${t.nom}</span>
+    </label>`).join('');
+  $('#tonos').addEventListener('change', () => {
+    const sel = [...document.querySelectorAll('input[name=tono]:checked')];
+    document.querySelectorAll('.tono').forEach(l =>
+      l.classList.toggle('off', sel.length >= ELEGIR() && !l.querySelector('input').checked));
+    if (sel.length === ELEGIR()) $('#err-tonos').style.display = 'none';
+  });
+}
+
+function aplicarPais(){
+  if ((CFG.pais || {}).codigo !== 'cl') return;
+  const lab = (n) => { const i = document.querySelector(`[name=${n}]`); return i && i.closest('label'); };
+  const poner = (n, lb, err, ph) => { const l = lab(n); if (!l) return; l.querySelector('.lb').textContent = lb;
+    if (err) l.querySelector('.err').textContent = err; if (ph != null) l.querySelector('input,select').placeholder = ph; };
+  poner('dni', 'RUT', 'Falta el RUT', '12.345.678-9'); const dni = document.querySelector('[name=dni]'); if (dni) dni.inputMode = 'text';
+  const tl = lab('tel'); if (tl) { tl.querySelector('.lb').innerHTML = 'WhatsApp <span class="hint">tu celular, empieza con 9</span>'; tl.querySelector('input').placeholder = '9 1234 5678'; }
+  poner('calle', 'Calle', null, 'Av. Providencia');
+  const cp = lab('cp'); if (cp) { cp.querySelector('input').required = false; cp.querySelector('.lb').innerHTML = 'Código postal <span class="hint">opcional</span>'; }
+  poner('localidad', 'Comuna', 'Falta la comuna', 'Providencia');
+  poner('provincia', 'Región', 'Elegí una');
+  const bc = document.getElementById('bloque-cobro');
+  if (bc) { bc.querySelector('small[style*="margin-bottom:10px"]').textContent = 'Banco, tipo y número de cuenta (o tu Cuenta RUT) y el nombre del titular.';
+    document.getElementById('pl-alias').placeholder = 'Ej: BancoEstado · Cuenta RUT · 12345678'; }
+}
+function pintarProvincias(){
+  aplicarPais();
+  const s = document.querySelector('select[name=provincia]');
+  (CFG.provincias || []).forEach(p => s.insertAdjacentHTML('beforeend', `<option>${p}</option>`));
+}
+
+function precargar(){
+  if (!D) return;
+  [['nombre',D.nombre],['tel',D.tel],['email',D.email],['provincia',D.provincia]]
+    .forEach(([campo, valor]) => {
+      if (!valor) return;
+      const c = document.querySelector(`#form-ficha [name="${campo}"]`);
+      if (c && !c.value) c.value = valor;
+    });
+  if (ELEGIR() && Array.isArray(D.tonos) && D.tonos.length === ELEGIR()){
+    D.tonos.forEach(id => {
+      const c = document.querySelector(`#tonos input[value="${id}"]`);
+      if (c) c.checked = true;
+    });
+    document.querySelector('#tonos')?.dispatchEvent(new Event('change'));
+  }
+
+  const yaTiene = D.nombre && D.tel && D.email;
+  if (yaTiene){
+    TITULOS[1] = ['Confirmá tus datos', 'Los trajimos de tu aplicación. Corregí lo que haga falta.'];
+    const t = document.querySelector('#paso-tit');
+    if (t && PASO === 1){ t.textContent = TITULOS[1][0]; document.querySelector('#paso-sub').textContent = TITULOS[1][1]; }
+  }
+}
+
+function validar(f){
+  let ok = true;
+  f.querySelectorAll('[required]').forEach(c => {
+    if (c.type === 'checkbox') return;
+    const malo = !c.value.trim() || (c.type === 'email' && !/^\S+@\S+\.\S+$/.test(c.value));
+    c.closest('label').classList.toggle('malo', malo);
+    if (malo) ok = false;
+  });
+  if (ELEGIR()){
+    const tonos = [...document.querySelectorAll('input[name=tono]:checked')];
+    $('#err-tonos').style.display = tonos.length === ELEGIR() ? 'none' : 'block';
+    if (tonos.length !== ELEGIR()) ok = false;
+  }
+  const t = f.querySelector('[name=terminos]');
+  $('#err-terminos').style.display = t.checked ? 'none' : 'block';
+  if (!t.checked) ok = false;
+  return ok;
+}
+
+let PASO = 1;
+const TITULOS = {
+  1: ['Tus datos',              'Empezamos por lo básico.'],
+  2: ['¿A dónde te lo mandamos?','Para que el kit llegue bien.'],
+  3: ['Último paso',             'Confirmá y armamos tu kit.']
+};
+function irAPaso(n){
+  PASO = n;
+  document.querySelectorAll('.paso').forEach(p =>
+    p.classList.toggle('oculto', +p.dataset.paso !== n));
+  document.querySelectorAll('#pasos-barra i').forEach((b,i) =>
+    b.classList.toggle('on', i < n));
+  $('#hero-paso').textContent = `Paso ${n} de 3`;
+  $('#paso-tit').textContent = TITULOS[n][0];
+  $('#paso-sub').textContent = TITULOS[n][1];
+  $('#hero-bienvenida').classList.toggle('oculto', n !== 1);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function validaPaso(n){
+  const cont = document.querySelector(`.paso[data-paso="${n}"]`);
+  let ok = true;
+  cont.querySelectorAll('[required]').forEach(c => {
+    if (c.type === 'checkbox') return;
+    const malo = !c.value.trim() || (c.type === 'email' && !/^\S+@\S+\.\S+$/.test(c.value));
+    c.closest('label').classList.toggle('malo', malo);
+    if (malo) ok = false;
+  });
+  if (!ok) cont.querySelector('.malo')?.scrollIntoView({block:'center',behavior:'smooth'});
+  return ok;
+}
+document.querySelectorAll('[data-ir]').forEach(b => b.addEventListener('click', () => {
+  const destino = +b.dataset.ir;
+  if (destino > PASO && !validaPaso(PASO)) return;
+  guardarBorrador();
+  irAPaso(destino);
+}));
+
+const K_BORRADOR = () => MARCA + '_borrador';
+function guardarBorrador(){
+  try {
+    const d = Object.fromEntries(new FormData($('#form-ficha')).entries());
+    localStorage.setItem(K_BORRADOR(), JSON.stringify({paso: PASO, d}));
+  } catch {}
+}
+function traerBorrador(){
+  try {
+    const b = JSON.parse(localStorage.getItem(K_BORRADOR()) || 'null');
+    if (!b) return;
+    Object.entries(b.d).forEach(([k,v]) => {
+      const c = document.querySelector(`#form-ficha [name="${k}"]`);
+      if (c && c.type !== 'checkbox') c.value = v;
+    });
+    if (b.paso > 1) irAPaso(b.paso);
+  } catch {}
+}
+
+$('#form-ficha').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target;
+  if (!validar(f)) return;
+  const b = $('#btn-ficha'); b.disabled = true; b.textContent = 'Guardando…';
+  const ficha = Object.fromEntries(new FormData(f).entries());
+  ficha.tonos = [...document.querySelectorAll('input[name=tono]:checked')].map(c => c.value);
+  delete ficha.tono;
+  try {
+    D = (await api('ficha', {ficha})).creadora;
+    try { localStorage.removeItem(K_BORRADOR()); } catch {}
+    cabecera(); pintarBriefing(); modoBriefing(); ver('v-brief');
+  }
+  catch { b.disabled = false; b.textContent = 'Guardar y seguir'; alert('No pudimos guardar. Probá de nuevo.'); }
+});
+
+$('#chk-brief').addEventListener('change', e => $('#btn-brief').disabled = !e.target.checked);
+$('#btn-brief').addEventListener('click', async () => {
+  const b = $('#btn-brief');
+  if (b.dataset.volver){ pintarEstado(); ver('v-estado'); return; }
+  b.disabled = true; b.textContent = 'Confirmando…';
+  try { D = (await api('briefing', {})).creadora; pintarEstado(); ver('v-estado'); }
+  catch { b.disabled = false; b.textContent = 'Confirmar y activar mi envío'; }
+});
+
+$('#btn-cobro').addEventListener('click', async () => {
+  const b = $('#btn-cobro'), alias = $('#pl-alias').value.trim(), titular = $('#pl-titular').value.trim();
+  if (!alias || titular.length < 3) { alert((CFG.pais || {}).codigo === 'cl' ? 'Completá tu banco y número de cuenta y el nombre del titular.' : 'Completá tu alias o CBU y el nombre del titular.'); return; }
+  b.disabled = true; b.textContent = 'Guardando…';
+  try { D = (await api('cobro', { alias, titular })).creadora; $('#pl-ok').classList.remove('oculto'); pintarPlata(); }
+  catch { alert((CFG.pais || {}).codigo === 'cl' ? 'Revisá los datos: banco, tipo y número de cuenta.' : 'Revisá el alias (6 a 20 letras, números o puntos) o el CBU (22 números).'); }
+  b.disabled = false; b.textContent = 'Guardar mis datos';
+});
+
+$('#btn-llego').addEventListener('click', async () => {
+  const b = $('#btn-llego'); b.disabled = true; b.textContent = 'Listo…';
+  try { D = (await api('llego', {})).creadora; pintarEstado(); }
+  catch { b.disabled = false; b.textContent = 'Sí, ya me llegó'; }
+});
+
+$('#btn-tiktok').addEventListener('click', async () => {
+  const i = $('#in-tiktok'), url = i.value.trim();
+  const ok = /^https?:\/\/(www\.|vm\.|vt\.)?tiktok\.com\//i.test(url);
+  $('#err-tiktok').style.display = ok ? 'none' : 'block';
+  if (!ok) return;
+  const b = $('#btn-tiktok'); b.disabled = true; b.textContent = 'Midiendo…';
+  try { D = (await api('tiktok', {url})).creadora; i.value = ''; b.disabled = false; pintarEstado(); }
+  catch { b.disabled = false; b.textContent = 'Sumar mis views'; alert('No se pudo guardar. Fijate el link y probá de nuevo.'); }
+});
+function armarEntrar(){
+  const err = m => { const e = $('#en-err'); e.textContent = m; e.style.display = m ? 'block' : 'none'; };
+  $('#btn-entrar').addEventListener('click', async () => {
+    const ig = $('#en-ig').value.trim().replace(/^@/, '').toLowerCase(), tel = $('#en-tel').value.trim();
+    if (!ig || tel.replace(/\D/g, '').length < 6){ err('Completá tu @ y tu celular.'); return; }
+    const b = $('#btn-entrar'); b.disabled = true; b.textContent = 'Buscando…'; err('');
+    try {
+      const r = await fetch(API, { method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ accion:'entrar', marca:MARCA, ig, tel }) }).then(x => x.json());
+      if (r.token){ let u = r.link || (location.pathname + '?' + (MARCA !== 'valca' ? 'marca=' + MARCA + '&' : '') + 't=' + r.token); if (QS.get('ver')) u += (u.includes('?') ? '&' : '?') + 'ver=' + encodeURIComponent(QS.get('ver')); location.href = u; return; }
+      if (r.pendiente) err('Tu aplicación todavía está en revisión. Te avisamos por mensaje cuando estés adentro.');
+      else if (r.rechazada) err('Esa aplicación no quedó seleccionada esta vez. Abrimos cupos todos los meses.');
+      else if (r.error === 'tel') err('Ese celular no coincide con el que cargaste al aplicar. Probá con el otro número o escribinos por Instagram.');
+      else err('No encontramos ese @ entre las aplicaciones. Fijate que esté bien escrito.');
+    } catch { err('No se pudo conectar. Probá de nuevo.'); }
+    b.disabled = false; b.textContent = 'Entrar';
+  });
+}
+
+let ENTREGA_N = 1;
+document.querySelectorAll('#segm-videos button').forEach(b => b.addEventListener('click', () => {
+  ENTREGA_N = +b.dataset.n;
+  document.querySelectorAll('#segm-videos button').forEach(x => x.classList.toggle('on', x === b));
+  precargarEntrega();
+}));
+
+function PEND_CUMPLIDA(){
+  if (!D || !CREADORA_PUBLICA()) return 0;
+  const ents = Array.isArray(D.entregas) ? D.entregas : [], tiene = x => !!(x && x.reel && x.reel.url && x.reel.url !== '#');
+  if (D.videos === 'dos' && (ents[0] || D.entrega) && !tiene(ents[1])) return 2;
+  if (ents[0] && ents[0].drive && ents[0].aprobadoEn && !tiene(ents[0]) && !tiene(D.reel)) return 1;
+  return 0;
+}
+
+function entregaActual(){
+  return (D && Array.isArray(D.entregas) && D.entregas[ENTREGA_N - 1]) ||
+    (ENTREGA_N === 1 && D ? { drive: D.entrega && D.entrega.drive, reel: D.reel, tiktok: D.tiktok, aprobadoEn: D.aprobadoVideoEn } : null);
+}
+const MODO_LINKS = () => {
+  if (CFG.entregaDirecta) return true;
+  if (!CREADORA_PUBLICA()) return false;
+  const x = entregaActual();
+  return !!(x && x.drive && (x.aprobadoEn || (x.reel && x.reel.url && x.reel.url !== '#') || (ENTREGA_N === 1 && D.aprobadoVideoEn)));
+};
+function precargarEntrega(){
+  const x = entregaActual();
+  const links = MODO_LINKS();
+  const e = D.estado;
+  $('#in-drive').value = (x && x.drive) || '';
+  $('#in-ig').value = (x && x.reel && x.reel.url && x.reel.url !== '#') ? x.reel.url : '';
+  $('#in-tt').value = (x && x.tiktok && x.tiktok.url) || '';
+  const tieneLinks = !!$('#in-ig').value;
+  $('#lab-drive').classList.toggle('oculto', links);
+  $('#lab-ig').classList.toggle('oculto', !links); $('#lab-tt').classList.toggle('oculto', !links);
+  if (links && CFG.entregaDirecta){
+    $('#subir-tit').textContent = tieneLinks ? '¿Subiste otro?' : 'Subí tu reel';
+    $('#subir-txt').textContent = `Publicá tu reel invitando al evento, etiquetando a @${CFG.cuentaIg}, y pegá el link acá. El TikTok es opcional. Sin historia antes del evento no hay entrada.`;
+    $('#btn-drive').textContent = tieneLinks ? 'Actualizar link' : 'Cargar mi reel';
+  } else if (links){
+    $('#subir-tit').textContent = tieneLinks ? '¿Cambiaste algo?' : '¡Aprobado! Publicalo y cargá los links';
+    $('#subir-txt').textContent = `Subilo a tu Instagram (reel) y a tu TikTok etiquetando a @${CFG.cuentaIg}, y pegá los dos links.`;
+    $('#btn-drive').textContent = tieneLinks ? 'Actualizar links' : 'Cargar mis links';
+  } else {
+    const yaMando = !!(x && x.drive);
+    $('#subir-tit').textContent = e === 'cambios' ? 'Volvé a mandar tu video' : ['vencida','sin_respuesta','devolucion'].includes(e) ? 'Mandanos tu video hoy' : (yaMando ? '¿Cambiaste el video?' : (ENTREGA_N === 2 ? 'Mandanos tu segundo video' : 'Mandanos tu video'));
+    $('#subir-txt').textContent = yaMando ? 'Lo estamos revisando. Todavía no lo publiques: te avisamos apenas esté aprobado.' : 'Pegá el link de la carpeta con el video y las fotos. Todavía no lo publiques: primero lo revisamos.';
+    $('#btn-drive').textContent = yaMando ? 'Actualizar link' : 'Entregar';
+  }
+  pintarCandado();
+}
+
+const CHECK_COMPLETO = () => leerChk().length >= itemsChecklist().length;
+function pintarCandado(){
+  const pide = !MODO_LINKS() && !CHECK_COMPLETO();
+  $('#btn-drive').classList.toggle('bloq', pide);
+  $('#a-chk').textContent = pide ? `🔒 Completá tu checklist para poder entregar (${leerChk().length} de ${itemsChecklist().length}) →` : '✅ Checklist completo';
+  $('#a-chk').classList.toggle('oculto', MODO_LINKS());
+}
+
+$('#btn-drive').addEventListener('click', async () => {
+  if (!MODO_LINKS() && !CHECK_COMPLETO()){
+    alert('Antes de entregar, completá tu checklist: está al final del briefing.');
+    $('#a-chk').click(); return;
+  }
+  const i = $('#in-drive'), drive = i.value.trim();
+  const ok = CFG.entregaDirecta || (/^https?:\/\/\S+\.\S+/i.test(drive) && !/instagram\.com|tiktok\.com/i.test(drive));
+  $('#err-drive').style.display = ok ? 'none' : 'block';
+  if (!ok) return;
+  const datos = { drive, n: ENTREGA_N };
+  if (MODO_LINKS()){
+
+    const ig = $('#in-ig').value.trim().replace(/instagram\.com\/reels\//i, 'instagram.com/reel/'), tt = $('#in-tt').value.trim();
+    const okIg = /instagram\.com\/(reels?|p|tv)\//i.test(ig);
+    const okTt = (CFG.entregaDirecta && !tt) || /^https?:\/\/(www\.|vm\.|vt\.)?tiktok\.com\//i.test(tt);
+    $('#err-ig').style.display = okIg ? 'none' : 'block';
+    $('#err-tt').style.display = okTt ? 'none' : 'block';
+    if (!okIg || !okTt) return;
+    Object.assign(datos, { ig, tiktok: tt, n: ENTREGA_N });
+  }
+  const b = $('#btn-drive'); b.disabled = true; b.textContent = 'Enviando…';
+  try {
+    const r = await api('entregar', datos);
+    D = r.creadora; b.disabled = false; pintarEstado();
+    if (MODO_LINKS() && r.collab === false) alert(`Recibimos tus links, pero en el reel no aparece @${CFG.cuentaIg} etiquetada. Editá la publicación y etiquetala, así cuenta.`);
+  }
+  catch { b.disabled = false; precargarEntrega(); alert('No se pudo enviar. Fijate los links y probá de nuevo.'); }
+});
+
+function copiarCodigo(){
+  const t = $('#codigo-txt').textContent.trim();
+  if (!t || t === '—') return;
+  const fin = () => {
+    $('#codigo').classList.add('ok');
+    $('#codigo-copiar').textContent = '¡Copiado!';
+    setTimeout(() => { $('#codigo').classList.remove('ok'); $('#codigo-copiar').textContent = 'Tocá para copiar'; }, 1800);
+  };
+  navigator.clipboard ? navigator.clipboard.writeText(t).then(fin).catch(fin) : fin();
+}
+$('#codigo').addEventListener('click', copiarCodigo);
+['#a-talones', '#lz-banner'].forEach(q => $(q).addEventListener('click', ev => { const id = ev.currentTarget.dataset.lz; if (id && id !== LZ_ID){ LZ_ID = id; LZ.fotos = []; LZ.resp = {}; LZ.sec = false; pintarLanz(D.estado); } $('#bloque-lanz').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+
+const hoyAR = () => new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10);
+const enVentana = v => !!(v && v.desde && v.hasta && hoyAR() >= v.desde && hoyAR() <= v.hasta);
+const subeCyber = C => !!(C && enVentana({ desde: C.subidaDesde || C.desde, hasta: C.hasta }));
+const pctHoy = () => { const c = CFG.cyber && CFG.cyber.comision; return enVentana(c) ? c.pct : (CFG.plata || {}).comision; };
+
+let inFiltro = null, inVolverA = 'v-estado', inGuiones = null, inAng = {};
+
+async function cargarInspiGuiones(){
+  if (inGuiones || !((CFG.inspiracion || {}).videos || []).some(v => v.guiones)) return;
+  try {
+    const r = await fetch(API, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ accion:'inspiracion', marca: MARCA }) });
+    const j = await r.json();
+    if (j.ok) { inGuiones = j.guiones || {}; pintarInspi(); }
+  } catch (e) { console.warn('inspiracion', e); }
+}
+const escI = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function pintarInspiBanner(){
+  const hay = !!(CFG.inspiracion && (CFG.inspiracion.videos || []).length);
+  ['#in-banner', '#in-banner2'].forEach(id => { const b = $(id); if (b) b.classList.toggle('oculto', !hay); });
+}
+function pintarInspi(){
+  const I = CFG.inspiracion || { videos: [] };
+  $('#in-tit').textContent = I.titulo || 'Videos que vendieron millones';
+  $('#in-intro').textContent = I.intro || 'Videos de otras marcas que se hicieron virales y vendieron muchísimo. No los copies igual: tomá la idea, el gancho y el formato, y hacé tu versión con tu producto.';
+  const nomKit = id => ((CFG.opciones || []).find(o => o.id === id) || {}).nom || id;
+  const angs = [...new Set(I.videos.map(v => v.angulo).filter(Boolean))];
+  if (inFiltro === null) inFiltro = (D && D.kit && angs.includes(D.kit)) ? D.kit : '';
+  $('#in-filtros').innerHTML = angs.length > 1 ? [['', 'Todos'], ...angs.map(a => [a, nomKit(a)])]
+    .map(([k, t]) => `<button type="button" data-a="${escI(k)}" class="${inFiltro === k ? 'on' : ''}">${escI(String(t).replace(/^.*·\s*/, ''))}</button>`).join('') : '';
+  const lista = I.videos.filter(v => !inFiltro || v.angulo === inFiltro || !v.angulo);
+  $('#in-lista').innerHTML = lista.map((v, i) => `
+    <div class="card in-card">
+      <a class="in-vid" href="${escI(v.url)}" target="_blank" rel="noopener">${v.img ? `<img src="${escI(/^https?:/.test(v.img) ? v.img : 'https://creadoras.valca.com.ar/' + v.img)}" alt="" loading="lazy">` : ''}<span class="play">▶ Ver en TikTok</span></a>
+      <div class="in-cuerpo">
+        <small style="text-transform:uppercase;letter-spacing:.06em;font-weight:700;opacity:.65">${escI(v.marca || '')}${v.producto ? ' · ' + escI(v.producto) : ''}</small>
+        <div class="in-cifras">${v.vistas ? `<span>👀 ${escI(v.vistas)} views</span>` : ''}${v.ventas ? `<span>💰 ${escI(v.ventas)} en ventas</span>` : ''}${v.angulo ? `<span>${escI(String(nomKit(v.angulo)).replace(/^.*·\s*/, ''))}</span>` : ''}</div>
+        ${v.gancho ? `<p class="gancho">«${escI(v.gancho)}»</p>` : ''}
+        ${v.porque ? `<p><b>Por qué funcionó:</b> ${escI(v.porque)}</p>` : ''}
+        ${v.comoHacerlo ? `<p><b>Cómo hacer tu versión:</b> ${escI(v.comoHacerlo)}</p>` : ''}
+        ${guionInspi(v, nomKit)}
+      </div>
+    </div>`).join('') || '<p class="lead">Todavía no hay videos para este ángulo.</p>';
+}
+function guionInspi(v, nomKit){
+  if (!v.guiones) return '';
+  const orden = a => { const i = (CFG.opciones || []).findIndex(o => o.id === a); return i < 0 ? 99 : i; };
+  const gs = inGuiones && inGuiones[v.url] && [...inGuiones[v.url]].sort((x, y) => orden(x.angulo) - orden(y.angulo));
+  if (!gs) return `<div class="in-guion"><h4>Tu guion, escena por escena</h4><p class="lead">Cargando los guiones…</p></div>`;
+  const pref = [inAng[v.url], D && D.kit, inFiltro, v.angulo].find(a => a && gs.some(g => g.angulo === a));
+  const g = gs.find(x => x.angulo === pref) || gs[0];
+  const nom = a => String(nomKit(a)).replace(/^.*·\s*/, '');
+  return `<div class="in-guion"><h4>Tu guion, escena por escena</h4>
+    <p>Elegí tu ángulo. Grabalo tal cual, con tu tono.</p>
+    <div class="in-angs">${gs.map(x => `<button type="button" data-u="${escI(v.url)}" data-a="${escI(x.angulo)}" class="${x === g ? 'on' : ''}">${escI(nom(x.angulo))}</button>`).join('')}</div>
+    <p class="gancho">«${escI(g.hook)}»</p>
+    <div class="ej-filas">${(g.filas || []).map(f => `<div class="ej-f"><i>${escI(f.seg)} s</i><b>${escI(f.dice)}</b>${f.ve ? `<small>🎬 ${escI(f.ve)}</small>` : ''}${f.pantalla ? `<small>📝 ${escI(f.pantalla)}</small>` : ''}</div>`).join('')}</div>
+  </div>`;
+}
+document.addEventListener('click', ev => {
+  const a = ev.target.closest('.in-angs button');
+  if (a) { inAng[a.dataset.u] = a.dataset.a; const y = window.scrollY; pintarInspi(); window.scrollTo(0, y); return; }
+  const f = ev.target.closest('#in-filtros button');
+  if (f) { inFiltro = f.dataset.a; pintarInspi(); return; }
+});
+const abrirInspi = desde => { inVolverA = desde; pintarInspi(); ver('v-inspi'); cargarInspiGuiones(); };
+$('#in-banner').addEventListener('click', () => abrirInspi('v-estado'));
+$('#in-banner2').addEventListener('click', () => abrirInspi('v-brief'));
+$('#in-volver').addEventListener('click', () => { if (inVolverA === 'v-estado' && typeof pintarEstado === 'function') pintarEstado(); ver(inVolverA); });
+$('#cy-volver').addEventListener('click', () => { if (typeof pintarEstado === 'function') pintarEstado(); ver('v-estado'); });
+
+function pintarCyber(){
+  const C = CFG.cyber || {}, esc = t => String(t ?? '').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  $('#cy-tit').textContent = C.titulo || 'Cyber Monday';
+  $('#cy-fechas').textContent = C.fechas || 'Cyber Monday';
+  $('#cy-intro').innerHTML = C.intro || '';
+  const out = [];
+  if ((C.ofertas || []).length) out.push(`<h3>Las ofertas</h3><p>Lo que tenés que decir en tu video (y que está en la web esos días):</p><ul class="limpia">${C.ofertas.map(o => `<li><span class="si">✓</span> ${o}</li>`).join('')}</ul>`);
+  if ((C.bonos || []).length) out.push(`<h3>Tus bonos especiales</h3>${C.bonos.map(b => `<div class="bono"><div class="bono-cab"><b>${esc(b.t)}</b>${b.monto ? `<span>${esc(b.monto)}</span>` : ''}</div>${b.d ? `<small>${b.d}</small>` : ''}</div>`).join('')}`);
+  if ((C.referencias || []).length) out.push(`<h3>Los anuncios que más vendieron</h3><p>Elegí uno y grabá tu versión con la oferta de Cyber.</p><div class="refs">${C.referencias.map(r => `<a class="ref" href="${r.u}" target="_blank" rel="noopener"><span class="play">▶</span><span><b>${esc(r.t)}</b><small>${r.n ? esc(r.n) : 'Ver anuncio'}</small></span></a>`).join('')}</div>`);
+  if ((C.reglas || []).length) out.push(`<h3>Cómo tiene que ser el video</h3><ul class="limpia">${C.reglas.map(r => `<li><span class="si">→</span> ${r}</li>`).join('')}</ul>`);
+  if ((C.guiones || []).length) out.push(`<h3>Guiones para esta fecha</h3><p>Elegí uno. El hook se dice tal cual; lo demás, con tus palabras.</p>` + C.guiones.map((g, i) => `<details class="ej"${i === 0 ? ' open' : ''}><summary><b>${esc(g.t || 'Guion ' + (i + 1))}</b>${g.seg ? ` · ${esc(g.seg)}` : ''}</summary><div class="ej-filas">${(g.filas || []).map(f => `<div class="ej-f">${f.e ? `<i>${esc(f.e)}</i>` : ''}<b>«${esc(f.dice)}»</b>${f.pantalla ? `<small>📝 ${esc(f.pantalla)}</small>` : ''}${f.filma ? `<small>🎬 ${esc(f.filma)}</small>` : ''}</div>`).join('')}</div></details>`).join(''));
+  if (C.gpt) out.push(`<h3>Armá tu guion de Cyber con ChatGPT</h3><p>Copiá esto, pegalo en tu ChatGPT y completá tu caso. Te devuelve el guion con esta misma estructura.</p>
+     <textarea class="gpt-prompt" id="gpt-cyber" readonly rows="9">${String(C.gpt).replace(/</g, '&lt;')}</textarea>
+     <div class="gpt-btns"><button type="button" class="btn gpt-copiar" data-p="gpt-cyber">Copiar el prompt</button>
+       <a class="btn sec" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir ChatGPT</a></div>`);
+
+  const mios = (D && D.cyberVideos) || [];
+  const puede = D && ['recibido','entregado','cambios','publicado','cumplida','vencida','sin_respuesta','devolucion'].includes(D.estado) && (subeCyber(C) || DEMO);
+  out.push(`<h3>Tus videos de Cyber</h3>` + (mios.length ? mios.map(v => `<div class="bono"><div class="bono-cab"><b>Video ${v.n} de Cyber</b><span>${((v.reel ? v.reel.views : 0) + (v.tiktok ? v.tiktok.views : 0)).toLocaleString('es-AR')} vistas</span></div><small>${v.drive ? `<a href="${v.drive}" target="_blank" rel="noopener">Drive</a>` : ''}${v.reel ? ` · <a href="${v.reel.url}" target="_blank" rel="noopener">Reel</a>` : ''}${v.tiktok ? ` · <a href="${v.tiktok.url}" target="_blank" rel="noopener">TikTok</a>` : ''}</small></div>`).join('') : '<p>Todavía no subiste ninguno. Con 2 videos que sumen las vistas del bono, cobrás el bono doble.</p>') +
+    (puede && mios.length < 2 ? `<div id="cy-subir" style="margin-top:12px"><p style="margin:0 0 8px"><b>Subir mi video ${mios.length + 1} de Cyber</b></p>
+       <input id="cy-drive" placeholder="Link de Drive con el video" style="width:100%;box-sizing:border-box;margin:0 0 8px">
+       <input id="cy-ig" placeholder="Link del reel en Instagram" style="width:100%;box-sizing:border-box;margin:0 0 8px">
+       <input id="cy-tt" placeholder="Link del video en TikTok" style="width:100%;box-sizing:border-box;margin:0 0 10px">
+       <button class="btn" id="cy-enviar">Subir mi video de Cyber</button>
+       <small style="margin-top:6px">${['recibido','vencida','sin_respuesta','devolucion'].includes(D.estado) && !mios.length ? 'Subilo a Instagram y a TikTok y pegá los dos links. Este video cuenta también como el de tu collab.' : 'Subilo a Instagram y a TikTok y pegá los dos links: el bono suma las vistas de las dos.'}</small></div>`
+     : (!puede && mios.length < 2 ? `<small>${subeCyber(C) ? 'Lo podés subir cuando te llegue el kit.' : 'La carga se habilita del ' + C.desde.split('-').reverse().slice(0,2).join('/') + ' al ' + C.hasta.split('-').reverse().slice(0,2).join('/') + '.'}</small>` : '')));
+  $('#cy-cuerpo').innerHTML = out.join('') || '<p>Muy pronto vas a tener acá todo lo de la fecha.</p>';
+}
+document.addEventListener('click', async e => {
+  if (!e.target || e.target.id !== 'cy-enviar') return;
+  const b = e.target, drive = $('#cy-drive').value.trim(), ig = $('#cy-ig').value.trim(), tiktok = $('#cy-tt').value.trim();
+  if (!drive) { alert('Pegá el link de Drive con tu video.'); return; }
+  if (!ig) { alert('Falta el link de Instagram: el bono suma las vistas de Instagram y TikTok.'); return; }
+  if (!tiktok) { alert('Falta el link de TikTok: el bono suma las vistas de Instagram y TikTok.'); return; }
+  b.disabled = true; b.textContent = 'Subiendo…';
+  try { D = (await api('entregar_cyber', { drive, ig, tiktok })).creadora; pintarCyber(); if (typeof pintarEstado === 'function') pintarEstado(); ver('v-cyber'); alert('¡Listo! Recibimos tu video de Cyber.'); }
+  catch (er) { alert('No se pudo subir. Revisá los tres links: Drive, el reel de Instagram y el video de TikTok.'); b.disabled = false; b.textContent = 'Subir mi video de Cyber'; }
+});
+
+let EXTRA_N = 0;
+function pintarExtras(e){
+  const caja = $('#bloque-extras');
+  const ok = CFG.videosExtra && ['entregado','cambios','publicado','cumplida'].includes(e);
+  caja.classList.toggle('oculto', !ok);
+  if (!ok) return;
+  const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const mios = (D && D.extras) || [];
+  const ed = EXTRA_N ? mios.find(v => v.n === EXTRA_N) : null;
+  const estado = v => v.cambiosMotivo ? `<b style="color:#B4541E">Te pedimos un cambio:</b> ${esc(v.cambiosMotivo)}`
+    : !v.aprobadoEn ? 'En revisión: todavía no lo publiques.'
+    : (v.reel && v.tiktok) ? 'Publicado. Sus vistas suman para tus bonos.'
+    : `<b>¡Aprobado!</b> Publicalo en Instagram y TikTok etiquetando a @${esc(CFG.cuentaIg)} y cargá los links.`;
+  const accion = v => v.cambiosMotivo ? 'Mandar el video corregido' : !v.aprobadoEn ? 'Cambiar el Drive' : (v.reel && v.tiktok) ? 'Cambiar links' : 'Cargar links';
+  const conLinks = ed && ed.aprobadoEn && !ed.cambiosMotivo;
+  caja.innerHTML = `<h2>Más videos</h2>
+    <small style="margin-bottom:12px">¿Hiciste otro video? Subilo cuando quieras, todos los que tengas: no hay límite. Lo revisamos y, cuando esté aprobado, lo publicás etiquetando a @${esc(CFG.cuentaIg)}. <b style="color:var(--tx)">Sus vistas suman para tus bonos.</b></small>` +
+    mios.map(v => `<div class="bono"><div class="bono-cab"><b>Video extra ${v.n}</b><span>${((v.reel ? v.reel.views : 0) + (v.tiktok ? v.tiktok.views : 0)).toLocaleString('es-AR')} vistas</span></div>
+      <small style="display:block;margin:2px 0 4px">${estado(v)}</small>
+      <small>${v.drive ? `<a href="${esc(v.drive)}" target="_blank" rel="noopener">Drive</a>` : ''}${v.reel ? ` · <a href="${esc(v.reel.url)}" target="_blank" rel="noopener">Reel</a>` : ''}${v.tiktok ? ` · <a href="${esc(v.tiktok.url)}" target="_blank" rel="noopener">TikTok</a>` : ''}
+      · <a href="#" class="ex-editar" data-n="${v.n}">${accion(v)}</a></small></div>`).join('') +
+    `<div style="margin-top:12px"><p style="margin:0 0 8px"><b>${ed ? 'Video extra ' + ed.n : 'Subir un video ' + (mios.length ? 'más' : 'extra')}</b></p>
+      <input id="ex-drive" inputmode="url" placeholder="Link de Drive con el video" value="${ed ? esc(ed.drive) : ''}" style="width:100%;box-sizing:border-box;margin:0 0 8px">
+      ${conLinks ? `<input id="ex-ig" inputmode="url" placeholder="Link del reel en Instagram" value="${ed.reel ? esc(ed.reel.url) : ''}" style="width:100%;box-sizing:border-box;margin:0 0 8px">
+      <input id="ex-tt" inputmode="url" placeholder="Link del video en TikTok" value="${ed.tiktok ? esc(ed.tiktok.url) : ''}" style="width:100%;box-sizing:border-box;margin:0 0 10px">` : ''}
+      <button class="btn" id="ex-enviar">${conLinks ? 'Guardar los links' : ed ? 'Mandar a revisión' : 'Mandar a revisión'}</button>
+      ${ed ? '<a href="#" id="ex-nuevo" style="display:block;text-align:center;margin-top:8px">Mejor subir uno nuevo</a>' : ''}</div>`;
+}
+document.addEventListener('click', async ev => {
+  const t = ev.target; if (!t) return;
+  if (t.classList && t.classList.contains('ex-editar')) { ev.preventDefault(); EXTRA_N = +t.dataset.n; pintarExtras(D.estado); $('#ex-drive').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  if (t.id === 'ex-nuevo') { ev.preventDefault(); EXTRA_N = 0; pintarExtras(D.estado); return; }
+  if (t.id !== 'ex-enviar') return;
+  const drive = $('#ex-drive').value.trim(), ig = ($('#ex-ig') ? $('#ex-ig').value : '').trim(), tiktok = ($('#ex-tt') ? $('#ex-tt').value : '').trim();
+  if (!/^https?:\/\/\S+\.\S+/i.test(drive) || /instagram\.com|tiktok\.com/i.test(drive)) { alert('Pegá el link de Drive (o iCloud, WeTransfer) con tu video.'); return; }
+  if (ig && !/instagram\.com\/(reels?|p|tv)\//i.test(ig)) { alert('El link de Instagram tiene que ser el del reel (instagram.com/reel/...).'); return; }
+  if (tiktok && !/tiktok\.com\//i.test(tiktok)) { alert('El link de TikTok tiene que ser tiktok.com/...'); return; }
+  const antes = t.textContent; t.disabled = true; t.textContent = 'Subiendo…';
+  try {
+    const r = await api('entregar_extra', { drive, ig, tiktok, ...(EXTRA_N ? { n: EXTRA_N } : {}) });
+    if (!r.ok) throw new Error(r.error || 'error');
+    D = r.creadora; EXTRA_N = 0; pintarExtras(D.estado);
+    alert(ig || tiktok ? '¡Listo! Guardamos tus links.' : '¡Listo! Recibimos tu video. Te avisamos cuando esté aprobado: hasta ahí, no lo publiques.');
+  } catch (er) { alert('No se pudo subir. Revisá los links y probá de nuevo.'); t.disabled = false; t.textContent = antes; }
+});
+$('#a-codigo').addEventListener('click', () => $('#bloque-codigo').scrollIntoView({behavior:'smooth',block:'center'}));
+$('#a-brief').addEventListener('click', () => { modoBriefing(); ver('v-brief'); });
+$('#a-chk').addEventListener('click', () => { modoBriefing(); ver('v-brief'); setTimeout(() => { const c = $('#checklist'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); });
+
+function modoBriefing(){
+  const primera = !D || D.estado === 'ficha_completa';
+  const chk = $('#chk-brief'), btn = $('#btn-brief');
+  const wrap = chk && chk.closest('label');
+  if (wrap) wrap.classList.toggle('oculto', !primera);
+  if (!primera){ btn.textContent = 'Volver a mi app'; btn.disabled = false; btn.dataset.volver = '1'; }
+  else { btn.textContent = 'Confirmar y activar mi envío'; btn.disabled = !chk.checked; delete btn.dataset.volver; }
+}
+function copiar(texto, boton, textoOk){
+  const fin = () => { boton.classList.add('ok'); const a = boton.textContent;
+    boton.textContent = textoOk; setTimeout(() => { boton.classList.remove('ok'); boton.textContent = a; }, 1800); };
+  navigator.clipboard ? navigator.clipboard.writeText(texto).then(fin).catch(fin) : fin();
+}
+$('#link-copiar').addEventListener('click', () => {
+  const u = $('#link-url').dataset.url;
+  if (u) copiar(u, $('#link-copiar'), '¡Copiado!');
+});
+
+$('#a-bonos').addEventListener('click', () => $('#bloque-bonos').scrollIntoView({behavior:'smooth',block:'center'}));
+
+const LUZ_MIN = 0.34, LUZ_MAX = 0.50;
+
+function aHsl(hex){
+  const m = /^#?([\da-f]{6})$/i.exec(String(hex).trim());
+  if (!m) return null;
+  const n = parseInt(m[1],16);
+  let r=(n>>16&255)/255, g=(n>>8&255)/255, b=(n&255)/255;
+  const mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(mx+mn)/2;
+  let h=0, sa=0;
+  if (mx!==mn){
+    const d=mx-mn;
+    sa = l>.5 ? d/(2-mx-mn) : d/(mx+mn);
+    h = mx===r ? (g-b)/d+(g<b?6:0) : mx===g ? (b-r)/d+2 : (r-g)/d+4;
+    h/=6;
+  }
+  return {h:h*360, s:sa, l};
+}
+function seguro(hex, fallback){
+  const c = aHsl(hex);
+  if (!c) return fallback;
+  const l = Math.min(LUZ_MAX, Math.max(LUZ_MIN, c.l));
+  const sat = Math.max(.22, Math.min(.62, c.s));
+  return `hsl(${Math.round(c.h)} ${Math.round(sat*100)}% ${Math.round(l*100)}%)`;
+}
+function pintarConSusColores(){
+  const ids = (D && D.tonos) || [];
+  if (ids.length < 2) return;
+  const hex = id => (opcionesTodas().find(t => t.id === id) || {}).hex;
+  if (!hex(ids[0]) || !hex(ids[1])) return;
+  const g = (CFG.estilo && CFG.estilo.gradiente) || [];
+  const a = seguro(hex(ids[0]), g[0] || CFG.estilo.acento);
+  const b = seguro(hex(ids[1]), g[g.length-1] || CFG.estilo.acento);
+  document.documentElement.style.setProperty('--grad', `linear-gradient(135deg, ${a} 0%, ${b} 100%)`);
+  document.documentElement.style.setProperty('--rosa', a);
+}
+
+const NIVELES = {
+  1:['Recluta','Cumplí tu primera collab y desbloqueás el siguiente envío.'],
+  2:['Activa','Ya cumpliste una. Seguí así y llegás a Embajadora.'],
+  3:['Embajadora','Kit completo todos los meses y los lanzamientos antes que nadie.'],
+  4:['Staff Valca','Sos candidata a creadora paga de la red.']
+};
+const SVG_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 7"/></svg>';
+const SVG_VIDEO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M10 10.5l5 3-5 3z"/></svg>';
+const FLUJO = () => [
+  ['aprobada',  SVG_OK,'Te aceptamos',        'Tus datos ya están cargados.'],
+  ['briefing_ok', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg>','En la lista de envío','Estamos preparando tu kit.'],
+  ['enviado',   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5l9-4 9 4-9 4z"/><path d="M3 7.5v9l9 4 9-4v-9"/><path d="M12 11.5v9"/></svg>','Kit despachado',      (CFG.diasEnvio ? `Va en camino: llega en ${CFG.diasEnvio} días.` : 'Va en camino a tu casa.')],
+  ['recibido',  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.7V19a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.7"/></svg>','Te llegó',            `Arrancaron tus ${CFG.diasParaPublicar} días.`],
+  CREADORA_PUBLICA()
+    ? ['entregado', SVG_VIDEO,'Mandaste tu video', (D && D.aprobadoVideoEn) ? '¡Aprobado! Ya podés publicarlo.' : 'Lo revisamos. Todavía no lo publiques.']
+    : ['entregado', SVG_VIDEO,'Entregaste tu video','Lo estamos revisando.'],
+  CREADORA_PUBLICA()
+    ? ['publicado', SVG_VIDEO,'Publicaste y cargaste los links','Lo estamos revisando.']
+    : ['publicado', SVG_VIDEO,`Publicado en @${CFG.cuentaIg}`,'Aceptá la invitación de colaboración.'],
+  ['cumplida',  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.4 1.3 6.4L12 17l-5.6 3.2 1.3-6.4L2.9 9.4l6.4-.7z"/></svg>','Listo',               'Collab aprobada y nivel actualizado.']
+];
+const ORDEN = ['aprobada','briefing_ok','enviado','recibido','entregado','publicado','cumplida'];
+
+const FILA_DE = { invitada:'aprobada', ficha_completa:'briefing_ok', cambios:'recibido', vencida:'recibido', sin_respuesta:'recibido', devolucion:'recibido' };
+const ORDEN_DE = e => ORDEN.indexOf(FILA_DE[e] || e);
+
+function cabecera(){
+  const n = (D && D.nombre) ? String(D.nombre).split(' ')[0] : '';
+  if (n){
+    $('#saludo').textContent = 'Hola,';
+    $('#quien').textContent = n + ' 👋';
+    $('#av').textContent = n.slice(0,2).toUpperCase();
+  }
+}
+
+const pesos = n => '$' + Math.round(n).toLocaleString('es-AR');
+const numero = n => Math.round(n).toLocaleString('es-AR');
+
+function pintarPlata(){
+  const B = CFG.plata;
+
+  const publicado = ['publicado','cumplida'].includes(D.estado) && !(D.veterana && !(D.reel && D.reel.url));
+  const viewsIg = (D.reel && D.reel.views) || 0;
+  const viewsTt = (D.tiktok && D.tiktok.views) || 0;
+  const views  = (typeof D.views === 'number' ? D.views : viewsIg + viewsTt);
+  const ventas = D.ventas || 0;
+  const facturado = D.facturado || 0;
+
+  const comision = (B.escala || []).length ? Math.round((D.pedidos || []).reduce((t, o) => t + (o.monto || 0) * (o.pct || 0) / 100, 0)) : Math.round(facturado * B.comision / 100);
+
+  $('#bloque-rendimiento').classList.toggle('oculto', !publicado);
+  if (publicado){
+    $('#r-views').textContent   = views ? numero(views) : '—';
+    $('#r-ventas').textContent  = numero(ventas);
+    $('#r-comision').textContent = comision ? pesos(comision) : '$0';
+    $('#r-nota').textContent = views
+      ? (viewsTt ? `Reel ${numero(viewsIg)} + TikTok ${numero(viewsTt)}. Se actualiza solo cada 24 horas.` : 'Se actualiza solo cada 24 horas.')
+      : 'Todavía estamos midiendo tu reel. En unas horas aparece.';
+  }
+  $('#bloque-tiktok').classList.toggle('oculto', !publicado);
+  if (publicado){
+    const tt = D.tiktok && D.tiktok.url;
+    $('#tt-hecho').classList.toggle('oculto', !tt);
+    if (tt){ $('#tt-link').href = D.tiktok.url; $('#tt-views').textContent = D.tiktok.noSeVe ? (D.tiktok.noSeVe === 'POST_SENSITIVE' ? 'TikTok lo restringió como contenido sensible y no muestra las views a nadie más que a vos: para los bonos contamos tu reel' : 'no lo podemos ver: fijate que esté público y no lo hayas borrado') : viewsTt ? numero(viewsTt) : (D.tiktok.medidoEn ? '0' : 'midiendo…');    $('#btn-tiktok').textContent = 'Cambiar link'; }
+  }
+
+  $('#bono-viral').classList.toggle('oculto', !(B.viralMonto > 0));
+  $('#bono-podio').classList.toggle('oculto', !((B.podio || []).length));
+  if (!BONO_VIEWS()) { $('#bonos-intro').textContent = 'Además del kit, ganás plata con lo que se venda con tu código. Y cuando terminás una collab podés pedir otro kit y hacer +1.'; $('#tt-intro').textContent = 'El mismo video, en tu cuenta de TikTok. Pegá el link cuando lo subas.'; }
+
+  const ganoViral = B.viralViews > 0 && views >= B.viralViews;
+  $('#bono-viral').classList.toggle('ganado', ganoViral);
+  $('#bono-viral-monto').textContent = pesos(B.viralMonto);
+  $('#bono-viral-cond').textContent = `Si tu reel + tu TikTok pasan las ${numero(B.viralViews)} views.`;
+  $('#bono-viral-barra').style.width = Math.min(100, views / B.viralViews * 100) + '%';
+  $('#bono-viral-txt').textContent = !publicado
+    ? `Se mide sobre tu reel cuando lo publiquemos.`
+    : ganoViral
+      ? `¡Lo ganaste! ${numero(views)} views.`
+      : `${numero(views)} de ${numero(B.viralViews)} views.`;
+
+  const RK = D.rankingMes;
+  if (RK && !D.posicionMes && RK.puesto) D.posicionMes = RK.puesto;
+  $('#bono-ranking').classList.toggle('oculto', !RK);
+  if (RK){
+    const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    const nMes = MESES[(+RK.mes.slice(5,7) || 1) - 1];
+    const premios = RK.premios || [];
+    $('#rk-titulo').textContent = `Ranking de ${nMes}`;
+    $('#rk-puesto').textContent = RK.puesto ? `Vas ${RK.puesto}°` : '';
+    const porMes = RK.regla === 'mes';
+    $('#rk-intro').textContent = (porMes
+      ? `Cuentan las views (Instagram + TikTok) que tus videos suman en ${nMes}, sin importar cuándo los publicaste. El 1° de cada mes arranca de cero.`
+      : `Cuentan las views (Instagram + TikTok) de los videos publicados en ${nMes}. El 1° de cada mes arranca de cero.`) + (premios.length ? ` Las ${premios.length} primeras cobran premio desde 10.000 views.` : '');
+    const esc = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    $('#rk-lista').innerHTML = (RK.top || []).map((x, i) => `<div class="rk-fila${x.vos ? ' vos' : ''}"><span class="rk-n">${i + 1}°</span><span class="rk-ig">${x.vos ? 'Vos' : '@' + esc(x.ig)}</span>${premios[i] ? `<span class="rk-p">${pesos(premios[i])}</span>` : ''}<span class="rk-v">${numero(x.views || 0)}</span></div>`).join('')
+      || '<small>Todavía nadie publicó este mes: el primer video que salga arranca arriba.</small>';
+    $('#rk-pie').textContent = RK.puesto && RK.puesto > (RK.top || []).length
+      ? `Vos vas ${RK.puesto}° de ${RK.total}. Cada view que sumes te sube.`
+      : (!RK.puesto ? (porMes ? 'Cuando tus videos sumen views este mes, entrás al ranking.' : 'Cuando publiques tu video de este mes entrás al ranking.') : 'Se actualiza todos los días.');
+  }
+
+  $('#bono-podio-monto').textContent = pesos((B.podio || [])[0] || 0);
+  $('#bono-podio-txt').textContent = D.posicionMes
+    ? `Vas ${D.posicionMes}° este mes.` + (D.posicionMes <= 3 ? ` Estás cobrando ${pesos(B.podio[D.posicionMes-1])}.` : '')
+    : 'Las tres collabs con más views del mes cobran premio, desde 10.000 views.';
+
+  const ganado = D.ganado || 0, pagado = D.pagado || 0;
+  $('#bloque-cobro').classList.toggle('oculto', !(ganado > 0 || ventas > 0 || (D.cobro && D.cobro.alias) || ['publicado','cumplida'].includes(D.estado)));
+  $('#pl-ganado').textContent = pesos(ganado); $('#pl-pagado').textContent = pesos(pagado); $('#pl-saldo').textContent = pesos(Math.max(0, ganado - pagado));
+  const peds = D.pedidos || [];
+  $('#pl-detalle').classList.toggle('oculto', !peds.length);
+  $('#pl-pedidos').innerHTML = peds.map(p => `<div>Pedido ${p.n || ''} · ${p.fecha ? new Date(p.fecha).toLocaleDateString('es-AR') : ''} · ${pesos(p.monto)} · ${p.via === 'link' ? 'por tu link' : 'con tu código'} → <b>${pesos(Math.round(p.monto * (p.pct || B.comision) / 100))}</b>${p.pct && p.pct !== B.comision ? ' <small>(' + p.pct + '%' + ((B.escala || []).length ? '' : ' Cyber') + ')</small>' : ''}</div>`).join('');
+  if (D.cobro && D.cobro.alias && !$('#pl-alias').value) { $('#pl-alias').value = D.cobro.alias; $('#pl-titular').value = D.cobro.titular || ''; $('#pl-ok').classList.remove('oculto'); }
+
+  { const c = CFG.cyber && CFG.cyber.comision; $('#bono-comision-pct').textContent = (enVentana(c) ? c.pct + '% · Cyber' : B.comision + '%'); }
+
+  if ((B.escala || []).length){
+    const E = B.escala, n = (D && D.ventasMes) || 0;
+    const actual = E.filter(e => n >= e.desde).pop(), sig = E.find(e => e.desde > n);
+    $('#bono-comision-pct').textContent = `${E[0].pct}% a ${E[E.length - 1].pct}%`;
+    $('#bono-comision-txt').innerHTML = `Por cada venta con tu código o tu link. Sube según tus ventas del mes: ` +
+      E.map((e, k) => `<b>${e.pct}%</b> ${k === 0 ? 'desde la primera' : 'desde la venta ' + e.desde}`).join(' · ') + '.' +
+      `<br>Este mes llevás <b>${n} ${n === 1 ? 'venta' : 'ventas'}</b>${actual ? ` (vas al <b>${actual.pct}%</b>)` : ''}` +
+      (!n ? `: con la primera arrancás en el <b>${E[0].pct}%</b>.` : sig ? `: te ${sig.desde - n === 1 ? 'falta 1' : 'faltan ' + (sig.desde - n)} para el <b>${sig.pct}%</b>.` : '. Llegaste al máximo 🔥');
+  }
+  pintarInspiBanner();
+
+  $('#bono-comision-pct').closest('.bono').classList.toggle('oculto', !CFG.cupon && !(B.escala || []).length);
+}
+
+function pintarEstado(){
+  cabecera();
+  pintarConSusColores();
+  const e = D.estado, pos = ORDEN_DE(e);
+  const total = CFG.diasParaPublicar;
+
+  $('#pasos').innerHTML = FLUJO().map(p => {
+    const hecho = pos > ORDEN.indexOf(p[0]);
+    const activo = (FILA_DE[e] || e) === p[0];
+    return `<div class="fila ${hecho?'hecho':(activo?'activo':'pend')}">
+      <span class="cua">${hecho ? SVG_OK : p[1]}</span>
+      <span class="tx"><b>${p[2]}${activo ? ' <i class="aca">Estás acá</i>' : ''}</b><small>${p[3]}</small></span></div>`;
+  }).join('');
+
+  const dias = D.deadline ? Math.max(0, Math.ceil((D.deadline - Date.now())/864e5)) : null;
+  const cab = {
+    briefing_ok:['Tu estado','Ya estás<br>en la lista','Te avisamos cuando salga tu kit.','En preparación'],
+    aprobada:   ['Tu estado','Preparando<br>tu kit','En breve lo despachamos.','En preparación'],
+    enviado:    ['Tu kit','Va en<br>camino','Avisanos cuando te llegue.','Despachado'],
+    recibido:   CFG.sinKit ? ['CIMA Club','Historia<br>y reel',`Subí tu historia antes del evento (con eso te mandamos tus 2 entradas) y tu reel invitando a tu gente. En el evento, etiquetá a las marcas.`,'Activo'] : ['Te quedan',
+                 (dias === 1 ? 'Te queda<br>un día' : 'Te quedan<br>' + (dias!==null?dias:'—') + ' días'),
+                 'Tu kit ya llegó. Grabá con tiempo.','En curso'],
+    entregado:  !CREADORA_PUBLICA()
+      ? ['Tu entrega','Recibimos<br>tu video','Lo estamos revisando. Te avisamos por Instagram cuando lo subamos.','En revisión']
+      : (D.aprobadoVideoEn
+        ? ['Tu video','¡Aprobado!',`Ya podés publicarlo en tu Instagram y tu TikTok etiquetando a @${CFG.cuentaIg}. Después cargá los dos links acá abajo.`,'Para publicar']
+        : ['Tu entrega','Recibimos<br>tu video','Lo estamos revisando. Todavía no lo publiques: te avisamos apenas esté aprobado.','En revisión']),
+    cambios:    ['Tu entrega','Te pedimos<br>un ajuste', (D.cambiosMotivo || 'Fijate el mensaje que te mandamos.') + (CREADORA_PUBLICA() ? ' Cuando lo tengas, volvé a subir el Drive acá abajo.' : ' Cuando lo tengas, volvé a pegar el link acá abajo.'),'Ajustes'],
+    publicado:  CREADORA_PUBLICA()
+      ? ['Tu collab','Recibimos<br>tus links', (D.reel && D.reel.collab === false ? `En el reel no aparece @${CFG.cuentaIg} etiquetada: editalo y etiquetala. ` : '') + 'Lo estamos revisando. Resubilo a tus historias.' + (D.videos === 'dos' && !(D.entregas && D.entregas[1]) ? ' Cuando tengas el segundo video, cargalo abajo.' : ''),'En revisión']
+      : (D.reel && D.reel.collab
+        ? ['Tu collab','¡Collab<br>aceptada!','Ya aparece en tu perfil. Resubilo a tus historias: esas views suman para tus bonos.','Publicado']
+        : ['Tu collab','¡Ya está<br>publicado!','Aceptá la invitación de colaboración en Instagram y resubilo a tus historias.','Publicado']),
+    cumplida:   PEND_CUMPLIDA() ? ['Tu collab', PEND_CUMPLIDA() === 2 ? 'Te falta<br>el video 2' : 'Te faltan<br>tus links', PEND_CUMPLIDA() === 2 ? 'Tu primer video ya está aprobado. Cargá el segundo acá abajo: primero el Drive y, cuando lo aprobemos, los links.' : 'Tu video está aprobado: cargá los links de Instagram y TikTok acá abajo.', 'Falta un paso'] : ['Tu collab','¡Listo!', (D && D.veterana && !(D.reel && D.reel.url)) ? 'Ya estás en la app. Compartí tu código y tu link: cobrás comisión por cada venta. Te avisamos por WhatsApp cuando arranque la próxima campaña.' : 'Ya podés pedir tu próximo kit.','Completada'],
+    sin_respuesta:['Tu collab','Cerramos<br>tu collab', `Como no supimos nada de vos, tu cuenta quedó bloqueada en las campañas de Valca y te pedimos el kit de vuelta${CFG.devolucion ? ' (mandalo a ' + CFG.devolucion + ' con tu nombre adentro)' : ''}. Si igual subís tu video acá abajo, la cerramos como cumplida.`,'Cerrada'],
+    devolucion: ['Tu collab','Devolvés<br>el kit', `Nos avisaste que no vas a hacer el video. ${CFG.devolucion ? 'Mandá el kit a ' + CFG.devolucion + ' con tu nombre adentro (el envío va por tu cuenta).' : 'Te pasamos por WhatsApp la dirección para devolver el kit.'} Si cambiaste de idea, todavía podés subir tu video acá abajo.`,'Devolución'],
+    vencida:    ['Tu plazo','Se te pasó<br>el plazo', CREADORA_PUBLICA() ? 'El kit ya lo tenés: mandanos tu video hoy acá abajo. Sin video no podemos mandarte más kits.' : 'El kit ya lo tenés: entregá tu video hoy acá abajo. Sin video no podemos mandarte más kits.','Atrasada']
+  }[e] || ['Tu estado','—','','En curso'];
+
+  const conAnillo = (e === 'recibido' && dias !== null && !CFG.sinKit);
+  $('#hero').classList.toggle('con-anillo', conAnillo);
+  if (conAnillo){
+    const hechos = Math.min(total, Math.max(0, total - dias));
+    const largo = 2 * Math.PI * 55;
+    $('#anillo-arco').setAttribute('stroke-dashoffset', String(largo * hechos / total));
+    $('#anillo-num').textContent = dias;
+    $('#anillo-de').textContent = 'de ' + total + ' días';
+  }
+
+  const nv = D.nivel || 1;
+  const faltan = Math.max(0, 3 - (D.cumplidas || (nv >= 2 ? 1 : 0)));
+  const hayMeta = false;
+  $('#bloque-meta').classList.toggle('oculto', !hayMeta);
+  if (hayMeta){
+    $('#meta-tit').textContent = faltan === 1
+      ? 'Una collab más y sos Embajadora'
+      : `${faltan} collabs más y sos Embajadora`;
+    $('#meta-sub').textContent = 'Kit completo todos los meses.';
+    $('#meta-puntos').innerHTML = [0,1,2].map(i =>
+      `<i class="${i < 3 - faltan ? 'on' : ''}"></i>`).join('');
+  }
+
+  $('#hero-lb').textContent = cab[0];
+  $('#hero-big').innerHTML = cab[1];
+  $('#hero-big').style.fontSize = (e === 'recibido') ? '3.6rem' : '1.9rem';
+  $('#hero-sub').textContent = cab[2];
+  $('#hero-badge').textContent = cab[3];
+
+  $('#bloque-llego').classList.toggle('oculto', !(e === 'enviado' || (e === 'briefing_ok' && !CFG.sinKit)));
+
+  const sg = D.seguimiento;
+  $('#seg-envio').classList.toggle('oculto', !(sg && sg.codigo));
+  if (sg && sg.codigo) {
+
+    const guia = sg.tipo === 'guia', remito = !guia && (sg.tipo === 'remito' || sg.correo === 'Andesmar');
+    $('#seg-correo').textContent = sg.correo || 'correo';
+    $('#seg-tipo').textContent = guia ? 'número de guía' : remito ? 'número de remito' : 'número de seguimiento';
+    $('#seg-codigo').textContent = sg.codigo;
+    $('#seg-nota').innerHTML = guia ? `El botón ya te abre tu envío. Si lo buscás a mano en Andesmar, elegí la opción <b>"Guía"</b> y pegá <b>${sg.codigo}</b>.`
+      : remito ? `Andesmar se busca por <b>número de remito</b>: en su página elegí la opción <b>"Remito"</b> y pegá <b>${sg.codigo}</b>. Si todavía no aparece, puede tardar un día en cargarse.` : '';
+    $('#seg-link').href = sg.url;
+  }
+  pintarCollab(e);
+  pintarExtras(e);
+  pintarRonda2(e);
+  pintarLanz(e);
+  if (QS.get('ver') && LANZS().some(x => x.id === QS.get('ver')) && !window._lzScroll){ window._lzScroll = 1; setTimeout(() => $('#bloque-lanz').scrollIntoView({ behavior: 'smooth', block: 'start' }), 300); }
+  $('#bloque-recorrido').classList.toggle('oculto', !!CFG.sinKit);
+
+  const conSubir = CREADORA_PUBLICA() ? ['enviado','recibido','cambios','entregado','publicado','vencida','sin_respuesta','devolucion'] : ['enviado','recibido','cambios','entregado','vencida','sin_respuesta','devolucion'];
+
+  const pendC = e === 'cumplida' ? PEND_CUMPLIDA() : 0;
+  if (pendC){ conSubir.push('cumplida'); ENTREGA_N = pendC; }
+  $('#bloque-subir').classList.toggle('oculto', !conSubir.includes(e));
+  if (conSubir.includes(e)){
+    if (CREADORA_PUBLICA()){
+      const dos = D.videos === 'dos';
+      const falta2 = dos && !(D.entregas && D.entregas[1] && D.entregas[1].drive);
+      $('#segm-videos').classList.toggle('oculto', !dos);
+      if (dos){
+        $('#segm-k1').textContent = nombreKit(D.kit); $('#segm-k2').textContent = nombreKit(D.kit2 || (CFG.unKitDosVideos ? D.kit : null));
+        ENTREGA_N = (e === 'publicado' && falta2) ? 2 : (pendC || ENTREGA_N);
+        document.querySelectorAll('#segm-videos button').forEach(x => x.classList.toggle('on', +x.dataset.n === ENTREGA_N));
+      } else ENTREGA_N = 1;
+      precargarEntrega();
+    } else {
+      $('#subir-tit').textContent = e === 'entregado' ? '¿Cambiaste el video?' : (e === 'cambios' ? 'Volvé a entregar' : (['vencida','sin_respuesta','devolucion'].includes(e) ? 'Entregá hoy' : 'Entregá tu contenido'));
+      $('#btn-drive').textContent = e === 'entregado' ? 'Actualizar link' : 'Entregar';
+      if (D.entrega && D.entrega.drive && !$('#in-drive').value) $('#in-drive').value = D.entrega.drive;
+      pintarCandado();
+    }
+  }
+  pintarPlata();
+
+  if (CREADORA_PUBLICA()) $('#bloque-tiktok').classList.add('oculto');
+
+  const cod = D.codigo || '';
+  $('#bloque-codigo').classList.toggle('oculto', !cod);
+  $('#a-codigo').style.display = cod ? '' : 'none';
+  if (cod){
+    $('#codigo-txt').textContent = cod;
+
+    const base = (CFG.cyber && CFG.cyber.linkTienda && subeCyber(CFG.cyber)) ? CFG.cyber.linkTienda : CFG.tienda + '/';
+    const url = `${base}?utm_source=ig&utm_medium=creadora&utm_campaign=${cod.toLowerCase()}`;
+    $('#link-url').textContent = url.replace(/^https?:\/\//, '');
+    $('#link-url').dataset.url = url;
+  }
+  ajustarAccesos();
+
+  pintarReferidas();
+  montarKit2Fix();
+}
+
+function linkReferida(){
+  return (D.referidas && D.referidas.link) ||
+    (CFG.landing + (CFG.landing.includes('?') ? '&' : '?') + 'ref=' + encodeURIComponent(D.ig || ''));
+}
+function pintarReferidas(){
+  const r = D.referidas || { aplicaron: 0, cumplieron: 0, ganado: 0, monto: CFG.plata.referida || 0 };
+  $('#rf-monto').textContent = pesos(r.monto || CFG.plata.referida || 0);
+  $('#rf-apl').textContent = r.aplicaron || 0;
+  $('#rf-cum').textContent = r.cumplieron || 0;
+  $('#rf-gan').textContent = pesos(r.ganado || 0);
+  $('#bloque-ref').classList.toggle('oculto', !(CFG.plata.referida > 0));
+}
+$('#btn-ref').addEventListener('click', async () => {
+  const link = linkReferida();
+  const texto = `Sumate al equipo de creadoras de ${CFG.nombre} ✨ Te regalan el kit y ${BONO_VIEWS() ? "ganás bonos por views y ventas" : "ganás comisión por tus ventas"}. Aplicá con mi link: ${link}`;
+  if (navigator.share) { try { await navigator.share({ text: texto }); return; } catch {} }
+  try { await navigator.clipboard.writeText(texto); $('#rf-ok').style.display = 'block'; setTimeout(() => $('#rf-ok').style.display = 'none', 2500); }
+  catch { window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank'); }
+});
+
+function ajustarAccesos(){
+  const grilla = document.querySelector('.accesos');
+  const cuantos = [...document.querySelectorAll('.acceso')].filter(a => a.style.display !== 'none').length;
+  grilla?.classList.toggle('dos',   cuantos === 2);
+  grilla?.classList.toggle('tres',  cuantos === 3);
+  grilla?.classList.toggle('cuatro',cuantos === 4);
+  grilla?.classList.toggle('cinco', cuantos === 5);
+}
+
+function barraDemo(){
+  const irA = a => api('avanzar',{a}).then(r => { D = r.creadora; pintarEstado(); ver('v-estado'); });
+  const nav = document.createElement('nav');
+  nav.id = 'demonav';
+  nav.innerHTML = '<span class="lbl">Demo</span>';
+
+  [['Registro',()=>{ location.href = `https://creadoras.valca.com.ar/aplicar.html?marca=${MARCA}&demo=1`; }],
+   ['Ficha',()=>ver('v-ficha')],['Briefing',()=>ver('v-brief')],
+   ['En lista',()=>irA('briefing_ok')],['Despachado',()=>irA('enviado')],
+   ['Te llegó',()=>irA('recibido')],['Entregó',()=>irA('entregado')],['Aprobado',()=>api('aprobar_video',{}).then(r=>{D=r.creadora;pintarEstado();ver('v-estado');})],['Publicado',()=>irA('publicado')],
+   ['Cumplida',()=>irA('cumplida')],['Vencida',()=>irA('vencida')]
+  ].concat(CFG.ronda2 ? [['2ª collab',()=>{
+     D = Object.assign(D || {}, { ronda: 2, estado: 'briefing_ok', ronda2: { estado: 'aprobada' } });
+     $('#brief-cuerpo').innerHTML = armarBriefing(); ver('v-brief'); window.scrollTo(0, 0); }]] : [])
+  .forEach(([t,fn]) => {
+    const b = document.createElement('button'); b.textContent = t; b.onclick = fn; nav.appendChild(b);
+  });
+  document.body.appendChild(nav);
+  document.body.classList.add('condemo');
+}
+
+function pintarMarca(){
+  const est = CFG.estilo || {};
+  document.title = `${CFG.nombre} · ${CFG.genero === 'm' ? 'Creadores' : 'Creadoras'}`;
+  $('#quien').textContent = `${CFG.nombre} · Creadoras`;
+  $('#av').textContent = est.iniciales || CFG.nombre.slice(0,2).toUpperCase();
+  $('#terminos-txt').innerHTML = (CFG.formulario && CFG.formulario.terminos) || `Autorizo a ${CFG.nombre} a usar el contenido que publique en su perfil y en su publicidad. Confirmo que los datos son correctos.`;
+  $('#llego-txt').textContent = `Tocá acá cuando lo tengas en la mano. Ahí arrancan tus ${CFG.diasParaPublicar} días — no antes, así el correo no te come el plazo.`;
+  const nFotos = (CFG.briefing && CFG.briefing.fotosProceso) || 5;
+  $('#subir-txt').innerHTML = CREADORA_PUBLICA()
+    ? `Publicá el video en tu Instagram y en tu TikTok <b style="color:var(--tx)">etiquetando a @${CFG.cuentaIg}</b>, subí <b style="color:var(--tx)">el video y las ${nFotos} fotos</b> a una carpeta de Google Drive compartida con "Cualquier persona con el enlace", y cargá acá los tres links.`
+    : `Subí a una carpeta de Google Drive <b style="color:var(--tx)">el video, las ${nFotos} fotos del proceso${(CFG.briefing && CFG.briefing.crudos) ? ` y los ${CFG.briefing.crudos} videos crudos` : ''}</b>, compartila con "Cualquier persona con el enlace" y pegá el link acá. El reel lo subimos nosotras como collab desde @${CFG.cuentaIg}.`;
+  const ll = CFG.llamada;
+  const igUrl = CFG.cuentaIgUrl || `https://www.instagram.com/${CFG.cuentaIg}/`;
+  $('#dudas-txt').innerHTML = (CFG.grupo ? 'Preguntá en el grupo, es lo más rápido. ' : '') +
+    (ll ? `La llamada es todos los ${String(ll.dia).toLowerCase()} a las ${ll.hora}. ` : '') +
+    `También podés escribirnos a <a href="${igUrl}" target="_blank" rel="noopener" style="color:var(--tx);font-weight:700" id="ig-handle">@${CFG.cuentaIg}</a>.` +
+    `<br><br><b>¿Algo de la app no funciona?</b> Escribile al soporte de la app: <a href="${soporteLink('')}" target="_blank" rel="noopener">WhatsApp +54 9 11 7082-3624</a>.`;
+  if (ELEGIR()){ TITULOS[3] = [CFG.eleccion.tituloFicha || 'Elegí tus opciones', CFG.eleccion.subFicha || '']; }
+  if (est.logoTamano === 'grande') document.body.classList.add('logo-grande');
+  if (est.logoImg){ const lb = $('#logo-bar'); lb.innerHTML = `<img src="${est.logoImg}" alt="${CFG.nombre}">`; lb.classList.remove('oculto'); }
+}
+
+(async function init(){
+  try { CFG = await cargarConfig(); }
+  catch { $('#v-error .card h2').textContent = 'No pudimos cargar la marca'; ver('v-error'); return; }
+  aplicarEstilo(CFG.estilo);
+  pintarMarca();
+  pintarTonos(); pintarProvincias();
+  $('#brief-cuerpo').innerHTML = armarBriefing();
+  if (CFG.grupo) $('#a-grupo').href = CFG.grupo;
+  else $('#a-grupo').style.display = 'none';
+  if (CFG.llamada && CFG.llamada.link){
+    $('#ll-entrar').href = CFG.llamada.link;
+    $('#ll-dia').textContent = CFG.llamada.dia;
+    $('#ll-hora').textContent = CFG.llamada.hora;
+    $('#a-llamada').addEventListener('click', () => $('#pop-llamada').showModal());
+  } else $('#a-llamada').style.display = 'none';
+  if (!CFG.cupon) $('#a-codigo').style.display = 'none';
+  ajustarAccesos();
+  $('#ll-cerrar').addEventListener('click', () => $('#pop-llamada').close());
+
+  if (DEMO) barraDemo();
+  if (!TOKEN && !DEMO){ ver('v-error'); armarEntrar(); const se = $('#soporte-entrar'); if (se) se.href = soporteLink('no puedo entrar a mi app. '); return; }
+  try {
+    const r = await api('estado', {});
+    if (!r.ok){ ver('v-error'); return; }
+    D = r.creadora; cabecera();
+
+    if (CFG.briefingPorKit) pintarBriefing();
+    pintarKits();
+    if (D.estado === 'invitada'){ precargar(); traerBorrador(); ver('v-ficha'); }
+    else if (D.estado === 'ficha_completa'){ modoBriefing(); ver('v-brief'); }
+    else { pintarEstado(); ver('v-estado'); }
+  } catch { if (DEMO){ precargar(); traerBorrador(); } ver(DEMO ? 'v-ficha' : 'v-error'); }
+})();
+
+const APP_VERSION = '2026-12-09-c';
+</script>
+</body>
+</html>
