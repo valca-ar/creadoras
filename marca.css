@@ -1,0 +1,90 @@
+/* Valca · capa visual (estilo valca.cl/pages/retail, versión clara).
+   Solo colores, letras y formas: no cambia textos ni lógica. Cada página marca su tipo con
+   <html data-p="app|aplicar|panel|sumate|wa">. El color del producto lo pone marca.js en
+   <html data-kit="…"> (ceras, talones, capilar, estrias, intima). Va con !important porque
+   la página aplica el estilo de la marca que viene de la API por encima de su :root. */
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@200..600&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap');
+
+:root{
+  --v-tinta:#14222E; --v-tinta2:#4A5965; --v-tinta3:#5F6E78;
+  --v-crema:#F5F3EF; --v-crema2:#EFECE6; --v-papel:#FFFFFF; --v-papel2:#F3F1EC;
+  --v-linea:#E2E0DA; --v-linea2:#D6D3CC;
+  --v-teal:#3F7080; --v-celeste:#8FD0DE;
+  /* producto por defecto: Cera Regeneradora */
+  --v-k:#40717F; --v-k2:#2F5763; --v-kt:#E8F0F2; --v-krgb:64,113,127;
+  --v-kimg:url(img/productos/regeneradora.jpg);
+  --v-titulos:Jost,Verdana,sans-serif; --v-texto:Inter,Arial,sans-serif;
+}
+html[data-kit="ceras"]{--v-k:#40717F;--v-k2:#2F5763;--v-kt:#E8F0F2;--v-krgb:64,113,127;--v-kimg:url(img/productos/regeneradora.jpg)}
+html[data-kit="talones"]{--v-k:#0A72B4;--v-k2:#08588B;--v-kt:#E3EFF7;--v-krgb:10,114,180;--v-kimg:url(img/productos/talones.jpg)}
+html[data-kit="capilar"]{--v-k:#A9561B;--v-k2:#DE7A2F;--v-kt:#FBEDE2;--v-krgb:169,86,27;--v-kimg:url(img/productos/capilar.jpg)}
+html[data-kit="estrias"]{--v-k:#574872;--v-k2:#433759;--v-kt:#EEEBF2;--v-krgb:87,72,114;--v-kimg:url(img/productos/estrias.jpg)}
+html[data-kit="intima"]{--v-k:#8A3066;--v-k2:#6D2550;--v-kt:#F4E6EE;--v-krgb:138,48,102;--v-kimg:url(img/productos/intima.jpg)}
+
+/* ---------- App de la creadora, registro (misma familia de variables) ---------- */
+html[data-p="app"],html[data-p="aplicar"]{
+  --bg:var(--v-crema)!important; --bg2:var(--v-crema2)!important;
+  --sup:var(--v-papel)!important; --sup2:var(--v-papel2)!important;
+  --linea:var(--v-linea)!important; --linea2:var(--v-linea2)!important;
+  --tx:var(--v-tinta)!important; --tx2:var(--v-tinta2)!important; --tx3:var(--v-tinta3)!important;
+  --rosa:var(--v-k)!important; --acento-rgb:var(--v-krgb)!important;
+  --grad:linear-gradient(135deg,var(--v-k) 0%,var(--v-k2) 100%)!important;
+  --tinte1:rgba(0,0,0,0)!important; --tinte2:rgba(0,0,0,0)!important;
+}
+html[data-p="app"] body,html[data-p="aplicar"] body{font-family:var(--v-texto);letter-spacing:0;background-image:none}
+html[data-p="app"] h1,html[data-p="aplicar"] h1{font-family:var(--v-titulos);font-weight:300;letter-spacing:-.01em}
+html[data-p="app"] h2,html[data-p="aplicar"] h2{font-family:var(--v-titulos);font-weight:400;letter-spacing:0}
+html[data-p="app"] .eyebrow,html[data-p="aplicar"] .eyebrow{font-family:var(--v-titulos);font-weight:500;letter-spacing:.22em}
+html[data-p="app"] .btn,html[data-p="aplicar"] .btn{border-radius:999px;font-weight:600;box-shadow:none}
+html[data-p="app"] .btn.sec,html[data-p="aplicar"] .btn.sec{background:var(--v-papel);border:1.5px solid var(--v-linea2);color:var(--v-tinta)}
+html[data-p="app"] .card{box-shadow:none}
+html[data-p="app"] .head .hi b{font-family:var(--v-titulos);font-weight:300;font-size:1.6rem;letter-spacing:-.01em}
+html[data-p="app"] .head .av{box-shadow:none}
+html[data-p="app"] .hero{
+  background:linear-gradient(90deg,var(--v-k) 0%,var(--v-k) 52%,rgba(var(--v-krgb),.55) 72%,rgba(var(--v-krgb),0) 100%),var(--v-kimg) right center/auto 100% no-repeat,var(--v-k)!important;
+  box-shadow:none;border-radius:24px
+}
+html[data-p="app"] .hero::after{display:none}
+html[data-p="app"] .hero .big,html[data-p="app"] .hero h1{font-family:var(--v-titulos);font-weight:300;letter-spacing:-.01em}
+html[data-p="app"] .hero.con-anillo{background:var(--v-k)!important}
+html[data-p="app"] .hero-tx,html[data-p="app"] #hero-bienvenida>*{max-width:68%}
+html[data-p="app"] .hero.con-anillo .hero-tx{max-width:none}
+html[data-p="app"] .segm{border-radius:999px}
+html[data-p="app"] .segm button{border-radius:999px}
+html[data-p="aplicar"] .barra i{background:var(--v-k)}
+
+/* ---------- Panel del equipo ---------- */
+html[data-p="panel"]{
+  --crema:var(--v-crema)!important; --arena:var(--v-crema2)!important; --beige:var(--v-papel2)!important;
+  --linea:var(--v-linea)!important; --linea2:var(--v-linea2)!important;
+  --topo:var(--v-tinta3)!important; --tinta:var(--v-tinta)!important; --tinta2:var(--v-tinta2)!important;
+  --acento:var(--v-teal)!important; --acento-suave:#EAF2F4!important; --acento-rgb:63,112,128!important;
+  --grad:linear-gradient(135deg,#40717F 0%,#2F5763 100%)!important;
+  --tinte1:rgba(0,0,0,0)!important; --tinte2:rgba(0,0,0,0)!important;
+}
+html[data-p="panel"] body{font-family:var(--v-texto);letter-spacing:0;background-image:none}
+html[data-p="panel"] h1{font-family:var(--v-titulos);font-weight:300;font-size:2.1rem;letter-spacing:-.01em}
+html[data-p="panel"] h2{font-family:var(--v-titulos);font-weight:400;letter-spacing:0}
+html[data-p="panel"] .serif{font-family:var(--v-titulos);font-weight:300}
+html[data-p="panel"] .lat .marca{font-family:var(--v-titulos);font-weight:400;letter-spacing:.18em;text-transform:uppercase;font-size:.95rem}
+html[data-p="panel"] .lat button{border-radius:999px}
+html[data-p="panel"] .bsec{border-radius:999px}
+html[data-p="panel"] .b{border-radius:999px}
+
+/* ---------- Sumate ---------- */
+html[data-p="sumate"]{--ac:var(--v-teal)!important;--ac2:#EAF2F4!important;--bg:var(--v-crema)!important;--tx:var(--v-tinta)!important;--tx2:var(--v-tinta2)!important;--ln:var(--v-linea)!important}
+html[data-p="sumate"] body{font-family:var(--v-texto)}
+html[data-p="sumate"] h1{font-family:var(--v-titulos);font-weight:300;font-size:2rem;letter-spacing:-.01em}
+html[data-p="sumate"] .card h2{font-family:var(--v-titulos);font-weight:400}
+html[data-p="sumate"] .btn{border-radius:999px;background:var(--v-tinta)}
+html[data-p="sumate"] input,html[data-p="sumate"] select{border-radius:999px;padding-left:18px}
+
+/* ---------- WhatsApp (solo modo claro) ---------- */
+html[data-p="wa"]:not([data-theme="dark"]){--bg:var(--v-crema);--tx:var(--v-tinta);--tx2:var(--v-tinta2);--mu:var(--v-tinta3);--ln:var(--v-linea);--ac:var(--v-tinta)}
+html[data-p="wa"] body{font-family:var(--v-texto)}
+html[data-p="wa"] .top h1{font-family:var(--v-titulos);font-weight:400;font-size:1.3rem}
+html[data-p="wa"] .btn{border-radius:999px}
+
+/* ---------- Comunes ---------- */
+.logo-img{mix-blend-mode:multiply}
+html[data-p="app"] .cy-banner{background:var(--v-tinta);border-radius:16px}
