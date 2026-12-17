@@ -1022,15 +1022,27 @@ function seccionReferencias(referencias){
          <span><b>${r.t}</b><small>${r.n}</small></span></a>`).join('')}</div>`;
 }
 
+// 17/12: cada ángulo trae varios hooks (de los anuncios que más venden); a cada creadora le toca uno según su @
+function hookDe(g){
+  const hs = (g && g.hooks) || [];
+  if (!hs.length) return g && g.filas ? g.filas[0] : null;
+  return hs[hashTxt(((D && (D.ig || D.nombre)) || 'demo') + '|' + (D && D.angulo || '')) % hs.length];
+}
+// la lista de hooks del kit arranca en un lugar distinto para cada creadora (antes todas elegían el primero)
+function rotarDe(l){
+  if (!l || l.length < 2) return l || [];
+  const n = hashTxt(((D && (D.ig || D.nombre)) || 'demo') + '|ganchos') % l.length;
+  return l.slice(n).concat(l.slice(0, n));
+}
 function guionDe(kitId){
   const g = CFG.guionesPorAngulo && D && D.angulo && CFG.guionesPorAngulo[D.angulo];
   return (g && g.kit === kitId) ? g : null;
 }
 function seccionGuion(g){
   if (!g) return '';
-  const h = g.filas[0];
+  const h = hookDe(g);
   return `<h3>Tu hook: ${g.t}</h3>
-     <p>Sale de lo que contaste al aplicar y de un video que ya vendió en ${CFG.nombre}. ${B('Abrí con esto y decilo tal cual.')} Lo que viene después, contalo con tus palabras. ${B('«En pantalla»')} es el texto que escribís arriba del video desde el primer segundo.</p>
+     <p>Sale de lo que contaste al aplicar y de los anuncios que más venden en ${CFG.nombre}. ${g.hooks ? `${B('Abrí con esta idea:')} podés decirla así o con tus palabras, lo importante es que en los primeros 3 segundos se entienda de qué va tu video.` : B('Abrí con esto y decilo tal cual.')} Lo que viene después, contalo con tus palabras. ${B('«En pantalla»')} es el texto que escribís arriba del video desde el primer segundo.</p>
      <div class="angulos guion"><div class="angulo">
        <b>Primeros 3 segundos</b>
        <div class="l"><span>🎬</span><i>Se ve</i>${h.ve}</div>
@@ -1049,7 +1061,7 @@ function seccionesKit(kitId, numero, br){
   const guion = numero === 1 ? guionDe(kitId) : null;
   if (guion) out.push(seccionGuion(guion));
 
-  let gs = bk.ganchos || [];
+  let gs = rotarDe(bk.ganchos || []);
   const gpr = CFG.ganchosPorRespuesta, pref = gpr && D && (gpr.prefijo || {})[D[gpr.campo]];
   if (pref && numero === 1){
     const suyo = g => typeof g !== 'string' && String(g.t || '').startsWith(pref);
@@ -1220,7 +1232,7 @@ function promptGpt(bk, kitId){
   const fo = formatoDe(bk);
   const ej = fo && fo.id !== 'historia' ? fo.ejemplo : (datoKit(bk, 'guionesEjemplo') || [])[0];
   const gu = kitId ? guionDe(kitId) : null;
-  const hook = gu && gu.filas ? gu.filas[0].dice : null;
+  const hook = gu ? (hookDe(gu) || {}).dice : null;
   const sinPunto = t => String(t).trim().replace(/[.]+$/, '');
   const lista = [hook, ...(datoKit(bk, 'ganchos') || CFG.ganchos || []).map(h => h.dice)].filter(Boolean).map(sinPunto);
   const hooks = [...new Set(lista)].map(h => `«${h}»`).join(' · ');
