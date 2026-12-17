@@ -1521,7 +1521,7 @@ function tarjetaLzEnt(f){
       <h3>${escH(f.nombre || f.ig)} <span class="hand">@${escH(f.ig)}</span></h3>
       <div class="pills"><span class="pill">${escH(L.titulo)}</span>${f.aprobadoEn ? '<span class="pill ok">✓ Aprobada y paga</span>' : '<span class="pill esp">Falta revisar</span>'}
         ${cuando ? `<span class="pill">cargó ${new Date(cuando).toLocaleDateString('es-AR', { day: 'numeric', month: 'numeric' })}</span>` : ''}<span class="pill">semana: ${dias} de ${L.semana.length} días</span></div>
-      <div class="aviso med" style="background:var(--arena);color:var(--tinta2);display:flex;gap:12px;flex-wrap:wrap">${link('videos', '3 videos')} ${link('broll', '20 tomas')} ${link('reel', 'Reel')}</div>
+      <div class="aviso med" style="background:var(--arena);color:var(--tinta2);display:flex;gap:12px;flex-wrap:wrap">${link('videos', '3 videos')} ${link('broll', 'Tomas en crudo')} ${link('reel', 'Reel')}</div>
       <div class="acc">${f.aprobadoEn ? '' : `<button class="b ok" ${lk.videos ? '' : 'disabled'} onclick="aprobarLzEnt('${f.id}')">Aprobar y pagar $${Number(L.pagoFijo || 0).toLocaleString('es-AR')}</button>`}</div>
     </div></div>`;
 }
@@ -2899,7 +2899,7 @@ function pintarLanz(){
         <div class="n2">7 días: ${escH(etq('semana', f.resp.semana))}</div>` : L.preguntas.map(p => `<div class="n2"><b>${escH(p.q.replace(/^¿|\?$/g, ''))}:</b> ${escH(etq(p.id, (f.resp || {})[p.id]) || '—')}</div>`).join('')}
         ${f.estado === 'elegida' ? `
           ${L.semana.length ? `<div>Semana: <b>${dias} de ${L.semana.length}</b> días</div>` : ''}
-          ${L.entregas.length ? `<div style="display:flex;gap:10px;flex-wrap:wrap">${link('videos','3 videos')} ${link('broll','20 tomas')} ${link('reel','Reel')}</div>` : ''}
+          ${L.entregas.length ? `<div style="display:flex;gap:10px;flex-wrap:wrap">${link('videos','3 videos')} ${link('broll','Tomas en crudo')} ${link('reel','Reel')}</div>` : ''}
           <div class="n2">${f.direccion ? escH(f.direccion) : '⚠ sin dirección cargada'}</div>
           <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-lzdesp ${f.despachadoEn ? 'checked' : ''}> Producto despachado${f.seguimiento ? ` · <a href="${escH(f.seguimiento.url)}" target="_blank" rel="noopener">${escH(f.seguimiento.correo)} ${escH(f.seguimiento.codigo)} ↗</a>` : ''}</label>
           <div class="lz-bt">

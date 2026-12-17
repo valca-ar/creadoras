@@ -1058,7 +1058,8 @@ function seccionesKit(kitId, numero, br){
       out.push(`<p class="nota-pantalla">🎯 Los primeros ${n1} hooks son de ${B(pref)}, lo que elegiste al anotarte. Abajo siguen los otros, por si alguno se parece más a tu caso.</p>`); }
   }
   out.push(seccionGanchos(gs, br, !!guion));
-  if (conEstructura(bk)) out.push(numero === 1 ? seccionEstructura() : '', seccionEditados(bk), seccionEjemplos(bk), seccionBroll(bk), seccionGpt(bk, kitId));
+  if (conFormatos(bk)) out.push(seccionFormato(bk, kitId), seccionBroll(bk), seccionGpt(bk, kitId));
+  else if (conEstructura(bk)) out.push(numero === 1 ? seccionEstructura() : '', seccionEditados(bk), seccionEjemplos(bk), seccionBroll(bk), seccionGpt(bk, kitId));
   if (bk.casos) out.push(`<h3>Casos reales</h3>${bk.casos.html}${bk.casos.drive
     ? `<p><a href="${bk.casos.drive}" target="_blank" rel="noopener">Abrir la carpeta con los casos →</a></p>`
     : `<p class="guion-nota">La carpeta con los casos la compartimos en la comunidad. Si no la ves, pedila ahí.</p>`}`);
@@ -1070,7 +1071,7 @@ function seccionCta(){
   const c = CFG.cta || {};
   const cod = (D && D.codigo) || '';
   const ej = (c.ejemplos || []).slice(0, 2).map(x => x.replace(/\{codigo\}/g, cod || 'TUCÓDIGO'));
-  const viejo = !conEstructura(briefKit());
+  const viejo = !conEstructura(briefKit()) && !conFormatos(briefKit());
   return (viejo ? `<h3>Cómo armar tu video</h3>
      <p>No hace falta un guion. Contalo como se lo contarías ${CFG.genero === 'm' ? 'a un amigo' : 'a una amiga'}, en este orden:</p>
      <ul class="limpia">
@@ -1088,13 +1089,14 @@ function seccionCta(){
 
 function itemsChecklist(){
   const br = CFG.briefing || {};
-  const nFotos = br.fotosProceso || 5, nCrudos = br.crudos || 0;
+  const nFotos = br.fotosProceso || 5, cr = crudosTxt(br);
   const it = [
-    CFG.hooksOpcionales ? `¿Los primeros 3 segundos ${B('muestran tu problema')} (con un hook de la lista o con uno tuyo)?` : `¿Dijiste ${B('uno de los hooks')} que te recomendamos, tal cual?`,
+    (CFG.hooksOpcionales || conFormatos(briefKit())) ? `¿Los primeros 3 segundos ${B('muestran tu problema')} (con un hook de la lista o con uno tuyo)?` : `¿Dijiste ${B('uno de los hooks')} que te recomendamos, tal cual?`,
     br.checkInicio || `¿Aparece ${B('tu cara al inicio, con el producto')}?`,
     `¿Dura ${B(`${CFG.duracionMin || 30} segundos o más`)}?`,
     `¿Dijiste ${B('el nombre del producto')} en voz alta?`,
-    ...(conEstructura(briefKit()) ? [`¿El nombre aparece ${B('recién después del segundo 20')}?`, `¿Contaste ${B('quién te lo pasó y qué te explicó')}, antes del producto?`, ...(CFG.sinBroll ? [] : [`¿Pusiste ${B('b-roll')} arriba de lo que decís?`])] : []),
+    ...(conFormatos(briefKit()) ? [`¿Seguiste ${B('tu formato')} (o contaste tu propio testimonio)?`] : []),
+    ...(conEstructura(briefKit()) && !conFormatos(briefKit()) ? [`¿El nombre aparece ${B('recién después del segundo 20')}?`, `¿Contaste ${B('quién te lo pasó y qué te explicó')}, antes del producto?`, ...(CFG.sinBroll ? [] : [`¿Pusiste ${B('b-roll')} arriba de lo que decís?`])] : []),
     ...(br.checksExtra || []),
     ((((CFG.briefingPorKit || {})[kitActual()]) || {}).checkUso) || `¿Mostraste ${B('cómo lo usás')}?`,
     `¿Cerraste ${B('como te recomendamos')}, diciendo dónde se compra?`,
@@ -1102,7 +1104,7 @@ function itemsChecklist(){
   ];
   if ((CFG.noDecir || []).length) it.push(`¿Evitaste ${B('lo que no se puede decir')}?`);
   if (br.codigoHablado === false && CFG.cupon) it.push(`¿Dejaste ${B('el código fuera del video')}? Va escrito en la descripción.`);
-  it.push(`¿Subiste ${B(`las ${nFotos} fotos`)}${nCrudos ? ` y ${B(`los ${nCrudos} crudos`)}` : ''} a la carpeta de Drive?`);
+  it.push(`¿Subiste ${B(`las ${nFotos} fotos`)}${cr ? ` y ${B(cr)}` : ''} a la carpeta de Drive?`);
   it.push(`¿La carpeta es ${B('pública')}? (Compartir → «Cualquier persona con el enlace»)`);
   return it;
 }
@@ -1151,12 +1153,37 @@ const pasosCima = () => CFG.genero !== 'm' ? PASOS_CIMA_F : PASOS_CIMA_F.map(p =
   : p[0] === 'El producto' ? [p[0], p[1], p[2].replace('Lo que usa ella es', 'Lo que toma él es')] : p);
 const datoKit = (bk, k) => (bk && bk[k]) || (CFG.briefing || {})[k] || null;
 const conEstructura = bk => !!(datoKit(bk, 'guionesEjemplo') || []).length;
+// 17/12: formatos de guion por producto. A cada creadora le toca uno (fijo, según su usuario) para que no salgan todos iguales.
+const formatosKit = bk => (bk && bk.formatos) || [];
+const conFormatos = bk => formatosKit(bk).length > 0;
+const hashTxt = t => { let h = 2166136261; for (const c of String(t).toLowerCase()) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h; };
+function formatoDe(bk){
+  const fs = formatosKit(bk); if (!fs.length) return null;
+  return fs[hashTxt((D && (D.ig || D.nombre)) || 'demo') % fs.length];
+}
+const crudosTxt = br => (br.crudos ? `${br.crudos} videos crudos` : (br.crudosLibre ? 'tus tomas en crudo' : ''));
 
 function seccionEstructura(){
   return `<h3>Cómo armar tu video</h3>
      <div class="principio"><p>${B('No es una publicidad: es una historia.')} Los videos que venden no arrancan con el producto: arrancan con lo que te pasaba. ${B('El nombre del producto no se dice antes del segundo 20.')} Si aparece antes, parece un aviso y la gente sigue de largo.</p></div>
      <ul class="limpia pasos-cima">${pasosCima().map((p, n) => `<li><span class="si">${n+1}</span> ${B(p[0])}${p[1] ? ` <em class="g-nuevo">${p[1]}</em>` : ''}<br>${p[2]}</li>`).join('')}</ul>
      <p>Abajo tenés ${B('3 guiones completos')} armados así. El hook se dice tal cual; lo demás podés decirlo con tus palabras, ${B('sin cambiar el orden')}.</p>`;
+}
+
+function seccionFormato(bk, kitId){
+  const f = formatoDe(bk); if (!f) return '';
+  const fila = x => `<div class="ej-f"><i>${x.e}</i>${x.dice ? `<b>«${x.dice}»</b>` : ''}${x.lee ? `<small>📝 ${x.lee}</small>` : ''}${x.ve ? `<small>🎬 ${x.ve}</small>` : ''}</div>`;
+  const otros = formatosKit(bk).filter(x => x.id !== f.id);
+  const propio = (CFG.briefing || {}).formatoPropio || CFG.formatoPropio || '¿Ya usabas el producto y tenés tu propio testimonio? Podés contar tu experiencia a tu manera en lugar del formato que te tocó.';
+  return `<h3>Cómo armar tu video</h3>
+     <div class="principio"><p>${B('No es una publicidad.')} Contalo desde tu experiencia y con tus palabras. Para que no salgan todos los videos iguales, ${B('a cada creadora le toca un formato distinto')}.</p></div>
+     <h3>Tu formato: ${f.t}</h3>
+     <p>${f.como}</p>
+     <p>Dura ${B(`${CFG.duracionMin || 45} segundos o más`)}, sin tope. El ejemplo es una guía: ${B('el orden y las palabras son tuyos')}. ${B('«📝»')} es el texto en pantalla y ${B('«🎬»')} lo que se ve.</p>
+     ${f.ejemplo ? `<details class="ej" open><summary>${B('Ejemplo')} · «${f.ejemplo.t}»</summary><div class="ej-filas">${f.ejemplo.filas.map(fila).join('')}</div></details>` : ''}
+     ${f.id === 'historia' ? seccionEditados(bk) + seccionEjemplos(bk) : ''}
+     ${propio ? `<p class="guion-nota">💬 ${propio}</p>` : ''}
+     ${otros.length ? `<details class="g-trad"><summary>Los otros formatos (les tocan a otras creadoras)</summary>${otros.map(o => `<p><b>${o.t}:</b> ${o.como}</p>`).join('')}</details>` : ''}`;
 }
 
 function seccionEjemplos(bk){
@@ -1184,13 +1211,14 @@ function seccionBroll(bk){
   const tomas = CFG.sinBroll ? [] : (datoKit(bk, 'broll') || []);
   if (!tomas.length) return '';
   return `<h3>B-roll: lo que se ve mientras hablás</h3>
-     <p>Un video de una sola toma a cámara se cae. Grabá ${B('tomas cortas de 3 a 5 segundos')} y ponelas ${B('arriba de lo que estás diciendo')}: lo que se ve y lo que se escucha cuentan lo mismo. Estas son las que más sirven:</p>
+     <p>Un video de una sola toma a cámara se cae. Sumá ${B('tomas cortas de 3 a 5 segundos')} ${B('arriba de lo que estás diciendo')}, sacadas de lo que ya grabaste. Algunas ideas, ${B('si te sirven')}:</p>
      <ul class="limpia">${tomas.map((t, n) => `<li><span class="si">${n+1}</span> ${B(t.t)}${t.ve ? ': ' + t.ve : ''}${t.fila && t.fila !== '—' ? ` <small>Va en: ${t.fila.toLowerCase()}</small>` : ''}</li>`).join('')}</ul>`;
 }
 
 function promptGpt(bk, kitId){
   const g = datoKit(bk, 'gpt'); if (!g) return '';
-  const ej = (datoKit(bk, 'guionesEjemplo') || [])[0];
+  const fo = formatoDe(bk);
+  const ej = fo && fo.id !== 'historia' ? fo.ejemplo : (datoKit(bk, 'guionesEjemplo') || [])[0];
   const gu = kitId ? guionDe(kitId) : null;
   const hook = gu && gu.filas ? gu.filas[0].dice : null;
   const sinPunto = t => String(t).trim().replace(/[.]+$/, '');
@@ -1203,9 +1231,10 @@ MI CASO: [contá acá, con tus palabras: qué te pasaba, hace cuánto, qué prob
 
 REGLAS
 1. Hook (primeros 3 segundos, máximo 9 palabras): ${CFG.hooksOpcionales ? 'si alguno de estos se parece a lo que me pasó, usalo; si no, escribí uno con mis palabras que muestre el problema' : 'elegí el que más se parezca a lo que te pasó y usalo tal cual'}: ${hooks}.
-2. Este orden, sin saltear pasos:
+${fo && fo.id !== 'historia' ? `2. Formato «${fo.t}»: ${fo.como}
+3. Duración: ${CFG.duracionMin || 45} segundos o más, sin tope.` : `2. Este orden como guía (podés mover pasos si tu historia lo pide):
    HOOK → DOLOR (qué me pasaba, algo que se vea) → CULPA (qué creía que era o qué probé) → VALIDADOR (una persona de mi vida —${g.validador || 'amiga, hermana, compañera'}— que estaba igual o peor, apareció con el resultado y le pregunté; máximo 30 palabras) → CONCIENTIZACIÓN («Me explicó que…», el porqué, una sola cosa) → PROBLEMA (cierra con «por eso nada de lo que probaba funcionaba») → PRESENTACIÓN («Lo que ${g.ella === false ? 'toma él' : 'usa ella'} es ${g.producto}», una frase) → SOLUCIÓN (qué hace, con «por eso» o «para que», + el modo de uso: ${g.uso}) → TRANSFORMACIÓN 1 (lo primero que noté, con plazo) → TRANSFORMACIÓN 2 (plazo + número + zona + alguien que me dijo algo, con sus palabras) → CIERRE (alivio, una frase) → CTA (retoma el hook: «Si a vos también…, probalo: está en ${g.sitio}»).
-3. El nombre del producto NO se dice antes del segundo 20. Se dice dos veces: en PRESENTACIÓN y en TRANSFORMACIÓN 1.
+3. El nombre del producto NO se dice antes del segundo 20. Se dice dos veces: en PRESENTACIÓN y en TRANSFORMACIÓN 1.`}
 4. Largo: ${g.ritmo}. Frases cortas, como hablo yo, en argentino (con «vos»).
 5. Que NO parezca publicidad: nada de «increíble», «no te lo pierdas», «te lo recomiendo 100%», ni hablar como vendedora.
 6. Nunca: ${g.noDecir}.${g.extra ? `\n7. ${g.extra}` : ''}
@@ -1216,14 +1245,14 @@ A quién le hablo: ${g.publico}.
 
 FORMATO
 Una tabla de 4 columnas: Paso · Lo que digo · Texto en pantalla (máximo 5 palabras, solo en algunas filas) · Qué se ve (${CFG.sinBroll ? 'lo que muestro mientras hablo' : 'tomas cortas de b-roll arriba de lo que digo'}).
-${ej ? `\nEJEMPLO de cómo tiene que quedar («${ej.t}»):\n${ej.filas.map(f => `${f.e}: ${f.dice}`).join('\n')}` : ''}`);
+${ej ? `\nEJEMPLO solo como referencia, no lo copies («${ej.t}»):\n${ej.filas.map(f => `${f.e}: ${f.dice || f.lee || ''}`).join('\n')}` : ''}`);
 }
 
 function seccionGpt(bk, kitId){
   const p = promptGpt(bk, kitId); if (!p) return '';
   const id = 'gpt-' + (kitId || 'marca');
   return `<h3>Armá tu guion con ChatGPT</h3>
-     <p>Copiá esto, pegalo en tu ChatGPT y ${B('completá «MI CASO»')} con tu historia. Te devuelve el guion con esta misma estructura. ${B('Leelo antes de grabar')}: si el producto aparece antes del segundo 20, pedile que lo corra.</p>
+     <p>Copiá esto, pegalo en tu ChatGPT y ${B('completá «MI CASO»')} con tu historia. Te devuelve el guion con ${conFormatos(bk) ? 'tu formato' : 'esta misma estructura'}. ${B('Leelo antes de grabar')} y cambiá lo que no suene a vos.</p>
      <textarea class="gpt-prompt" id="${id}" readonly rows="9">${p.replace(/</g, '&lt;')}</textarea>
      <div class="gpt-btns"><button type="button" class="btn gpt-copiar" data-p="${id}">Copiar el prompt</button>
        <a class="btn sec" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir ChatGPT</a></div>`;
@@ -1237,7 +1266,7 @@ const B = t => `<b style="color:var(--tx)">${t}</b>`;
 function armarBriefing(){
   const br = CFG.briefing || {};
   const nFotos = br.fotosProceso || 5;
-  const nCrudos = br.crudos || 0;
+  const nCrudos = br.crudos || 0, cr = crudosTxt(br);
   const conCodigo = !!CFG.cupon;
   const bk = briefKit();
   const intro = (bk && bk.intro && bk.intro.length) ? bk.intro : (br.intro || []);
@@ -1261,7 +1290,8 @@ function armarBriefing(){
 
   if ((CFG.reglas || []).length && !(bk && bk.reglas && bk.reglas.length)) secciones.push(`<h3>Reglas técnicas</h3><ul class="limpia">${CFG.reglas.map(r => `<li>${r}</li>`).join('')}</ul>`);
   if (!(bk && CFG.kitPorRespuesta)) secciones.push(seccionGanchos(ganchos, br));
-  if (!(bk && CFG.kitPorRespuesta) && conEstructura(bk)) secciones.push(seccionEstructura(), seccionEditados(bk), seccionEjemplos(bk), seccionBroll(bk), seccionGpt(bk));
+  if (!(bk && CFG.kitPorRespuesta) && conFormatos(bk)) secciones.push(seccionFormato(bk), seccionBroll(bk), seccionGpt(bk));
+  else if (!(bk && CFG.kitPorRespuesta) && conEstructura(bk)) secciones.push(seccionEstructura(), seccionEditados(bk), seccionEjemplos(bk), seccionBroll(bk), seccionGpt(bk));
   if (dosKits) seccionesKit(D.kit2, 2, br).forEach(x => secciones.push(x));
   if ((CFG.noDecir || []).length) secciones.push(`<h3>Lo que NO se puede decir</h3><ul class="limpia">${CFG.noDecir.map(r => `<li>${r}</li>`).join('')}</ul>`);
 
@@ -1280,14 +1310,14 @@ function armarBriefing(){
     ? `<h3>Cómo entregar</h3>
      <p>Primero ${B('nos mandás el video')} y lo revisamos. ${B('Cuando te lo aprobamos')}, lo publicás vos en tu Instagram y tu TikTok.</p>
      <ul class="limpia">
-       <li><span class="si">1</span> Creá una carpeta en Google Drive con ${B('el video')} y ${B(`las ${nFotos} fotos`)}${nCrudos ? ` y ${B(`${nCrudos} videos crudos`)}` : ''}, compartida con ${B('"Cualquier persona con el enlace"')}, y pegá el link en tu app.</li>
+       <li><span class="si">1</span> Creá una carpeta en Google Drive con ${B('el video')} y ${B(`las ${nFotos} fotos`)}${cr ? ` y ${B(cr)}` : ''}, compartida con ${B('"Cualquier persona con el enlace"')}, y pegá el link en tu app.</li>
        <li><span class="si">2</span> ${B('Todavía no lo publiques.')} Lo revisamos y te avisamos si está aprobado o si hay que ajustar algo.</li>
        <li><span class="si">3</span> Con el video aprobado, publicalo en tu Instagram (reel) y en tu TikTok ${B(`etiquetando a @${CFG.cuentaIg}`)}, sin marca de agua, y cargá los dos links en tu app.${D && D.videos === 'dos' ? ' Con dos videos, cada uno va por separado (Video 1 / Video 2).' : ''}</li>
      </ul>`
     : `<h3>Cómo entregar</h3>
      <p>Vos ${B('no publicás el reel')}: nos mandás el video y lo subimos nosotras desde @${CFG.cuentaIg} como collab con vos.</p>
      <ul class="limpia">
-       <li><span class="si">1</span> Creá una carpeta en Google Drive con ${B('el video')}, ${B(`${nFotos} fotos del proceso`)}${nCrudos ? ` y ${B(`${nCrudos} videos crudos`)}` : ''}.</li>
+       <li><span class="si">1</span> Creá una carpeta en Google Drive con ${B('el video')}, ${B(`${nFotos} fotos del proceso`)}${cr ? ` y ${B(cr)}` : ''}.</li>
        <li><span class="si">2</span> Compartila con ${B('"Cualquier persona con el enlace"')}.</li>
        <li><span class="si">3</span> Pegá el link en tu app, en "Entregá tu contenido".</li>
      </ul>`;
@@ -1299,6 +1329,8 @@ function armarBriefing(){
      <p>${B('Subilo también a tu TikTok.')} El mismo video, en tu cuenta. Después pegá el link en tu app${BONO_VIEWS() ? `: las views de TikTok ${B('se suman a las del reel')} para el bono viral y el podio del mes` : ''}.${br.hashtag ? ` En TikTok arrobá a @${CFG.cuentaIg} y usá ${B(br.hashtag)}.` : ''}</p>`;
   secciones.push(comoEntregar + fotosBloque +
     fotosEjemplo(bk) + (bk2 && bk2.fotos ? fotosEjemplo(bk2) : '') +
+    (!nCrudos && br.crudosLibre ? `<h3>Tus tomas en crudo</h3>
+     <p>${br.crudosLibre}</p>` : '') +
     (nCrudos ? `<h3>Los ${nCrudos} videos crudos</h3>
      <p>Clips ${B('de 3 a 5 segundos')}, sin editar, sin texto ni música: los usamos para armar más piezas. ${br.crudosNota || ''}${br.crudosEjemplo ? ` <a href="${br.crudosEjemplo}" target="_blank" rel="noopener">Ver la carpeta de ejemplo →</a>` : ''}</p>
      ${(br.crudosLista || []).length ? `<ul class="limpia">${br.crudosLista.map((c, n) => `<li><span class="si">${n+1}</span> ${c}</li>`).join('')}</ul>` : ''}` : '') +
@@ -2501,7 +2533,7 @@ function pintarMarca(){
   const nFotos = (CFG.briefing && CFG.briefing.fotosProceso) || 5;
   $('#subir-txt').innerHTML = CREADORA_PUBLICA()
     ? `Publicá el video en tu Instagram y en tu TikTok <b style="color:var(--tx)">etiquetando a @${CFG.cuentaIg}</b>, subí <b style="color:var(--tx)">el video y las ${nFotos} fotos</b> a una carpeta de Google Drive compartida con "Cualquier persona con el enlace", y cargá acá los tres links.`
-    : `Subí a una carpeta de Google Drive <b style="color:var(--tx)">el video, las ${nFotos} fotos del proceso${(CFG.briefing && CFG.briefing.crudos) ? ` y los ${CFG.briefing.crudos} videos crudos` : ''}</b>, compartila con "Cualquier persona con el enlace" y pegá el link acá. El reel lo subimos nosotras como collab desde @${CFG.cuentaIg}.`;
+    : `Subí a una carpeta de Google Drive <b style="color:var(--tx)">el video, las ${nFotos} fotos del proceso${crudosTxt(CFG.briefing || {}) ? ` y ${crudosTxt(CFG.briefing || {})}` : ''}</b>, compartila con "Cualquier persona con el enlace" y pegá el link acá. El reel lo subimos nosotras como collab desde @${CFG.cuentaIg}.`;
   const ll = CFG.llamada;
   const igUrl = CFG.cuentaIgUrl || `https://www.instagram.com/${CFG.cuentaIg}/`;
   $('#dudas-txt').innerHTML = (CFG.grupo ? 'Preguntá en el grupo, es lo más rápido. ' : '') +
