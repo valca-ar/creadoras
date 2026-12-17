@@ -1343,6 +1343,8 @@ function armarBriefing(){
     fotosEjemplo(bk) + (bk2 && bk2.fotos ? fotosEjemplo(bk2) : '') +
     (!nCrudos && br.crudosLibre ? `<h3>Tus tomas en crudo</h3>
      <p>${br.crudosLibre}</p>` : '') +
+    (!nCrudos && !br.crudosLibre && br.crudosOpcional ? `<h3>Tomas en crudo (opcional)</h3>
+     <p>${br.crudosOpcional}</p>` : '') +
     (nCrudos ? `<h3>Los ${nCrudos} videos crudos</h3>
      <p>Clips ${B('de 3 a 5 segundos')}, sin editar, sin texto ni música: los usamos para armar más piezas. ${br.crudosNota || ''}${br.crudosEjemplo ? ` <a href="${br.crudosEjemplo}" target="_blank" rel="noopener">Ver la carpeta de ejemplo →</a>` : ''}</p>
      ${(br.crudosLista || []).length ? `<ul class="limpia">${br.crudosLista.map((c, n) => `<li><span class="si">${n+1}</span> ${c}</li>`).join('')}</ul>` : ''}` : '') +
