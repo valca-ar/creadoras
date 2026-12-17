@@ -621,7 +621,7 @@ details.ej summary{cursor:pointer;font-size:.9rem;color:var(--tx)}
     <p class="lead">Cinco minutos de lectura. Es la diferencia entre un video que funciona y uno que no.</p>
     <div class="demo-kits oculto" id="demo-kits"></div>
     <div class="card brief" id="brief-cuerpo"></div>
-    <button class="cy-banner in-banner oculto" id="in-banner2">💡 <b>Inspiración: videos virales que vendieron millones. Copiá la idea.</b><span>Ver →</span></button>
+    <button class="cy-banner in-banner oculto" id="in-banner2">💡 <b>Inspiración: videos virales para tomar ideas.</b><span>Ver →</span></button>
     <div class="card sutil">
       <label class="check">
         <input type="checkbox" id="chk-brief">
@@ -644,7 +644,7 @@ details.ej summary{cursor:pointer;font-size:.9rem;color:var(--tx)}
   
   <section id="v-inspi" class="oculto">
     <p class="eyebrow">Inspiración</p>
-    <h1 id="in-tit">Videos que vendieron millones</h1>
+    <h1 id="in-tit">Videos virales para inspirarte</h1>
     <p class="lead" id="in-intro"></p>
     <div class="in-filtros" id="in-filtros"></div>
     <div id="in-lista"></div>
@@ -654,7 +654,7 @@ details.ej summary{cursor:pointer;font-size:.9rem;color:var(--tx)}
   
   <section id="v-estado" class="oculto">
     <button class="cy-banner oculto" id="lz-banner">👣 <b>Valca Talones: buscamos 30 creadoras. $50.000 fijos + 15%.</b><span>Postulate →</span></button>
-    <button class="cy-banner in-banner oculto" id="in-banner">💡 <b>Inspiración: videos virales que vendieron millones. Copiá la idea.</b><span>Ver →</span></button>
+    <button class="cy-banner in-banner oculto" id="in-banner">💡 <b>Inspiración: videos virales para tomar ideas.</b><span>Ver →</span></button>
 
     <div class="hero" id="hero">
       <div class="hero-anillo" id="hero-anillo">
@@ -1006,7 +1006,7 @@ function seccionGanchos(ganchos, br, hayGuion){
 
 function botonRef(r){
   if (!r || !r.u) return '';
-  return `<a class="g-ref" href="${r.u}" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Mirá el video que ganó</b><small>${r.t}</small></span></a>` +
+  return `<a class="g-ref" href="${r.u}" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Mirá el video de referencia</b><small>${r.t}</small></span></a>` +
     ((r.trad || r.guion) ? `<details class="g-trad"><summary>El video está en inglés · ver el guion en castellano</summary>
       ${r.trad ? `<p><b>Qué pasa en el video:</b> ${r.trad}</p>` : ''}
       ${(r.guion || []).length ? `<p><b>Tu guion, paso a paso</b> (mismo orden que el video):</p><ol class="g-guion">${r.guion.map(l => `<li>${l}</li>`).join('')}</ol>` : ''}
@@ -1022,7 +1022,7 @@ function seccionReferencias(referencias){
          <span><b>${r.t}</b><small>${r.n}</small></span></a>`).join('')}</div>`;
 }
 
-// 17/12: cada ángulo trae varios hooks (de los anuncios que más venden); a cada creadora le toca uno según su @
+// 17/12: cada ángulo trae varios hooks; a cada creadora le toca uno según su @
 function hookDe(g){
   const hs = (g && g.hooks) || [];
   if (!hs.length) return g && g.filas ? g.filas[0] : null;
@@ -1042,7 +1042,7 @@ function seccionGuion(g){
   if (!g) return '';
   const h = hookDe(g);
   return `<h3>Tu hook: ${g.t}</h3>
-     <p>Sale de lo que contaste al aplicar y de los anuncios que más venden en ${CFG.nombre}. ${g.hooks ? `${B('Abrí con esta idea:')} podés decirla así o con tus palabras, lo importante es que en los primeros 3 segundos se entienda de qué va tu video.` : B('Abrí con esto y decilo tal cual.')} Lo que viene después, contalo con tus palabras. ${B('«En pantalla»')} es el texto que escribís arriba del video desde el primer segundo.</p>
+     <p>Sale de lo que contaste al aplicar y de videos que funcionaron en ${CFG.nombre}. ${g.hooks ? `${B('Abrí con esta idea:')} podés decirla así o con tus palabras, lo importante es que en los primeros 3 segundos se entienda de qué va tu video.` : B('Abrí con esto y decilo tal cual.')} Lo que viene después, contalo con tus palabras. ${B('«En pantalla»')} es el texto que escribís arriba del video desde el primer segundo.</p>
      <div class="angulos guion"><div class="angulo">
        <b>Primeros 3 segundos</b>
        <div class="l"><span>🎬</span><i>Se ve</i>${h.ve}</div>
@@ -2029,8 +2029,8 @@ function pintarInspiBanner(){
 }
 function pintarInspi(){
   const I = CFG.inspiracion || { videos: [] };
-  $('#in-tit').textContent = I.titulo || 'Videos que vendieron millones';
-  $('#in-intro').textContent = I.intro || 'Videos de otras marcas que se hicieron virales y vendieron muchísimo. No los copies igual: tomá la idea, el gancho y el formato, y hacé tu versión con tu producto.';
+  $('#in-tit').textContent = I.titulo || 'Videos virales para inspirarte';
+  $('#in-intro').textContent = I.intro || 'Videos de otras marcas que se hicieron virales. No los copies igual: tomá la idea, el gancho y el formato, y hacé tu versión con tu producto.';
   const nomKit = id => ((CFG.opciones || []).find(o => o.id === id) || {}).nom || id;
   const angs = [...new Set(I.videos.map(v => v.angulo).filter(Boolean))];
   if (inFiltro === null) inFiltro = (D && D.kit && angs.includes(D.kit)) ? D.kit : '';
@@ -2085,7 +2085,7 @@ function pintarCyber(){
   const out = [];
   if ((C.ofertas || []).length) out.push(`<h3>Las ofertas</h3><p>Lo que tenés que decir en tu video (y que está en la web esos días):</p><ul class="limpia">${C.ofertas.map(o => `<li><span class="si">✓</span> ${o}</li>`).join('')}</ul>`);
   if ((C.bonos || []).length) out.push(`<h3>Tus bonos especiales</h3>${C.bonos.map(b => `<div class="bono"><div class="bono-cab"><b>${esc(b.t)}</b>${b.monto ? `<span>${esc(b.monto)}</span>` : ''}</div>${b.d ? `<small>${b.d}</small>` : ''}</div>`).join('')}`);
-  if ((C.referencias || []).length) out.push(`<h3>Los anuncios que más vendieron</h3><p>Elegí uno y grabá tu versión con la oferta de Cyber.</p><div class="refs">${C.referencias.map(r => `<a class="ref" href="${r.u}" target="_blank" rel="noopener"><span class="play">▶</span><span><b>${esc(r.t)}</b><small>${r.n ? esc(r.n) : 'Ver anuncio'}</small></span></a>`).join('')}</div>`);
+  if ((C.referencias || []).length) out.push(`<h3>Videos de referencia</h3><p>Elegí uno y grabá tu versión con la oferta de Cyber.</p><div class="refs">${C.referencias.map(r => `<a class="ref" href="${r.u}" target="_blank" rel="noopener"><span class="play">▶</span><span><b>${esc(r.t)}</b><small>${r.n ? esc(r.n) : 'Ver anuncio'}</small></span></a>`).join('')}</div>`);
   if ((C.reglas || []).length) out.push(`<h3>Cómo tiene que ser el video</h3><ul class="limpia">${C.reglas.map(r => `<li><span class="si">→</span> ${r}</li>`).join('')}</ul>`);
   if ((C.guiones || []).length) out.push(`<h3>Guiones para esta fecha</h3><p>Elegí uno. El hook se dice tal cual; lo demás, con tus palabras.</p>` + C.guiones.map((g, i) => `<details class="ej"${i === 0 ? ' open' : ''}><summary><b>${esc(g.t || 'Guion ' + (i + 1))}</b>${g.seg ? ` · ${esc(g.seg)}` : ''}</summary><div class="ej-filas">${(g.filas || []).map(f => `<div class="ej-f">${f.e ? `<i>${esc(f.e)}</i>` : ''}<b>«${esc(f.dice)}»</b>${f.pantalla ? `<small>📝 ${esc(f.pantalla)}</small>` : ''}${f.filma ? `<small>🎬 ${esc(f.filma)}</small>` : ''}</div>`).join('')}</div></details>`).join(''));
   if (C.gpt) out.push(`<h3>Armá tu guion de Cyber con ChatGPT</h3><p>Copiá esto, pegalo en tu ChatGPT y completá tu caso. Te devuelve el guion con esta misma estructura.</p>
