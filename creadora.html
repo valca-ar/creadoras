@@ -1492,8 +1492,8 @@ function pintarKitExtra(e){
   const hechos = (D.kitsExtraHechos || []).length;
   b.innerHTML = `<h2>¿Querés hacer otro video? ✨</h2>
     <small style="margin-bottom:10px">${hechos ? `Ya hiciste ${hechos} ${hechos === 1 ? 'video extra' : 'videos extra'}. ` : 'Como ya cumpliste, '}podés pedir un producto que todavía no probaste. Te lo mandamos, hacés <b>un video con ese producto</b> y, cuando te lo aprobamos, podés pedir otro. Cada pedido lo revisamos antes de mandarlo.</small>
-    <div class="ops kx-ops" style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${disp.map(o => `<label class="tono" style="display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px;border:1px solid var(--linea);border-radius:12px;cursor:pointer">
-      <input type="radio" name="kx" value="${esc(o.id)}" ${KX.kit === o.id ? 'checked' : ''} style="margin-top:3px">
+    <div class="ops kx-ops" style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${disp.map(o => `<label class="kx-op" style="display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px;border:${KX.kit === o.id ? '2px solid var(--rosa)' : '1px solid var(--linea)'};border-radius:12px;cursor:pointer">
+      <input type="radio" name="kx" value="${esc(o.id)}" ${KX.kit === o.id ? 'checked' : ''} style="margin-top:3px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--rosa)">
       <span><b>${esc(o.nom)}</b>${o.desc ? `<br><small>${esc(o.desc)}</small>` : ''}</span></label>`).join('')}</div>
     <p style="margin:14px 0 6px;font-weight:700">¿Qué te gustaría contar con este producto? <small style="font-weight:400">(opcional)</small></p>
     <textarea id="kx-nota" rows="2" maxlength="300" style="width:100%;box-sizing:border-box">${esc(KX.nota)}</textarea>
@@ -1501,7 +1501,7 @@ function pintarKitExtra(e){
     <input id="kx-dir" maxlength="300" value="${esc(KX.dir)}" placeholder="Calle, número, piso, localidad" style="width:100%;box-sizing:border-box">
     <button class="btn" id="kx-pedir" style="margin-top:14px">Pedir este kit</button>
     <p class="r2-err oculto" id="kx-err"></p>`;
-  b.querySelectorAll('input[name="kx"]').forEach(i => i.addEventListener('change', () => { KX.kit = i.value; }));
+  b.querySelectorAll('input[name="kx"]').forEach(i => i.addEventListener('change', () => { KX.kit = i.value; pintarKitExtra(e); }));
   b.querySelector('#kx-nota').addEventListener('input', ev => { KX.nota = ev.target.value; });
   b.querySelector('#kx-dir').addEventListener('input', ev => { KX.dir = ev.target.value; });
   b.querySelector('#kx-pedir').addEventListener('click', async ev => {
