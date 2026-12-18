@@ -88,3 +88,28 @@ html[data-p="wa"] .btn{border-radius:999px}
 /* ---------- Comunes ---------- */
 .logo-img{mix-blend-mode:multiply}
 html[data-p="app"] .cy-banner{background:var(--v-tinta);border-radius:16px}
+
+/* ---------- Foto del producto en las muestras de kit (registro y app) ----------
+   marca.js deja en cada muestra el color oficial del producto: con eso se elige la foto. */
+:is(.sw,.tec,.kitlista i,.kit2-ops i)[style*="#40717F"]{--v-sw:url(img/productos/regeneradora.jpg)}
+:is(.sw,.tec,.kitlista i,.kit2-ops i)[style*="#0A72B4"]{--v-sw:url(img/productos/talones.jpg)}
+:is(.sw,.tec,.kitlista i,.kit2-ops i)[style*="#DE7A2F"]{--v-sw:url(img/productos/capilar.jpg)}
+:is(.sw,.tec,.kitlista i,.kit2-ops i)[style*="#574872"]{--v-sw:url(img/productos/estrias.jpg)}
+:is(.sw,.tec,.kitlista i,.kit2-ops i)[style*="#8A3066"]{--v-sw:url(img/productos/intima.jpg)}
+:is(.sw,.tec,.kitlista i,.kit2-ops i)[style*="#40717F"],:is(.sw,.tec,.kitlista i,.kit2-ops i)[style*="#0A72B4"],
+:is(.sw,.tec,.kitlista i,.kit2-ops i)[style*="#DE7A2F"],:is(.sw,.tec,.kitlista i,.kit2-ops i)[style*="#574872"],
+:is(.sw,.tec,.kitlista i,.kit2-ops i)[style*="#8A3066"]{
+  background:var(--v-sw) center/cover no-repeat #fff!important;color:transparent!important;text-shadow:none;border:1px solid var(--v-linea)
+}
+.kits .op .sw,.kits .op .tec{flex:0 0 56px!important;width:56px;height:56px!important;border-radius:14px!important}
+.kitlista i{flex:0 0 48px!important;height:48px!important;border-radius:12px!important}
+.kit2-ops button i{width:26px!important;height:26px!important}
+.op:has(input:checked) .tec{box-shadow:0 0 0 3px var(--v-k)}
+
+/* ---------- Celular: que la foto del producto se vea en la tarjeta principal ---------- */
+@media (max-width:560px){
+  html[data-p="app"] .hero{
+    background:linear-gradient(90deg,var(--v-k) 0%,var(--v-k) 34%,rgba(var(--v-krgb),.6) 56%,rgba(var(--v-krgb),0) 80%),var(--v-kimg) right -24px center/auto 112% no-repeat,var(--v-k)!important
+  }
+  html[data-p="app"] .hero-tx,html[data-p="app"] #hero-bienvenida>*{max-width:62%;text-shadow:0 1px 10px rgba(0,0,0,.25)}
+}
