@@ -257,7 +257,7 @@ dialog.pop::backdrop{background:rgba(42,35,29,.45)}
 .lz-dia.hecho span{color:var(--tx3)}
 .lz-ent{border-top:1px solid var(--linea);padding:12px 0 4px}
 .lz-ent input[type=url]{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--linea);border-radius:10px;font:inherit;margin:6px 0}
-.lz-broll ol{margin:8px 0 0;padding-left:20px;font-size:.88rem;line-height:1.5}
+.lz-broll ol,.lz-broll ul{margin:8px 0 0;padding-left:20px;font-size:.88rem;line-height:1.5}
 
 
 .tonos{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:6px}
@@ -1113,7 +1113,7 @@ function itemsChecklist(){
     `¿Dura ${B(`${CFG.duracionMin || 30} segundos o más`)}?`,
     `¿Dijiste ${B('el nombre del producto')} en voz alta?`,
     ...(conFormatos(briefKit()) ? [`¿Seguiste ${B('tu formato')} (o contaste tu propio testimonio)?`] : []),
-    ...(conEstructura(briefKit()) && !conFormatos(briefKit()) ? [`¿El nombre aparece ${B('recién después del segundo 20')}?`, `¿Contaste ${B('quién te lo pasó y qué te explicó')}, antes del producto?`, ...(CFG.sinBroll ? [] : [`¿Pusiste ${B('b-roll')} arriba de lo que decís?`])] : []),
+    ...(conEstructura(briefKit()) && !conFormatos(briefKit()) ? [`¿El nombre aparece ${B('recién después del segundo 20')}?`, `¿Contaste ${B('quién te lo pasó y qué te explicó')}, antes del producto?`, ...(CFG.sinBroll ? [] : [`Si tenías alguna toma extra, ¿la pusiste ${B('arriba de lo que decís')}? (opcional)`])] : []),
     ...(br.checksExtra || []),
     ((((CFG.briefingPorKit || {})[kitActual()]) || {}).checkUso) || `¿Mostraste ${B('cómo lo usás')}?`,
     `¿Cerraste ${B('como te recomendamos')}, diciendo dónde se compra?`,
@@ -1227,9 +1227,9 @@ function seccionEditados(bk){
 function seccionBroll(bk){
   const tomas = CFG.sinBroll ? [] : (datoKit(bk, 'broll') || []);
   if (!tomas.length) return '';
-  return `<h3>B-roll: lo que se ve mientras hablás</h3>
-     <p>Un video de una sola toma a cámara se cae. Sumá ${B('tomas cortas de 3 a 5 segundos')} ${B('arriba de lo que estás diciendo')}, sacadas de lo que ya grabaste. Algunas ideas, ${B('si te sirven')}:</p>
-     <ul class="limpia">${tomas.map((t, n) => `<li><span class="si">${n+1}</span> ${B(t.t)}${t.ve ? ': ' + t.ve : ''}${t.fila && t.fila !== '—' ? ` <small>Va en: ${t.fila.toLowerCase()}</small>` : ''}</li>`).join('')}</ul>`;
+  return `<h3>Ideas de b-roll (opcional)</h3>
+     <p>${B('No tenés que grabar estas tomas.')} Son solo ideas por si te inspiran: si en lo que ya grabaste tenés algún momento así (aplicándote el producto, la textura, la piel), podés sumarlo unos segundos arriba de lo que decís. Si no, tu video va igual.</p>
+     <ul>${tomas.map(t => `<li>${t.t}${t.ve ? ': ' + t.ve : ''}</li>`).join('')}</ul>`;
 }
 
 function promptGpt(bk, kitId){
@@ -1505,7 +1505,7 @@ function pintarLanz(e){
       ${L.entregas.map(x => `<div class="lz-ent"><b>${x.t}</b>${links[x.id] ? ' <span style="color:var(--acento)">✓ cargado</span>' : ''}<small style="display:block;margin-top:2px">${x.a}</small>
         <input type="url" data-ent="${x.id}" placeholder="Pegá el link acá" value="${links[x.id] ? links[x.id].url.replace(/"/g, '&quot;') : ''}">
         <button class="btn sec" data-guardar="${x.id}" style="width:100%">${links[x.id] ? 'Cambiar el link' : 'Guardar el link'}</button></div>`).join('')}
-      ${(L.broll || []).length ? `<details class="lz-broll" style="margin-top:14px"><summary><b>Las ${L.broll.length} tomas de b-roll</b></summary><ol>${L.broll.map(t => `<li>${t}</li>`).join('')}</ol></details>` : ''}
+      ${(L.broll || []).length ? `<details class="lz-broll" style="margin-top:14px"><summary><b>Ideas de b-roll (opcional)</b></summary><p style="margin:8px 0 0;font-size:.88rem">No tenés que grabarlas: son solo ideas por si te sirven.</p><ul>${L.broll.map(t => `<li>${t}</li>`).join('')}</ul></details>` : ''}
       ${L.gpt ? `<a class="btn sec" href="${L.gpt}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:12px">Armá tus guiones con el GPT</a>` : ''}
       <div class="lz-gana" style="margin-top:14px">${L.ganas}.${D.codigo ? ` Tu código: <b>${D.codigo}</b>.` : ''}${l.aprobadoEn ? '<br><b>✓ Videos aprobados: ya se te acreditó el pago fijo.</b>' : ''}</div>
       ${secreto}<p class="r2-err oculto" id="lz-err"></p>`;
