@@ -598,6 +598,7 @@ dialog.dlg.dlg-cre{max-width:680px}
       <span class="txt" id="prog-t">0 de 0</span>
     </div>
 
+    <div id="kx-cont"></div>
     <div id="r2-cont"></div>
     <div id="ficha-cont"></div>
   </section>
@@ -2833,6 +2834,53 @@ $('#btn-csv-pag').onclick = () => {
     .concat(PLATA.map(c => [c.nom,'@'+c.ig,c.ganado,c.pagado,c.ganado-c.pagado,(c.cobro && c.cobro.alias) || '',(c.cobro && c.cobro.titular) || ''])));
 };
 
+// 18/12 (Ferni): kits extra — las que cumplieron piden un producto más (un video por producto). Se aprueba a mano,
+// se despacha desde acá y el video entra por Entregas como «video extra».
+let KXCOLA = [];
+async function cargarKitExtraP(){
+  if (!CFG || !CFG.kitExtra || DEMO || !puede('admision')) return;
+  try { KXCOLA = (await api('kitextra_cola')).fichas || []; } catch { KXCOLA = []; }
+  pintarKitExtraP();
+}
+function pintarKitExtraP(){
+  const c = $('#kx-cont'); if (!c) return;
+  if (!KXCOLA.length){ c.innerHTML = ''; return; }
+  const nom = id => ((CFG.opciones || []).find(o => o.id === id) || {}).nom || id;
+  const fecha = ms => ms ? new Date(ms).toLocaleDateString('es-AR', { day: 'numeric', month: 'numeric' }) : '';
+  const grupos = [
+    ['pedido', 'Pidieron', 'Ya cumplieron su collab. «Sí» lo pasa a «Para enviar» de esta caja; «No» le avisa en su app.'],
+    ['aprobado', 'Para enviar', 'Cuando lo despaches, cargá el remito (opcional) y tocá «Despachado».'],
+    ['enviado', 'En camino', 'Esperando que le llegue: en su app toca «Me llegó» y arrancan sus 7 días.'],
+    ['recibido', 'Lo tienen', 'Tienen 7 días desde que les llegó para subir el video en «Más videos».'],
+    ['entregado', 'Video subido', 'Aprobalo en Entregas como «video extra»: con eso queda cumplido y puede pedir otro.'],
+  ];
+  const dir = f => [[f.calle, f.numero].filter(Boolean).join(' '), f.piso, f.localidad, f.provincia, f.cp && 'CP ' + f.cp].filter(Boolean).map(escH).join(', ');
+  c.innerHTML = `<div class="r2-caja"><h2>Kits extra · ${KXCOLA.length}</h2>` + grupos.map(([est, tit, ayuda]) => {
+    const L = KXCOLA.filter(f => f.x.estado === est); if (!L.length) return '';
+    return `<h3 style="margin:14px 0 2px;font-size:.95rem">${tit} · ${L.length}</h3><p class="n2" style="margin:0 0 6px">${ayuda}</p>` + L.map(f => `<div class="r2-it" data-id="${escH(f.id)}" style="grid-template-columns:1fr auto">
+      <div><b>${escH(f.nombre || '—')}</b> · <a href="https://instagram.com/${escH(f.ig)}" target="_blank" rel="noopener">@${escH(f.ig)}</a>
+        <div class="n2">Pide <b>${escH(nom(f.x.kit))}</b> · ya tuvo ${f.kits.map(k => escH(nom(k))).join(' + ') || '—'}${f.hechos ? ' · ' + f.hechos + ' extra cumplidos' : ''}${f.views ? ' · ' + Number(f.views).toLocaleString('es-AR') + ' views' : ''} · pidió el ${fecha(f.x.en)}</div>
+        ${f.x.nota ? `<div class="n2">Quiere contar: «${escH(f.x.nota)}»</div>` : ''}
+        ${est === 'pedido' || est === 'aprobado' ? `<div class="n2">${f.x.direccion ? `<b>Dirección nueva:</b> ${escH(f.x.direccion)} · antes: ` : 'Dirección: '}${dir(f) || '—'}${f.dni ? ' · DNI ' + escH(f.dni) : ''}${f.tel ? ' · ' + escH(f.tel) : ''}</div>` : ''}
+        ${est === 'enviado' && f.x.seguimiento ? `<div class="n2">Remito ${escH(f.x.seguimiento.codigo)} · salió el ${fecha(f.x.despachadoEn)}</div>` : ''}
+        ${est === 'recibido' && f.x.deadline ? `<div class="n2">Le llegó el ${fecha(f.x.recibidoEn)} · tiene hasta el ${fecha(f.x.deadline)}</div>` : ''}
+      </div>
+      <div class="r2-bt">${est === 'pedido' ? '<button class="bsec pri" data-kx="si">Sí</button><button class="bsec" data-kx="no">No</button>'
+        : est === 'aprobado' ? '<input data-kx-cod placeholder="Remito (opcional)" style="width:130px"><button class="bsec pri" data-kx="desp">Despachado</button>' : ''}</div>
+    </div>`).join('');
+  }).join('') + '</div>';
+  c.querySelectorAll('[data-kx]').forEach(b => b.addEventListener('click', async () => {
+    const it = b.closest('.r2-it'), id = it.dataset.id, que = b.dataset.kx;
+    let extra;
+    if (que === 'desp') extra = { id, codigo: (it.querySelector('[data-kx-cod]') || {}).value || '' };
+    else if (que === 'no') { const m = prompt('¿Por qué no? (lo ve ella en su app; podés dejarlo vacío)'); if (m === null) return; extra = { id, si: false, motivo: m }; }
+    else extra = { id, si: true };
+    it.querySelectorAll('button').forEach(x => x.disabled = true);
+    try { await api(que === 'desp' ? 'kitextra_despachado' : 'kitextra_decidir', extra); await cargarKitExtraP(); }
+    catch { alert('No se pudo guardar. Probá de nuevo.'); it.querySelectorAll('button').forEach(x => x.disabled = false); }
+  }));
+}
+
 let R2COLA = [];
 async function cargarRonda2(){
   if (!CFG || !CFG.ronda2 || DEMO || !puede('admision')) return;
@@ -2943,6 +2991,7 @@ function pintarLanz(){
 
 function pintarTodo(){
   if (puede('admision')) pintarRonda2();
+  if (puede('admision')) pintarKitExtraP();
   if (puede('resumen')) pintarResumen();
   if (puede('admision')) pintarFicha();
   if (puede('envios')) pintarEnvios();
@@ -2979,7 +3028,7 @@ function aplicarRol(){
   try { ROL = (await api('rol')).rol; }
   catch (e) { _ss.del(K_CLAVE); alert('Clave incorrecta o sin permiso.'); location.reload(); return; }
   aplicarRol();
-  try { await cargar(); pintarTodo(); cargarRonda2(); }
+  try { await cargar(); pintarTodo(); cargarRonda2(); cargarKitExtraP(); }
   catch (e) {
     if (String(e.message) === 'clave'){ _ss.del(K_CLAVE); alert('Clave incorrecta.'); location.reload(); return; }
     alert('No se pudo conectar con el sistema. Se muestran datos de EJEMPLO.');

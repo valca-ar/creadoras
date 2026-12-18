@@ -726,6 +726,8 @@ details.ej summary{cursor:pointer;font-size:.9rem;color:var(--tx)}
     
     <div class="card oculto" id="bloque-ronda2"></div>
 
+    <div class="card oculto" id="bloque-kitextra"></div>
+
     <div id="kit2-estado"></div>
 
     <div class="card" id="bloque-recorrido">
@@ -1445,6 +1447,74 @@ function pintarRonda2(e){
       if (j.creadora) D = Object.assign(D, j.creadora); else D.ronda2 = { estado: 'pedida', tonos: R2.tonos };
       pintarRonda2(e);
     } catch (x) { ev.target.disabled = false; ev.target.textContent = 'Quiero mi segunda collab'; mal('No se pudo enviar. Probá de nuevo en un ratito.'); }
+  });
+}
+
+// 18/12 (Ferni): kit extra — la que cumplió pide un producto que todavía no tuvo, un video por producto.
+// El video se sube en «Más videos» (bloque-extras); el servidor lo ata al kit extra que tiene en curso.
+const KX = { kit: null, nota: '', dir: '' };
+function pintarKitExtra(e){
+  const b = $('#bloque-kitextra'); if (!b) return;
+  const x = D && D.kitExtra, puede = !!(D && D.puedeKitExtra && CFG.kitExtra);
+  const enCurso = x && ['pedido','aprobado','enviado','recibido','entregado'].includes(x.estado);
+  const rechReciente = x && x.estado === 'rechazado' && !puede;
+  const ver = !!(D && (puede || enCurso || rechReciente));
+  b.classList.toggle('oculto', !ver);
+  if (!ver) return;
+  const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const op = id => (CFG.opciones || []).find(o => o.id === id) || { id, nom: id };
+  const fecha = ms => new Date(ms).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', timeZone: 'America/Argentina/Buenos_Aires' });
+  if (enCurso){
+    const nom = esc(op(x.kit).nom);
+    const sg = x.seguimiento;
+    const txt = {
+      pedido: `Recibimos tu pedido del kit <b>${nom}</b>. Lo revisamos y te avisamos.`,
+      aprobado: `<b>¡Aprobado!</b> Estamos preparando tu kit <b>${nom}</b>. Te avisamos cuando salga.`,
+      enviado: `Tu kit <b>${nom}</b> está en camino.${sg && sg.codigo ? ` Seguimiento ${esc(sg.correo || '')}: <b>${esc(sg.codigo)}</b>.` : ''} Cuando te llegue, tocá el botón: ahí arrancan tus ${CFG.diasParaPublicar || 7} días.`,
+      recibido: `Tenés hasta el <b>${x.deadline ? fecha(x.deadline) : ''}</b> para subir tu video con <b>${nom}</b>. Subilo abajo, en <b>Más videos</b>.`,
+      entregado: `Recibimos tu video con <b>${nom}</b>. Lo estamos revisando: cuando esté aprobado vas a poder pedir otro producto.`,
+    }[x.estado];
+    b.innerHTML = `<h2>Tu kit extra ✨</h2><small>${txt}</small>${x.estado === 'enviado' ? '<button class="btn" id="kx-llego" style="margin-top:14px">Me llegó</button><p class="r2-err oculto" id="kx-err"></p>' : ''}`;
+    const bl = b.querySelector('#kx-llego');
+    if (bl) bl.addEventListener('click', async () => {
+      bl.disabled = true; bl.textContent = 'Guardando…';
+      try { const j = await api('kit_extra_llego', {}); if (!j.ok) throw new Error(j.error); if (j.creadora) D = Object.assign(D, j.creadora); pintarKitExtra(e); }
+      catch { bl.disabled = false; bl.textContent = 'Me llegó'; const er = b.querySelector('#kx-err'); er.textContent = 'No se pudo guardar. Probá de nuevo en un ratito.'; er.classList.remove('oculto'); }
+    });
+    return;
+  }
+  if (rechReciente){
+    b.innerHTML = `<h2>Otro video</h2><small>Esta vez no pudimos mandarte el kit <b>${esc(op(x.kit).nom)}</b>.${x.motivo ? ' ' + esc(x.motivo) : ''} Podés volver a pedir más adelante 💛</small>`;
+    return;
+  }
+  const disp = (D.kitExtraDisponibles || []).map(op);
+  if (!disp.some(o => o.id === KX.kit)) KX.kit = null;
+  const hechos = (D.kitsExtraHechos || []).length;
+  b.innerHTML = `<h2>¿Querés hacer otro video? ✨</h2>
+    <small style="margin-bottom:10px">${hechos ? `Ya hiciste ${hechos} ${hechos === 1 ? 'video extra' : 'videos extra'}. ` : 'Como ya cumpliste, '}podés pedir un producto que todavía no probaste. Te lo mandamos, hacés <b>un video con ese producto</b> y, cuando te lo aprobamos, podés pedir otro. Cada pedido lo revisamos antes de mandarlo.</small>
+    <div class="ops kx-ops" style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${disp.map(o => `<label class="tono" style="display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px;border:1px solid var(--linea);border-radius:12px;cursor:pointer">
+      <input type="radio" name="kx" value="${esc(o.id)}" ${KX.kit === o.id ? 'checked' : ''} style="margin-top:3px">
+      <span><b>${esc(o.nom)}</b>${o.desc ? `<br><small>${esc(o.desc)}</small>` : ''}</span></label>`).join('')}</div>
+    <p style="margin:14px 0 6px;font-weight:700">¿Qué te gustaría contar con este producto? <small style="font-weight:400">(opcional)</small></p>
+    <textarea id="kx-nota" rows="2" maxlength="300" style="width:100%;box-sizing:border-box">${esc(KX.nota)}</textarea>
+    <p style="margin:10px 0 6px;font-weight:700">¿Cambió tu dirección? <small style="font-weight:400">(si es la misma, dejalo vacío)</small></p>
+    <input id="kx-dir" maxlength="300" value="${esc(KX.dir)}" placeholder="Calle, número, piso, localidad" style="width:100%;box-sizing:border-box">
+    <button class="btn" id="kx-pedir" style="margin-top:14px">Pedir este kit</button>
+    <p class="r2-err oculto" id="kx-err"></p>`;
+  b.querySelectorAll('input[name="kx"]').forEach(i => i.addEventListener('change', () => { KX.kit = i.value; }));
+  b.querySelector('#kx-nota').addEventListener('input', ev => { KX.nota = ev.target.value; });
+  b.querySelector('#kx-dir').addEventListener('input', ev => { KX.dir = ev.target.value; });
+  b.querySelector('#kx-pedir').addEventListener('click', async ev => {
+    const er = b.querySelector('#kx-err'), mal = t => { er.textContent = t; er.classList.remove('oculto'); };
+    if (!KX.kit) return mal('Elegí qué producto querés probar.');
+    ev.target.disabled = true; ev.target.textContent = 'Enviando…';
+    try {
+      const j = await api('pedir_kit_extra', { kit: KX.kit, nota: KX.nota, direccion: KX.dir });
+      if (!j.ok) throw new Error(j.error || 'error');
+      if (j.creadora) D = Object.assign(D, j.creadora);
+      KX.kit = null; KX.nota = ''; KX.dir = '';
+      pintarKitExtra(e);
+    } catch { ev.target.disabled = false; ev.target.textContent = 'Pedir este kit'; mal('No se pudo enviar. Probá de nuevo en un ratito.'); }
   });
 }
 
@@ -2465,6 +2535,7 @@ function pintarEstado(){
   pintarCollab(e);
   pintarExtras(e);
   pintarRonda2(e);
+  pintarKitExtra(e);
   pintarLanz(e);
   if (QS.get('ver') && LANZS().some(x => x.id === QS.get('ver')) && !window._lzScroll){ window._lzScroll = 1; setTimeout(() => $('#bloque-lanz').scrollIntoView({ behavior: 'smooth', block: 'start' }), 300); }
   $('#bloque-recorrido').classList.toggle('oculto', !!CFG.sinKit);
