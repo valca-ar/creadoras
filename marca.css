@@ -52,6 +52,9 @@ html[data-p="app"] .hero.con-anillo .hero-tx{max-width:none}
 html[data-p="app"] .segm{border-radius:999px}
 html[data-p="app"] .segm button{border-radius:999px}
 html[data-p="aplicar"] .barra i{background:var(--v-k)}
+/* 18/12 (Ferni): logo VALCA centrado arriba en el registro */
+html[data-p="aplicar"] .top .fila{position:relative;min-height:50px}
+html[data-p="aplicar"] .top .marca{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 
 /* ---------- Panel del equipo ---------- */
 html[data-p="panel"]{

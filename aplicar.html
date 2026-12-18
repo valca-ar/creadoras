@@ -2,7 +2,7 @@
 <html lang="es" data-p="aplicar">
 <head>
 <meta charset="utf-8">
-<link rel="stylesheet" href="/marca.css?v=2"><script src="/marca.js?v=2"></script>
+<link rel="stylesheet" href="/marca.css?v=3"><script src="/marca.js?v=3"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="theme-color" id="theme-color" content="#F7F6F4">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -729,7 +729,7 @@ async function enviar(){
   }
   aplicarEstilo(CFG.estilo);
   if (DEMO_REG){ const d = document.createElement('div'); d.textContent = 'Demo del registro · no se guarda nada';
-    d.style.cssText = 'position:fixed;left:50%;top:8px;transform:translateX(-50%);white-space:nowrap;background:#222;color:#fff;font:600 12px system-ui;padding:7px 13px;border-radius:99px;z-index:99;opacity:.85';
+    d.style.cssText = 'position:fixed;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;background:#222;color:#fff;font:600 12px system-ui;padding:7px 13px;border-radius:99px;z-index:99;opacity:.85';
     document.body.appendChild(d); }
   document.title = `${CFG.nombre} · Sumate como ${CFG.genero === 'm' ? 'creador' : CFG.slug === 'cima' ? 'creador/a' : 'creadora'}`;
   if (CFG.estilo && CFG.estilo.logoImg) $('#marca-nombre').innerHTML = `<img src="${CFG.estilo.logoImg}" alt="${CFG.nombre}" class="logo-img">`;
