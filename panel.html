@@ -1536,15 +1536,15 @@ window.aprobarLzEnt = async id => {
 const EXTRAS_REV = e => (e.extras || []).filter(x => x.drive && !x.aprobadoEn && !x.cambiosMotivo);
 function tarjetasExtra(e){
   return EXTRAS_REV(e).map(x => {
-    const dr = String(x.drive).match(/drive\.google\.com\/file\/d\/([\w-]+)/i);
+    const dr = DRV1(x.drive).match(/drive\.google\.com\/file\/d\/([\w-]+)/i);
     return `<div class="entrega">
       <div class="prev">${dr ? `<iframe src="https://drive.google.com/file/d/${dr[1]}/preview" allow="autoplay" loading="lazy" style="width:100%;height:100%;border:0"></iframe>`
-        : `<a href="${escH(x.drive)}" target="_blank" rel="noopener">📁<span>Abrir Drive</span></a>`}</div>
+        : `<a href="${escH(DRV1(x.drive))}" target="_blank" rel="noopener">📁<span>Abrir Drive</span></a>`}${MAS_DRV(x.drive)}</div>
       <div class="cuerpo">
         <h3>${escH(e.nom)} <span class="hand">@${escH(e.ig)}</span></h3>
         <div class="pills"><span class="pill">Video extra ${x.n}</span>
           ${x.en ? `<span class="pill">mandado el ${new Date(x.driveEn || x.en).toLocaleDateString('es-AR', { day: 'numeric', month: 'numeric' })}</span>` : ''}
-          <a class="pill" href="${escH(x.drive)}" target="_blank" rel="noopener" style="text-decoration:none">📁 Drive</a></div>
+          <a class="pill" href="${escH(DRV1(x.drive))}" target="_blank" rel="noopener" style="text-decoration:none">📁 Drive</a>${MAS_DRV(x.drive, 'class="pill" style="text-decoration:none"')}</div>
         <p class="n2" style="margin:8px 0">Aparte de su collab. Si lo aprobás, le avisamos que lo publique etiquetando a la marca; sus vistas suman para sus bonos.</p>
         <div class="acc"><button class="bsec pri" onclick="resolverExtra('${e.id}', ${x.n}, true)">Aprobar</button>
           <button class="bsec" onclick="resolverExtra('${e.id}', ${x.n}, false)">Pedir un cambio</button></div>
@@ -1581,7 +1581,7 @@ document.addEventListener('input', ev => {
 function tarjetaCerrada(e){
   const ok = e.estado === 'cumplida';
   const fecha = e.cerradaEn ? new Date(e.cerradaEn).toLocaleDateString('es-AR', { day: 'numeric', month: 'numeric' }) : '';
-  const link = e.url && e.url !== '#' ? e.url : e.drive;
+  const link = e.url && e.url !== '#' ? e.url : DRV1(e.drive);
   return `
     <div class="entrega">
       <div class="prev">
@@ -1593,7 +1593,7 @@ function tarjetaCerrada(e){
           <span class="pill ${ok ? 'ok' : 'no'}">${ok ? '✓ Aprobada' : '✕ Video rechazado'}${fecha ? ' el ' + fecha : ''}</span>
           ${ok ? `<span class="pill">${(e.views || 0).toLocaleString('es-AR')} views</span>` : ''}
           ${e.tiktok ? `<a class="pill" href="${e.tiktok}" target="_blank" rel="noopener" style="text-decoration:none">ver TikTok</a>` : ''}
-          ${e.drive && e.url && e.url !== '#' ? `<a class="pill" href="${e.drive}" target="_blank" rel="noopener" style="text-decoration:none">📁 Drive</a>` : ''}
+          ${e.drive && e.url && e.url !== '#' ? `<a class="pill" href="${escH(DRV1(e.drive))}" target="_blank" rel="noopener" style="text-decoration:none">📁 Drive</a>${MAS_DRV(e.drive, 'class="pill" style="text-decoration:none"')}` : ''}
           ${e.kit ? `<span class="pill">kit ${nombresKits(e.kit, e.videos === 'dos' ? e.kit2 : null)}</span>` : ''}
           ${e.codigo ? `<span class="pill">código ${e.codigo}</span>` : ''}
         </div>
@@ -1607,7 +1607,7 @@ function embedVideo(e){
   if (ig) return `https://www.instagram.com/${ig[1] === 'p' ? 'p' : 'reel'}/${ig[2]}/embed/`;
   const tt = String(e.tiktok || '').match(/tiktok\.com\/.*\/video\/(\d+)/i);
   if (tt) return `https://www.tiktok.com/embed/v2/${tt[1]}`;
-  const dr = String(e.drive || '').match(/drive\.google\.com\/file\/d\/([\w-]+)/i);
+  const dr = DRV1(e.drive).match(/drive\.google\.com\/file\/d\/([\w-]+)/i);
   if (dr) return `https://drive.google.com/file/d/${dr[1]}/preview`;
   return null;
 }
@@ -1644,7 +1644,7 @@ function pintarFiltroProd(videos){
 function tarjetaVideo(e){
   const src = embedVideo(e);
   const fecha = e.cerradaEn ? new Date(e.cerradaEn).toLocaleDateString('es-AR', { day: 'numeric', month: 'numeric' }) : '';
-  const link = e.url && e.url !== '#' ? e.url : e.drive;
+  const link = e.url && e.url !== '#' ? e.url : DRV1(e.drive);
   return `<div class="vid-card">
       ${src ? `<iframe src="${src}" loading="lazy" allowfullscreen scrolling="no" allow="autoplay; encrypted-media; picture-in-picture"></iframe>`
         : `<a class="sin-vid" href="${link || '#'}" target="_blank" rel="noopener">${link ? '▶ Abrir el video' : e.veterana ? 'Collab de antes de la app · sin link' : 'Sin video cargado'}</a>`}
@@ -1656,7 +1656,7 @@ function tarjetaVideo(e){
           ${e.ventas ? `<span class="pill ok">${e.ventas} venta${e.ventas === 1 ? '' : 's'}${e.facturado ? ' · $' + Math.round(e.facturado).toLocaleString('es-AR') : ''}${e.variosVideos ? ' entre sus videos' : ''}</span>` : ''}
           ${e.url && e.url !== '#' ? `<a class="pill" href="${e.url}" target="_blank" rel="noopener" style="text-decoration:none">Instagram ↗</a>` : ''}
           ${e.tiktok ? `<a class="pill" href="${e.tiktok}" target="_blank" rel="noopener" style="text-decoration:none">TikTok ↗</a>` : ''}
-          ${e.drive ? `<a class="pill" href="${e.drive}" target="_blank" rel="noopener" style="text-decoration:none">📁 Drive</a>` : ''}
+          ${e.drive ? `<a class="pill" href="${escH(DRV1(e.drive))}" target="_blank" rel="noopener" style="text-decoration:none">📁 Drive</a>${MAS_DRV(e.drive, 'class="pill" style="text-decoration:none"')}` : ''}
           ${e.etiqueta ? `<span class="pill"><b>${e.etiqueta}</b>${e.variosVideos ? ` · video ${e.nVideo}` : ''}</span>` : e.kit ? `<span class="pill">kit ${nombresKits(e.kit, e.videos === 'dos' ? e.kit2 : null)}</span>` : ''}
           ${e.codigo ? `<span class="pill">código ${e.codigo}</span>` : ''}
         </div>
@@ -1785,7 +1785,7 @@ function tarjetaDrive(e){
   return `
     <div class="entrega">
       <div class="prev">
-        ${e.drive ? `<a href="${e.drive}" target="_blank" rel="noopener">📁<span>Abrir Drive</span></a>` : `<span style="opacity:.6">📁<span>Sin Drive</span></span>`}
+        ${e.drive ? `<a href="${escH(DRV1(e.drive))}" target="_blank" rel="noopener">📁<span>Abrir Drive</span></a>${MAS_DRV(e.drive)}` : `<span style="opacity:.6">📁<span>Sin Drive</span></span>`}
       </div>
       <div class="cuerpo">
         <h3>${e.nom} <span class="hand">@${e.ig}</span></h3>
@@ -1840,9 +1840,9 @@ function tarjetaEntrega(e, revisar){
 
   const e2 = ella && e.entregas && e.entregas[1];
   const links2 = (e2 && !e2.reel) ? `<div class="aviso med" style="background:var(--arena);color:var(--tinta2)"><b>Video 2${e2.kit ? ' · ' + nombreKit(e2.kit) : ''}</b>
-      <a class="verreel" href="${e2.drive}" target="_blank" rel="noopener">Drive</a> · ${e2.aprobadoEn ? 'aprobado, esperando que lo publique' : `<button class="b ok" style="padding:4px 10px" onclick="aprobarVideo(${ix},2)">Aprobar video 2</button>`}</div>`
+      <a class="verreel" href="${escH(DRV1(e2.drive))}" target="_blank" rel="noopener">Drive</a>${MAS_DRV(e2.drive, 'class="verreel"')} · ${e2.aprobadoEn ? 'aprobado, esperando que lo publique' : `<button class="b ok" style="padding:4px 10px" onclick="aprobarVideo(${ix},2)">Aprobar video 2</button>`}</div>`
     : e2 ? `<div class="aviso med" style="background:var(--arena);color:var(--tinta2)"><b>Video 2${e2.kit ? ' · ' + nombreKit(e2.kit) : ''}</b>
-      <a class="verreel" href="${e2.drive}" target="_blank" rel="noopener">Drive</a> · <a class="verreel" href="${e2.reel && e2.reel.url || '#'}" target="_blank" rel="noopener">Reel</a>${e2.tiktok && e2.tiktok.url ? ` · <a class="verreel" href="${e2.tiktok.url}" target="_blank" rel="noopener">TikTok</a>` : ''}
+      <a class="verreel" href="${escH(DRV1(e2.drive))}" target="_blank" rel="noopener">Drive</a>${MAS_DRV(e2.drive, 'class="verreel"')} · <a class="verreel" href="${e2.reel && e2.reel.url || '#'}" target="_blank" rel="noopener">Reel</a>${e2.tiktok && e2.tiktok.url ? ` · <a class="verreel" href="${e2.tiktok.url}" target="_blank" rel="noopener">TikTok</a>` : ''}
       · ${(((e2.reel && e2.reel.views) || 0) + ((e2.tiktok && e2.tiktok.views) || 0)).toLocaleString('es-AR')} views${e2.reel && e2.reel.collab === false ? ' · <span class="pill no">sin etiqueta</span>' : ''}</div>`
     : (ella && e.videos === 'dos' ? `<div class="aviso med" style="background:var(--arena);color:var(--tinta2)"><b>Video 2${e.kit2 ? ' · ' + nombreKit(e.kit2) : ''}</b> todavía no lo cargó.</div>` : '');
 
@@ -1856,7 +1856,7 @@ function tarjetaEntrega(e, revisar){
         <div class="pills">
           <span class="pill ${e.collab?'ok':'no'}">${ella ? (e.collab ? '✓ Etiquetó a la marca' : '✕ Sin etiqueta a la marca') : (e.collab?'✓ Aceptó la collab':(e.dijoAcepto?'✕ No figura · ella dice que la aceptó':'✕ No aceptó la collab aún'))}</span>
           <span class="pill ${pocasViews?'esp':'ok'}" title="${e.viewsTt?'Reel + TikTok':'Reel'}">${e.views.toLocaleString('es-AR')} views${e.viewsTt?` (TT ${e.viewsTt.toLocaleString('es-AR')})`:''}</span>${e.tiktok?`<a class="pill" href="${e.tiktok}" target="_blank" rel="noopener" style="text-decoration:none">ver TikTok</a>`:''}
-          ${ella && e.drive ? `<a class="pill" href="${e.drive}" target="_blank" rel="noopener" style="text-decoration:none">📁 Drive (video + fotos)</a>` : ''}
+          ${ella && e.drive ? `<a class="pill" href="${escH(DRV1(e.drive))}" target="_blank" rel="noopener" style="text-decoration:none">📁 Drive (video + fotos)</a>${MAS_DRV(e.drive, 'class="pill" style="text-decoration:none"')}` : ''}
           ${ella && e.kit ? `<span class="pill">kit ${nombresKits(e.kit, e.videos === 'dos' ? e.kit2 : null)}</span>` : ''}
           ${e.codigo ? `<span class="pill">código ${e.codigo}</span>` : ''}
           <span class="pill">${e.nro===1?'primera collab':`collab n° ${e.nro}`}</span>
@@ -2143,6 +2143,10 @@ function waLink(tel, nombre, link){
 
 let WA = { mensajes: [], fichas: {}, leidos: {}, resueltos: {}, sel: null, timer: null, filtro: 'todas' };
 const escH = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Una entrega puede traer varios links de Drive (la app los guarda juntos, separados por un espacio).
+function DRV(s){ return String(s || '').split(/\s+/).filter(Boolean); }
+function DRV1(s){ return DRV(s)[0] || ''; }
+function MAS_DRV(s, attrs){ return DRV(s).slice(1).map((u, k) => ` <a ${attrs || ''} href="${escH(u)}" target="_blank" rel="noopener">📁 Drive ${k + 2}</a>`).join(''); }
 const horaWa = ts => { const d = new Date(ts), hoy = new Date(); const hh = d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
   return d.toDateString() === hoy.toDateString() ? hh : d.toLocaleDateString('es-AR',{day:'numeric',month:'short'}) + ' ' + hh; };
 const esReaccion = m => m.tipo === 'reaction' || /^(Reaccionó|\[reaction\])/.test(m.texto || '');
@@ -2412,11 +2416,11 @@ async function abrirCreadora(id){
     const p = preguntasMarca().concat(camposMarca()).find(x => x.campo === k);
     return fila((p && (p.corto || p.campo)) || k, escH(etiquetaResp(v, k)));
   }).join('');
-  const ent = (c.entregas || []).map(e => `${e.drive ? fila(`Drive ${e.n}`, `<a href="${escH(e.drive)}" target="_blank" rel="noopener">abrir</a>${e.aprobadoEn ? ' · aprobado' : ''}`) : ''}
+  const ent = (c.entregas || []).map(e => `${e.drive ? fila(`Drive ${e.n}`, `${DRV(e.drive).map((u, k, a) => `<a href="${escH(u)}" target="_blank" rel="noopener">abrir${a.length > 1 ? ' ' + (k + 1) : ''}</a>`).join(' · ')}${e.aprobadoEn ? ' · aprobado' : ''}`) : ''}
     ${e.reel ? fila(`Reel ${e.n}`, `<a href="${escH(e.reel.url)}" target="_blank" rel="noopener">ver</a> · ${num(e.reel.views)} views${e.reel.collab ? ' ✓' : ''}`) : ''}
     ${e.tiktok ? fila(`TikTok ${e.n}`, `<a href="${escH(e.tiktok.url)}" target="_blank" rel="noopener">ver</a> · ${num(e.tiktok.views)} views`) : ''}`).join('');
 
-  const extras = (c.extras || []).map(e => fila(`Extra ${e.n}`, [e.drive ? `<a href="${escH(e.drive)}" target="_blank" rel="noopener">Drive</a>` : '',
+  const extras = (c.extras || []).map(e => fila(`Extra ${e.n}`, [e.drive ? DRV(e.drive).map((u, k, a) => `<a href="${escH(u)}" target="_blank" rel="noopener">Drive${a.length > 1 ? ' ' + (k + 1) : ''}</a>`).join(' · ') : '',
     e.reel ? `<a href="${escH(e.reel.url)}" target="_blank" rel="noopener">reel</a> ${num(e.reel.views)}${e.reel.collab ? ' ✓' : ''}` : '',
     e.tiktok ? `<a href="${escH(e.tiktok.url)}" target="_blank" rel="noopener">TikTok</a> ${num(e.tiktok.views)}` : ''].filter(Boolean).join(' · '))).join('');
   const reelPrincipal = !(c.entregas || []).some(e => e.reel) && c.reel ? fila('Reel', `<a href="${escH(c.reel.url)}" target="_blank" rel="noopener">ver</a> · ${num(c.reel.views)} views · ${c.reel.collab ? 'collab ✓' : 'collab sin aceptar'}`) : '';
@@ -2612,7 +2616,7 @@ function pintarCreadoras(){
         const [et,cl] = ETIQUETA[c.estado] || [c.estado,''];
         return `<tr>
           <td><b class="abre-cre" data-id="${c.id}" title="Ver la ficha completa" style="cursor:pointer;text-decoration:underline dotted">${c.nom}</b><span class="n2"><a href="https://instagram.com/${c.ig}" target="_blank" rel="noopener" class="verreel">@${c.ig}</a>${c.reel ? ` · <a href="${c.reel}" target="_blank" rel="noopener" class="verreel">ver reel</a>` : ''}</span></td>
-          <td><span class="pill ${cl}">${et}</span>${c.motivo?`<span class="n2" title="Motivo del filtro automático">${MOTIVO[c.motivo]||c.motivo}</span>`:''}${c.importada?'<span class="pill" style="margin-left:4px" title="Entró por importación, sin pasar por la landing">importada</span>':''}${c.veterana?'<span class="pill ok" style="margin-left:4px" title="Ya había hecho collab con la marca antes del sistema: entró por el link especial">ya trabajó con la marca</span>':''}${(c.cyberVideos||[]).length?`<span class="pill" style="margin-left:4px;background:#111;color:#fff" title="Videos de Cyber Monday">⚡ Cyber ×${c.cyberVideos.length}</span>${c.cyberVideos.map(v=>` <a class="verreel" target="_blank" rel="noopener" href="${v.reel||v.drive}">video ${v.n}${v.views?' · '+v.views.toLocaleString('es-AR'):''}</a>`).join('')}`:''}${c.bono?'<span class="pill ok" style="margin-left:4px">bono</span>':''}${c.pideHumana?'<span class="pill no" style="margin-left:4px" title="Tocó “Hablar con alguien” en el bot">pide hablar</span>':''}${c.quiereOtro?'<span class="pill" style="margin-left:4px">quiere otro kit</span>':''}${c.referidaPor?`<span class="pill" style="margin-left:4px" title="Entró con el link de @${c.referidaPor}">ref @${c.referidaPor}</span>`:''}${c.referidasCumplidas?`<span class="pill ok" style="margin-left:4px" title="Referidas que cumplieron su primera collab">${c.referidasCumplidas} referida${c.referidasCumplidas>1?'s':''} ✓</span>`:''}</td><td class="dmacc">${KIT_REPETIDO(c)&&c.id ? `<div style="margin-bottom:6px">${c.kit2AvisadaEn
+          <td><span class="pill ${cl}">${et}</span>${c.motivo?`<span class="n2" title="Motivo del filtro automático">${MOTIVO[c.motivo]||c.motivo}</span>`:''}${c.importada?'<span class="pill" style="margin-left:4px" title="Entró por importación, sin pasar por la landing">importada</span>':''}${c.veterana?'<span class="pill ok" style="margin-left:4px" title="Ya había hecho collab con la marca antes del sistema: entró por el link especial">ya trabajó con la marca</span>':''}${(c.cyberVideos||[]).length?`<span class="pill" style="margin-left:4px;background:#111;color:#fff" title="Videos de Cyber Monday">⚡ Cyber ×${c.cyberVideos.length}</span>${c.cyberVideos.map(v=>` <a class="verreel" target="_blank" rel="noopener" href="${v.reel||DRV1(v.drive)}">video ${v.n}${v.views?' · '+v.views.toLocaleString('es-AR'):''}</a>`).join('')}`:''}${c.bono?'<span class="pill ok" style="margin-left:4px">bono</span>':''}${c.pideHumana?'<span class="pill no" style="margin-left:4px" title="Tocó “Hablar con alguien” en el bot">pide hablar</span>':''}${c.quiereOtro?'<span class="pill" style="margin-left:4px">quiere otro kit</span>':''}${c.referidaPor?`<span class="pill" style="margin-left:4px" title="Entró con el link de @${c.referidaPor}">ref @${c.referidaPor}</span>`:''}${c.referidasCumplidas?`<span class="pill ok" style="margin-left:4px" title="Referidas que cumplieron su primera collab">${c.referidasCumplidas} referida${c.referidasCumplidas>1?'s':''} ✓</span>`:''}</td><td class="dmacc">${KIT_REPETIDO(c)&&c.id ? `<div style="margin-bottom:6px">${c.kit2AvisadaEn
             ? '<span class="pill ok" title="Ya se le avisó que sus dos kits quedaron iguales">kits iguales · avisada ✓</span>'
             : `<span class="pill no" title="Le quedaron los dos kits iguales">kits iguales</span>${c.tel ? `<a class="mini" target="_blank" href="${waLinkTexto(c.tel, mensajeKit2(c))}" title="Abre WhatsApp con el mensaje y su link">WhatsApp</a>` : ''}<button class="mini copiarkit2" data-id="${c.id}" title="Copia el mensaje con su link">copiar</button><button class="mini listokit2" data-id="${c.id}" title="Marcar que ya se lo mandaste">listo</button>`}</div>` : ''}${c.estado==='invitada'&&c.id ? (c.avisadaEn
             ? `<span class="pill ok" title="${c.avisadaManual?'Se le mandó el link a mano':'El DM de aceptación salió solo'}">${c.avisadaManual?'a mano ✓':'DM ✓'}</span><button class="mini copiar" data-id="${c.id}" data-nom="${(c.nom||'').replace(/"/g,'')}">copiar</button>`

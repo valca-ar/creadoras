@@ -188,6 +188,9 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .err{color:var(--no);font-size:.76rem;margin-top:6px;display:none}
 label.malo input,label.malo select{border-color:var(--no)}
 label.malo .err{display:block}
+#drives .in-drive+.in-drive{margin-top:8px}
+.mas-drive{display:block;margin:8px 0 0;padding:6px 0;background:none;border:0;color:var(--tx2);font:inherit;font-size:.85rem;font-weight:600;text-decoration:underline;cursor:pointer}
+.mas-drive[hidden]{display:none}
 
 .check{display:flex;gap:12px;align-items:flex-start;margin:0 0 16px;cursor:pointer}
 .check input{width:21px;height:21px;flex:0 0 auto;margin-top:1px;accent-color:var(--rosa)}
@@ -740,8 +743,9 @@ details.ej summary{cursor:pointer;font-size:.9rem;color:var(--tx)}
         <button type="button" data-n="2">Video 2<small id="segm-k2"></small></button>
       </div>
       <label id="lab-drive">
-        <span class="lb">Link de tu carpeta compartida</span>
-        <input id="in-drive" inputmode="url" placeholder="Link de Drive, iCloud, WeTransfer…">
+        <span class="lb">Link de tu carpeta compartida <span class="hint">· si son varias carpetas, sumá un link por cada una</span></span>
+        <div id="drives"><input id="in-drive" class="in-drive" inputmode="url" placeholder="Link de Drive, iCloud, WeTransfer…"></div>
+        <button type="button" class="mas-drive" id="mas-drive">+ Sumar otro link</button>
         <span class="err" id="err-drive">Pegá el link de la carpeta compartida (Drive, iCloud, WeTransfer, Dropbox). No sirve un link de Instagram o TikTok.</span>
       </label>
       
@@ -1372,7 +1376,8 @@ const ver = id => {
 };
 const TOKEN = QS.get('t');
 
-const SOPORTE_WA = '5492617167270';
+const SOPORTE_WA = '5492617167270';          // WhatsApp de Valca Argentina (Mendoza)
+const SOPORTE_WA_TXT = '+54 9 261 716-7270';
 const soporteLink = (motivo) => 'https://wa.me/' + SOPORTE_WA + '?text=' + encodeURIComponent(`Hola! Vengo de la app de collabs de ${(CFG && CFG.nombre) || 'la marca'}${D && D.ig ? ' (soy @' + D.ig + ')' : ''}. Necesito ayuda con: ${motivo || ''}`);
 
 const R2 = { fotos: [], tonos: [] };
@@ -1933,11 +1938,31 @@ const MODO_LINKS = () => {
   const x = entregaActual();
   return !!(x && x.drive && (x.aprobadoEn || (x.reel && x.reel.url && x.reel.url !== '#') || (ENTREGA_N === 1 && D.aprobadoVideoEn)));
 };
+// Varios links de Drive por entrega: se guardan juntos en el mismo campo, separados por un espacio.
+const MAX_DRIVES = 8;
+const DRIVES = s => String(s || '').split(/\s+/).filter(Boolean);
+function ponerDrives(lista){
+  const caja = $('#drives'), extra = caja.querySelectorAll('.in-drive:not(#in-drive)');
+  extra.forEach(el => el.remove());
+  $('#in-drive').value = lista[0] || '';
+  lista.slice(1, MAX_DRIVES).forEach(u => sumarDrive(u));
+  $('#mas-drive').hidden = caja.querySelectorAll('.in-drive').length >= MAX_DRIVES;
+}
+function sumarDrive(valor){
+  const caja = $('#drives'), i = document.createElement('input');
+  i.className = 'in-drive'; i.inputMode = 'url'; i.placeholder = 'Otro link de Drive, iCloud, WeTransfer…'; i.value = valor || '';
+  caja.appendChild(i);
+  $('#mas-drive').hidden = caja.querySelectorAll('.in-drive').length >= MAX_DRIVES;
+  return i;
+}
+$('#mas-drive').addEventListener('click', () => sumarDrive('').focus());
+const leerDrives = () => [...document.querySelectorAll('#drives .in-drive')].map(i => i.value.trim().replace(/\s+/g, '')).filter(Boolean);
+
 function precargarEntrega(){
   const x = entregaActual();
   const links = MODO_LINKS();
   const e = D.estado;
-  $('#in-drive').value = (x && x.drive) || '';
+  ponerDrives(DRIVES(x && x.drive));
   $('#in-ig').value = (x && x.reel && x.reel.url && x.reel.url !== '#') ? x.reel.url : '';
   $('#in-tt').value = (x && x.tiktok && x.tiktok.url) || '';
   const tieneLinks = !!$('#in-ig').value;
@@ -1954,7 +1979,7 @@ function precargarEntrega(){
   } else {
     const yaMando = !!(x && x.drive);
     $('#subir-tit').textContent = e === 'cambios' ? 'Volvé a mandar tu video' : ['vencida','sin_respuesta','devolucion'].includes(e) ? 'Mandanos tu video hoy' : (yaMando ? '¿Cambiaste el video?' : (ENTREGA_N === 2 ? 'Mandanos tu segundo video' : 'Mandanos tu video'));
-    $('#subir-txt').textContent = yaMando ? 'Lo estamos revisando. Todavía no lo publiques: te avisamos apenas esté aprobado.' : 'Pegá el link de la carpeta con el video y las fotos. Todavía no lo publiques: primero lo revisamos.';
+    $('#subir-txt').textContent = yaMando ? 'Lo estamos revisando. Todavía no lo publiques: te avisamos apenas esté aprobado.' : 'Pegá el link de la carpeta con el video y las fotos (si son varias carpetas, sumá un link por cada una). Todavía no lo publiques: primero lo revisamos.';
     $('#btn-drive').textContent = yaMando ? 'Actualizar link' : 'Entregar';
   }
   pintarCandado();
@@ -1973,8 +1998,8 @@ $('#btn-drive').addEventListener('click', async () => {
     alert('Antes de entregar, completá tu checklist: está al final del briefing.');
     $('#a-chk').click(); return;
   }
-  const i = $('#in-drive'), drive = i.value.trim();
-  const ok = CFG.entregaDirecta || (/^https?:\/\/\S+\.\S+/i.test(drive) && !/instagram\.com|tiktok\.com/i.test(drive));
+  const lista = leerDrives(), drive = lista.join(' ');
+  const ok = CFG.entregaDirecta || (lista.length > 0 && lista.every(u => /^https?:\/\/\S+\.\S+/i.test(u) && !/instagram\.com|tiktok\.com/i.test(u)));
   $('#err-drive').style.display = ok ? 'none' : 'block';
   if (!ok) return;
   const datos = { drive, n: ENTREGA_N };
@@ -2098,7 +2123,7 @@ function pintarCyber(){
 
   const mios = (D && D.cyberVideos) || [];
   const puede = D && ['recibido','entregado','cambios','publicado','cumplida','vencida','sin_respuesta','devolucion'].includes(D.estado) && (subeCyber(C) || DEMO);
-  out.push(`<h3>Tus videos de Cyber</h3>` + (mios.length ? mios.map(v => `<div class="bono"><div class="bono-cab"><b>Video ${v.n} de Cyber</b><span>${((v.reel ? v.reel.views : 0) + (v.tiktok ? v.tiktok.views : 0)).toLocaleString('es-AR')} vistas</span></div><small>${v.drive ? `<a href="${v.drive}" target="_blank" rel="noopener">Drive</a>` : ''}${v.reel ? ` · <a href="${v.reel.url}" target="_blank" rel="noopener">Reel</a>` : ''}${v.tiktok ? ` · <a href="${v.tiktok.url}" target="_blank" rel="noopener">TikTok</a>` : ''}</small></div>`).join('') : '<p>Todavía no subiste ninguno. Con 2 videos que sumen las vistas del bono, cobrás el bono doble.</p>') +
+  out.push(`<h3>Tus videos de Cyber</h3>` + (mios.length ? mios.map(v => `<div class="bono"><div class="bono-cab"><b>Video ${v.n} de Cyber</b><span>${((v.reel ? v.reel.views : 0) + (v.tiktok ? v.tiktok.views : 0)).toLocaleString('es-AR')} vistas</span></div><small>${DRIVES(v.drive).map((u, k, a) => `<a href="${u}" target="_blank" rel="noopener">Drive${a.length > 1 ? ' ' + (k + 1) : ''}</a>`).join(' · ')}${v.reel ? ` · <a href="${v.reel.url}" target="_blank" rel="noopener">Reel</a>` : ''}${v.tiktok ? ` · <a href="${v.tiktok.url}" target="_blank" rel="noopener">TikTok</a>` : ''}</small></div>`).join('') : '<p>Todavía no subiste ninguno. Con 2 videos que sumen las vistas del bono, cobrás el bono doble.</p>') +
     (puede && mios.length < 2 ? `<div id="cy-subir" style="margin-top:12px"><p style="margin:0 0 8px"><b>Subir mi video ${mios.length + 1} de Cyber</b></p>
        <input id="cy-drive" placeholder="Link de Drive con el video" style="width:100%;box-sizing:border-box;margin:0 0 8px">
        <input id="cy-ig" placeholder="Link del reel en Instagram" style="width:100%;box-sizing:border-box;margin:0 0 8px">
@@ -2138,7 +2163,7 @@ function pintarExtras(e){
     <small style="margin-bottom:12px">¿Hiciste otro video? Subilo cuando quieras, todos los que tengas: no hay límite. Lo revisamos y, cuando esté aprobado, lo publicás etiquetando a @${esc(CFG.cuentaIg)}. <b style="color:var(--tx)">Sus vistas suman para tus bonos.</b></small>` +
     mios.map(v => `<div class="bono"><div class="bono-cab"><b>Video extra ${v.n}</b><span>${((v.reel ? v.reel.views : 0) + (v.tiktok ? v.tiktok.views : 0)).toLocaleString('es-AR')} vistas</span></div>
       <small style="display:block;margin:2px 0 4px">${estado(v)}</small>
-      <small>${v.drive ? `<a href="${esc(v.drive)}" target="_blank" rel="noopener">Drive</a>` : ''}${v.reel ? ` · <a href="${esc(v.reel.url)}" target="_blank" rel="noopener">Reel</a>` : ''}${v.tiktok ? ` · <a href="${esc(v.tiktok.url)}" target="_blank" rel="noopener">TikTok</a>` : ''}
+      <small>${DRIVES(v.drive).map((u, k, a) => `<a href="${esc(u)}" target="_blank" rel="noopener">Drive${a.length > 1 ? ' ' + (k + 1) : ''}</a>`).join(' · ')}${v.reel ? ` · <a href="${esc(v.reel.url)}" target="_blank" rel="noopener">Reel</a>` : ''}${v.tiktok ? ` · <a href="${esc(v.tiktok.url)}" target="_blank" rel="noopener">TikTok</a>` : ''}
       · <a href="#" class="ex-editar" data-n="${v.n}">${accion(v)}</a></small></div>`).join('') +
     `<div style="margin-top:12px"><p style="margin:0 0 8px"><b>${ed ? 'Video extra ' + ed.n : 'Subir un video ' + (mios.length ? 'más' : 'extra')}</b></p>
       <input id="ex-drive" inputmode="url" placeholder="Link de Drive con el video" value="${ed ? esc(ed.drive) : ''}" style="width:100%;box-sizing:border-box;margin:0 0 8px">
@@ -2554,7 +2579,7 @@ function pintarMarca(){
   $('#dudas-txt').innerHTML = (CFG.grupo ? 'Preguntá en el grupo, es lo más rápido. ' : '') +
     (ll ? `La llamada es todos los ${String(ll.dia).toLowerCase()} a las ${ll.hora}. ` : '') +
     `También podés escribirnos a <a href="${igUrl}" target="_blank" rel="noopener" style="color:var(--tx);font-weight:700" id="ig-handle">@${CFG.cuentaIg}</a>.` +
-    `<br><br><b>¿Algo de la app no funciona?</b> Escribile al soporte de la app: <a href="${soporteLink('')}" target="_blank" rel="noopener">WhatsApp +54 9 11 7082-3624</a>.`;
+    `<br><br><b>¿Algo de la app no funciona?</b> Escribile al soporte de la app: <a href="${soporteLink('')}" target="_blank" rel="noopener">WhatsApp ${SOPORTE_WA_TXT}</a>.`;
   if (ELEGIR()){ TITULOS[3] = [CFG.eleccion.tituloFicha || 'Elegí tus opciones', CFG.eleccion.subFicha || '']; }
   if (est.logoTamano === 'grande') document.body.classList.add('logo-grande');
   if (est.logoImg){ const lb = $('#logo-bar'); lb.innerHTML = `<img src="${est.logoImg}" alt="${CFG.nombre}">`; lb.classList.remove('oculto'); }
