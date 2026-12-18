@@ -1979,7 +1979,7 @@ function precargarEntrega(){
   } else {
     const yaMando = !!(x && x.drive);
     $('#subir-tit').textContent = e === 'cambios' ? 'Volvé a mandar tu video' : ['vencida','sin_respuesta','devolucion'].includes(e) ? 'Mandanos tu video hoy' : (yaMando ? '¿Cambiaste el video?' : (ENTREGA_N === 2 ? 'Mandanos tu segundo video' : 'Mandanos tu video'));
-    $('#subir-txt').textContent = yaMando ? 'Lo estamos revisando. Todavía no lo publiques: te avisamos apenas esté aprobado.' : 'Pegá el link de la carpeta con el video y las fotos (si son varias carpetas, sumá un link por cada una). Todavía no lo publiques: primero lo revisamos.';
+    $('#subir-txt').textContent = yaMando ? 'Lo estamos revisando. Todavía no lo publiques: te avisamos apenas esté aprobado.' : 'Pegá el link de la carpeta con el video y las fotos. Todavía no lo publiques: primero lo revisamos.';
     $('#btn-drive').textContent = yaMando ? 'Actualizar link' : 'Entregar';
   }
   pintarCandado();
