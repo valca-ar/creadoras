@@ -1371,8 +1371,8 @@ function pintarEnvios(){
             ? `<span class="pill ok" title="Le llegó el DM 'tu kit salió'">DM ✓</span>`
             : `<span class="pill no" title="No le llegó el DM: hace más de 24 h que no escribe al bot (Instagram lo bloquea)">sin DM</span>${e.tel ? `<a class="mini" target="_blank" href="${waLinkTexto(e.tel, mensajeDespachado(e.nom))}" title="Abre WhatsApp con el aviso armado">WhatsApp</a>` : ''}`)}${['admin','equipo','abril'].includes(ROL) ? `<select class="mini cambio-est" data-i="${ix}" title="Dar de baja o corregir el estado">
               <option value="">Cambiar…</option>
-              ${e.estado === 'despachado' ? '<option value="briefing_ok">Volver a «Para enviar»</option>' : '<option value="enviado">Marcar despachado</option>'}
-              ${!e.recibido ? '<option value="recibido">Marcar recibido</option>' : ''}
+              ${e.estado === 'despachado' ? '<option value="briefing_ok">Volver a «Para enviar»</option>' : e.estado === 'falta' ? '' : '<option value="enviado">Marcar despachado</option>'}
+              ${!e.recibido && e.estado !== 'falta' ? '<option value="recibido">Marcar recibido</option>' : ''}
               <option value="baja">Dar de baja</option>
             </select>` : ''}</td>
         </tr>`).join('')}
@@ -1387,7 +1387,7 @@ function pintarEnvios(){
       const r = DEMO ? { ok: true } : await api('estado_panel', { id: e.id, a, motivo });
       if (!r.ok) throw new Error(r.error || 'error');
       if (a === 'baja') ENVIOS.splice(+sel.dataset.i, 1);
-      else if (a === 'briefing_ok') Object.assign(e, { estado: 'listo', recibido: false });
+      else if (a === 'briefing_ok') Object.assign(e, r.estado === 'ficha_completa' ? { estado: 'falta', falta: 'Falta aceptar el briefing', sinBriefing: true, recibido: false } : { estado: 'listo', recibido: false });
       else if (a === 'enviado') Object.assign(e, { estado: 'despachado', despachadoEn: e.despachadoEn || Date.now() });
       else if (a === 'recibido') Object.assign(e, { estado: 'despachado', recibido: true, recibidoEn: Date.now() });
       pintarEnvios();
