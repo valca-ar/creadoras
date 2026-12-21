@@ -1810,8 +1810,8 @@ function aplicarPais(){
   poner('localidad', 'Comuna', 'Falta la comuna', 'Providencia');
   poner('provincia', 'Región', 'Elegí una');
   const bc = document.getElementById('bloque-cobro');
-  if (bc) { bc.querySelector('small[style*="margin-bottom:10px"]').textContent = 'Banco, tipo y número de cuenta (o tu Cuenta RUT) y el nombre del titular.';
-    document.getElementById('pl-alias').placeholder = 'Ej: BancoEstado · Cuenta RUT · 12345678'; }
+  if (bc) { bc.querySelector('small[style*="margin-bottom:10px"]').textContent = 'Para transferirte en Chile: banco, tipo de cuenta (corriente, vista o Cuenta RUT), número de cuenta y RUT del titular. Abajo, el nombre del titular.';
+    document.getElementById('pl-alias').placeholder = 'Ej: BancoEstado · Cuenta RUT · 12345678 · RUT 12.345.678-9'; }
 }
 function pintarProvincias(){
   aplicarPais();
@@ -1947,7 +1947,7 @@ $('#btn-brief').addEventListener('click', async () => {
 
 $('#btn-cobro').addEventListener('click', async () => {
   const b = $('#btn-cobro'), alias = $('#pl-alias').value.trim(), titular = $('#pl-titular').value.trim();
-  if (!alias || titular.length < 3) { alert((CFG.pais || {}).codigo === 'cl' ? 'Completá tu banco y número de cuenta y el nombre del titular.' : 'Completá tu alias o CBU y el nombre del titular.'); return; }
+  if (!alias || titular.length < 3) { alert((CFG.pais || {}).codigo === 'cl' ? 'Completá banco, tipo y número de cuenta, el RUT y el nombre del titular.' : 'Completá tu alias o CBU y el nombre del titular.'); return; }
   b.disabled = true; b.textContent = 'Guardando…';
   try { D = (await api('cobro', { alias, titular })).creadora; $('#pl-ok').classList.remove('oculto'); pintarPlata(); }
   catch { alert((CFG.pais || {}).codigo === 'cl' ? 'Revisá los datos: banco, tipo y número de cuenta.' : 'Revisá el alias (6 a 20 letras, números o puntos) o el CBU (22 números).'); }
