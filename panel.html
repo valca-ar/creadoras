@@ -2848,11 +2848,12 @@ function pintarKitExtraP(){
   if (!KXCOLA.length){ c.innerHTML = ''; return; }
   const nom = id => ((CFG.opciones || []).find(o => o.id === id) || {}).nom || id;
   const fecha = ms => ms ? new Date(ms).toLocaleDateString('es-AR', { day: 'numeric', month: 'numeric' }) : '';
+  const dias = (CFG.kitExtra && CFG.kitExtra.dias) || 7;
   const grupos = [
     ['pedido', 'Pidieron', 'Ya cumplieron su collab. Si pidieron varios productos, dejá tildados solo los que querés mandar. «Sí» los pasa a «Para enviar» de esta caja; «No» rechaza todo el pedido y le avisa en su app.'],
     ['aprobado', 'Para enviar', 'Todo lo aprobado de cada una va en un solo envío. Cuando lo despaches, cargá el remito (opcional) y tocá «Despachado».'],
-    ['enviado', 'En camino', 'Esperando que le llegue: en su app toca «Me llegó» y arrancan sus 7 días.'],
-    ['recibido', 'Lo tienen', 'Tienen 7 días desde que les llegó para subir un video por producto en «Más videos».'],
+    ['enviado', 'En camino', `Esperando que le llegue: en su app toca «Me llegó» y arrancan sus ${dias} días.`],
+    ['recibido', 'Lo tienen', `Tienen ${dias} días desde que les llegó para subir un video por producto en «Más videos».`],
     ['entregado', 'Video subido', 'Aprobalo en Entregas como «video extra»: cuando están todos los de su pedido, puede pedir otro.'],
   ];
   const items = f => f.xs || [f.x];

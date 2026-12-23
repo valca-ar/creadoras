@@ -1514,7 +1514,7 @@ function pintarKitExtra(e){
     const txt = {
       pedido: `Recibimos tu pedido: ${nom}. Lo revisamos y te avisamos.`,
       aprobado: `<b>¡Aprobado!</b> Estamos preparando tu envío con ${nom}. Te avisamos cuando salga.`,
-      enviado: `Tu envío con ${nom} está en camino.${sg && sg.codigo ? ` Seguimiento ${esc(sg.correo || '')}: <b>${esc(sg.codigo)}</b>.` : ''} Cuando te llegue, tocá el botón: ahí arrancan tus ${CFG.diasParaPublicar || 7} días.`,
+      enviado: `Tu envío con ${nom} está en camino.${sg && sg.codigo ? ` Seguimiento ${esc(sg.correo || '')}: <b>${esc(sg.codigo)}</b>.` : ''} Cuando te llegue, tocá el botón: ahí arrancan tus ${(CFG.kitExtra && CFG.kitExtra.dias) || CFG.diasParaPublicar || 7} días.`,
       recibido: `Tenés hasta el <b>${x.deadline ? fecha(x.deadline) : ''}</b> para subir ${falta.length > 1 ? `un video por producto: ${lista(falta)}. Subilos` : `tu video con ${lista(falta)}. Subilo`} abajo, en <b>Más videos</b>.`,
       entregado: uno ? `Recibimos tu video con ${nom}. Lo estamos revisando: cuando esté aprobado vas a poder pedir otro producto.` : 'Recibimos todos tus videos. Los estamos revisando: cuando estén aprobados vas a poder pedir más productos.',
     }[x.estado];
