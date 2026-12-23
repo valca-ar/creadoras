@@ -1493,7 +1493,8 @@ function pintarRonda2(e){
 
 // 18/12 (Ferni): kit extra — la que cumplió pide un producto que todavía no tuvo, un video por producto.
 // El video se sube en «Más videos» (bloque-extras); el servidor lo ata al kit extra que tiene en curso.
-const KX = { kit: null, nota: '', dir: '' };
+// 23/12 (Ferni): puede pedir varios productos juntos (un solo envío, un video por producto). D.kitExtraItems = los del pedido actual.
+const KX = { kits: [], nota: '', dir: '' };
 function pintarKitExtra(e){
   const b = $('#bloque-kitextra'); if (!b) return;
   const x = D && D.kitExtra, puede = !!(D && D.puedeKitExtra && CFG.kitExtra);
@@ -1506,56 +1507,63 @@ function pintarKitExtra(e){
   const op = id => (CFG.opciones || []).find(o => o.id === id) || { id, nom: id };
   const fecha = ms => new Date(ms).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', timeZone: 'America/Argentina/Buenos_Aires' });
   if (enCurso){
-    const nom = esc(op(x.kit).nom);
+    const items = (D.kitExtraItems && D.kitExtraItems.length) ? D.kitExtraItems : [x], van = items.filter(y => y.estado !== 'rechazado');
+    const lista = l => l.map(y => `<b>${esc(op(y.kit).nom)}</b>`).join(', ').replace(/, (?=[^,]*$)/, ' y ');
+    const nom = lista(van), uno = van.length === 1, falta = van.filter(y => y.estado === 'recibido');
     const sg = x.seguimiento;
     const txt = {
-      pedido: `Recibimos tu pedido del kit <b>${nom}</b>. Lo revisamos y te avisamos.`,
-      aprobado: `<b>¡Aprobado!</b> Estamos preparando tu kit <b>${nom}</b>. Te avisamos cuando salga.`,
-      enviado: `Tu kit <b>${nom}</b> está en camino.${sg && sg.codigo ? ` Seguimiento ${esc(sg.correo || '')}: <b>${esc(sg.codigo)}</b>.` : ''} Cuando te llegue, tocá el botón: ahí arrancan tus ${CFG.diasParaPublicar || 7} días.`,
-      recibido: `Tenés hasta el <b>${x.deadline ? fecha(x.deadline) : ''}</b> para subir tu video con <b>${nom}</b>. Subilo abajo, en <b>Más videos</b>.`,
-      entregado: `Recibimos tu video con <b>${nom}</b>. Lo estamos revisando: cuando esté aprobado vas a poder pedir otro producto.`,
+      pedido: `Recibimos tu pedido: ${nom}. Lo revisamos y te avisamos.`,
+      aprobado: `<b>¡Aprobado!</b> Estamos preparando tu envío con ${nom}. Te avisamos cuando salga.`,
+      enviado: `Tu envío con ${nom} está en camino.${sg && sg.codigo ? ` Seguimiento ${esc(sg.correo || '')}: <b>${esc(sg.codigo)}</b>.` : ''} Cuando te llegue, tocá el botón: ahí arrancan tus ${CFG.diasParaPublicar || 7} días.`,
+      recibido: `Tenés hasta el <b>${x.deadline ? fecha(x.deadline) : ''}</b> para subir ${falta.length > 1 ? `un video por producto: ${lista(falta)}. Subilos` : `tu video con ${lista(falta)}. Subilo`} abajo, en <b>Más videos</b>.`,
+      entregado: uno ? `Recibimos tu video con ${nom}. Lo estamos revisando: cuando esté aprobado vas a poder pedir otro producto.` : 'Recibimos todos tus videos. Los estamos revisando: cuando estén aprobados vas a poder pedir más productos.',
     }[x.estado];
-    b.innerHTML = `<h2>Tu kit extra ✨</h2><small>${txt}</small>${x.estado === 'enviado' ? '<button class="btn" id="kx-llego" style="margin-top:14px">Me llegó</button><p class="r2-err oculto" id="kx-err"></p>' : ''}${x.estado !== 'pedido' && ((CFG.briefingPorKit || {})[x.kit] || {}).ficha ? `<details class="ej brief" style="margin-top:14px;text-align:left"><summary><b>Ver el briefing de ${nom}</b></summary>${seccionesKit(x.kit, 3, CFG.briefing || {}).join('')}</details>` : ''}`;
+    const como = { pedido: 'En revisión', aprobado: 'Aprobado', enviado: 'En camino', recibido: 'Falta tu video', entregado: 'Video en revisión', cumplido: 'Listo ✓', rechazado: 'Esta vez no' };
+    const motivo = (items.find(y => y.estado === 'rechazado' && y.motivo) || {}).motivo;
+    const detalle = items.length < 2 ? '' : `<div style="margin-top:12px;text-align:left">${items.map(y => `<div style="display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--linea)"><b>${esc(op(y.kit).nom)}</b><small style="margin:0;white-space:nowrap">${como[y.estado] || ''}</small></div>`).join('')}</div>${motivo ? `<small>${esc(motivo)}</small>` : ''}`;
+    const briefs = x.estado === 'pedido' ? '' : van.filter(y => ((CFG.briefingPorKit || {})[y.kit] || {}).ficha).map(y => `<details class="ej brief" style="margin-top:14px;text-align:left"><summary><b>Ver el briefing de ${esc(op(y.kit).nom)}</b></summary>${seccionesKit(y.kit, 3, CFG.briefing || {}).join('')}</details>`).join('');
+    b.innerHTML = `<h2>${uno ? 'Tu kit extra' : 'Tus kits extra'} ✨</h2><small>${txt}</small>${detalle}${x.estado === 'enviado' ? '<button class="btn" id="kx-llego" style="margin-top:14px">Me llegó</button><p class="r2-err oculto" id="kx-err"></p>' : ''}${briefs}`;
     const bl = b.querySelector('#kx-llego');
     if (bl) bl.addEventListener('click', async () => {
       bl.disabled = true; bl.textContent = 'Guardando…';
-      try { const j = await api('kit_extra_llego', {}); if (!j.ok) throw new Error(j.error); if (j.creadora) D = Object.assign(D, j.creadora); pintarKitExtra(e); }
+      try { const j = await api('kit_extra_llego', {}); if (!j.ok) throw new Error(j.error); if (j.creadora) D = Object.assign(D, j.creadora); pintarKitExtra(e); pintarExtras(e); }
       catch { bl.disabled = false; bl.textContent = 'Me llegó'; const er = b.querySelector('#kx-err'); er.textContent = 'No se pudo guardar. Probá de nuevo en un ratito.'; er.classList.remove('oculto'); }
     });
     return;
   }
   if (rechReciente){
-    b.innerHTML = `<h2>Otro video</h2><small>Esta vez no pudimos mandarte el kit <b>${esc(op(x.kit).nom)}</b>.${x.motivo ? ' ' + esc(x.motivo) : ''} Podés volver a pedir más adelante 💛</small>`;
+    b.innerHTML = `<h2>Otro video</h2><small>Esta vez no pudimos mandarte ${(D.kitExtraItems && D.kitExtraItems.length ? D.kitExtraItems : [x]).map(y => `<b>${esc(op(y.kit).nom)}</b>`).join(', ').replace(/, (?=[^,]*$)/, ' ni ')}.${x.motivo ? ' ' + esc(x.motivo) : ''} Podés volver a pedir más adelante 💛</small>`;
     return;
   }
   const disp = (D.kitExtraDisponibles || []).map(op);
-  if (!disp.some(o => o.id === KX.kit)) KX.kit = null;
+  KX.kits = KX.kits.filter(k => disp.some(o => o.id === k));
   const hechos = (D.kitsExtraHechos || []).length;
+  const botonPedir = () => KX.kits.length > 1 ? `Pedir ${KX.kits.length} productos (${KX.kits.length} videos)` : 'Pedir este producto';
   b.innerHTML = `<h2>¿Querés hacer otro video? ✨</h2>
-    <small style="margin-bottom:10px">${hechos ? `Ya hiciste ${hechos} ${hechos === 1 ? 'video extra' : 'videos extra'}. ` : 'Como ya cumpliste, '}podés pedir un producto que todavía no probaste. Te lo mandamos, hacés <b>un video con ese producto</b> y, cuando te lo aprobamos, podés pedir otro. Cada pedido lo revisamos antes de mandarlo.</small>
-    <div class="ops kx-ops" style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${disp.map(o => `<label class="kx-op" style="display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px;border:${KX.kit === o.id ? '2px solid var(--rosa)' : '1px solid var(--linea)'};border-radius:12px;cursor:pointer">
-      <input type="radio" name="kx" value="${esc(o.id)}" ${KX.kit === o.id ? 'checked' : ''} style="margin-top:3px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--rosa)">
+    <small style="margin-bottom:10px">${hechos ? `Ya hiciste ${hechos} ${hechos === 1 ? 'video extra' : 'videos extra'}. ` : 'Como ya cumpliste, '}podés pedir productos que todavía no probaste. Elegí uno o varios: van todos en un solo envío y hacés <b>un video por cada producto</b>. Revisamos cada pedido antes de mandarlo, y puede que aprobemos solo algunos.</small>
+    <div class="ops kx-ops" style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${disp.map(o => `<label class="kx-op" style="display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px;border:${KX.kits.includes(o.id) ? '2px solid var(--rosa)' : '1px solid var(--linea)'};border-radius:12px;cursor:pointer">
+      <input type="checkbox" name="kx" value="${esc(o.id)}" ${KX.kits.includes(o.id) ? 'checked' : ''} style="margin-top:3px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--rosa)">
       <span><b>${esc(o.nom)}</b>${o.desc ? `<br><small>${esc(o.desc)}</small>` : ''}</span></label>`).join('')}</div>
-    <p style="margin:14px 0 6px;font-weight:700">¿Qué te gustaría contar con este producto? <small style="font-weight:400">(opcional)</small></p>
+    <p style="margin:14px 0 6px;font-weight:700">¿Qué te gustaría contar? <small style="font-weight:400">(opcional)</small></p>
     <textarea id="kx-nota" rows="2" maxlength="300" style="width:100%;box-sizing:border-box">${esc(KX.nota)}</textarea>
     <p style="margin:10px 0 6px;font-weight:700">¿Cambió tu dirección? <small style="font-weight:400">(si es la misma, dejalo vacío)</small></p>
     <input id="kx-dir" maxlength="300" value="${esc(KX.dir)}" placeholder="Calle, número, piso, localidad" style="width:100%;box-sizing:border-box">
-    <button class="btn" id="kx-pedir" style="margin-top:14px">Pedir este kit</button>
+    <button class="btn" id="kx-pedir" style="margin-top:14px">${botonPedir()}</button>
     <p class="r2-err oculto" id="kx-err"></p>`;
-  b.querySelectorAll('input[name="kx"]').forEach(i => i.addEventListener('change', () => { KX.kit = i.value; pintarKitExtra(e); }));
+  b.querySelectorAll('input[name="kx"]').forEach(i => i.addEventListener('change', () => { KX.kits = i.checked ? KX.kits.concat(i.value) : KX.kits.filter(k => k !== i.value); pintarKitExtra(e); }));
   b.querySelector('#kx-nota').addEventListener('input', ev => { KX.nota = ev.target.value; });
   b.querySelector('#kx-dir').addEventListener('input', ev => { KX.dir = ev.target.value; });
   b.querySelector('#kx-pedir').addEventListener('click', async ev => {
     const er = b.querySelector('#kx-err'), mal = t => { er.textContent = t; er.classList.remove('oculto'); };
-    if (!KX.kit) return mal('Elegí qué producto querés probar.');
+    if (!KX.kits.length) return mal('Elegí qué producto querés probar.');
     ev.target.disabled = true; ev.target.textContent = 'Enviando…';
     try {
-      const j = await api('pedir_kit_extra', { kit: KX.kit, nota: KX.nota, direccion: KX.dir });
+      const j = await api('pedir_kit_extra', { kits: KX.kits, nota: KX.nota, direccion: KX.dir });
       if (!j.ok) throw new Error(j.error || 'error');
       if (j.creadora) D = Object.assign(D, j.creadora);
-      KX.kit = null; KX.nota = ''; KX.dir = '';
+      KX.kits = []; KX.nota = ''; KX.dir = '';
       pintarKitExtra(e);
-    } catch { ev.target.disabled = false; ev.target.textContent = 'Pedir este kit'; mal('No se pudo enviar. Probá de nuevo en un ratito.'); }
+    } catch { ev.target.disabled = false; ev.target.textContent = botonPedir(); mal('No se pudo enviar. Probá de nuevo en un ratito.'); }
   });
 }
 
@@ -2272,13 +2280,17 @@ function pintarExtras(e){
     : `<b>¡Aprobado!</b> Publicalo en Instagram y TikTok etiquetando a @${esc(CFG.cuentaIg)} y cargá los links.`;
   const accion = v => v.cambiosMotivo ? 'Mandar el video corregido' : !v.aprobadoEn ? 'Cambiar el Drive' : (v.reel && v.tiktok) ? 'Cambiar links' : 'Cargar links';
   const conLinks = ed && ed.aprobadoEn && !ed.cambiosMotivo;
+  // 23/12: si tiene varios kits extra por grabar, dice de qué producto es el video
+  const porGrabar = ed ? [] : ((D && D.kitExtraItems) || []).filter(y => ['enviado','recibido'].includes(y.estado));
+  const nomKit = id => ((CFG.opciones || []).find(o => o.id === id) || {}).nom || id;
   caja.innerHTML = `<h2>Más videos</h2>
     <small style="margin-bottom:12px">¿Hiciste otro video? Subilo cuando quieras, todos los que tengas: no hay límite. Lo revisamos y, cuando esté aprobado, lo publicás etiquetando a @${esc(CFG.cuentaIg)}. <b style="color:var(--tx)">Sus vistas suman para tus bonos.</b></small>` +
-    mios.map(v => `<div class="bono"><div class="bono-cab"><b>Video extra ${v.n}</b><span>${((v.reel ? v.reel.views : 0) + (v.tiktok ? v.tiktok.views : 0)).toLocaleString('es-AR')} vistas</span></div>
+    mios.map(v => `<div class="bono"><div class="bono-cab"><b>Video extra ${v.n}${v.kit ? ' · ' + esc(nomKit(v.kit)) : ''}</b><span>${((v.reel ? v.reel.views : 0) + (v.tiktok ? v.tiktok.views : 0)).toLocaleString('es-AR')} vistas</span></div>
       <small style="display:block;margin:2px 0 4px">${estado(v)}</small>
       <small>${DRIVES(v.drive).map((u, k, a) => `<a href="${esc(u)}" target="_blank" rel="noopener">Drive${a.length > 1 ? ' ' + (k + 1) : ''}</a>`).join(' · ')}${v.reel ? ` · <a href="${esc(v.reel.url)}" target="_blank" rel="noopener">Reel</a>` : ''}${v.tiktok ? ` · <a href="${esc(v.tiktok.url)}" target="_blank" rel="noopener">TikTok</a>` : ''}
       · <a href="#" class="ex-editar" data-n="${v.n}">${accion(v)}</a></small></div>`).join('') +
     `<div style="margin-top:12px"><p style="margin:0 0 8px"><b>${ed ? 'Video extra ' + ed.n : 'Subir un video ' + (mios.length ? 'más' : 'extra')}</b></p>
+      ${porGrabar.length > 1 ? `<select id="ex-kit" aria-label="¿De qué producto es el video?" style="width:100%;box-sizing:border-box;margin:0 0 8px"><option value="">¿De qué producto es?</option>${porGrabar.map(y => `<option value="${esc(y.kit)}">${esc(nomKit(y.kit))}</option>`).join('')}</select>` : ''}
       <input id="ex-drive" inputmode="url" placeholder="Link de Drive con el video" value="${ed ? esc(ed.drive) : ''}" style="width:100%;box-sizing:border-box;margin:0 0 8px">
       ${conLinks ? `<input id="ex-ig" inputmode="url" placeholder="Link del reel en Instagram" value="${ed.reel ? esc(ed.reel.url) : ''}" style="width:100%;box-sizing:border-box;margin:0 0 8px">
       <input id="ex-tt" inputmode="url" placeholder="Link del video en TikTok" value="${ed.tiktok ? esc(ed.tiktok.url) : ''}" style="width:100%;box-sizing:border-box;margin:0 0 10px">` : ''}
@@ -2294,11 +2306,13 @@ document.addEventListener('click', async ev => {
   if (!/^https?:\/\/\S+\.\S+/i.test(drive) || /instagram\.com|tiktok\.com/i.test(drive)) { alert('Pegá el link de Drive (o iCloud, WeTransfer) con tu video.'); return; }
   if (ig && !/instagram\.com\/(reels?|p|tv)\//i.test(ig)) { alert('El link de Instagram tiene que ser el del reel (instagram.com/reel/...).'); return; }
   if (tiktok && !/tiktok\.com\//i.test(tiktok)) { alert('El link de TikTok tiene que ser tiktok.com/...'); return; }
+  const deKit = $('#ex-kit') ? $('#ex-kit').value : '';
+  if ($('#ex-kit') && !deKit) { alert('Elegí de qué producto es este video.'); return; }
   const antes = t.textContent; t.disabled = true; t.textContent = 'Subiendo…';
   try {
-    const r = await api('entregar_extra', { drive, ig, tiktok, ...(EXTRA_N ? { n: EXTRA_N } : {}) });
+    const r = await api('entregar_extra', { drive, ig, tiktok, ...(deKit ? { kit: deKit } : {}), ...(EXTRA_N ? { n: EXTRA_N } : {}) });
     if (!r.ok) throw new Error(r.error || 'error');
-    D = r.creadora; EXTRA_N = 0; pintarExtras(D.estado);
+    D = r.creadora; EXTRA_N = 0; pintarExtras(D.estado); pintarKitExtra(D.estado);
     alert(ig || tiktok ? '¡Listo! Guardamos tus links.' : '¡Listo! Recibimos tu video. Te avisamos cuando esté aprobado: hasta ahí, no lo publiques.');
   } catch (er) { alert('No se pudo subir. Revisá los links y probá de nuevo.'); t.disabled = false; t.textContent = antes; }
 });
