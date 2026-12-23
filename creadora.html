@@ -414,6 +414,18 @@ body.condemo .wrap{padding-bottom:84px}
 .demo-kits button.on{background:var(--rosa);border-color:var(--rosa);color:#fff}
 .principio{background:var(--sup2,rgba(0,0,0,.035));border-left:3px solid var(--rosa);border-radius:12px;padding:12px 14px;margin-bottom:6px}
 .principio h3{margin-top:0}
+.resu{border:1px solid var(--linea);border-radius:16px;padding:16px;margin-bottom:10px;background:var(--sup)}
+.resu h3{margin:0 0 10px!important}.resu h4{margin:16px 0 8px;font-size:.92rem;color:var(--tx)}
+.resu .li{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.45;color:var(--tx2);margin-bottom:8px}
+.resu .li>span:first-child{flex:0 0 22px;text-align:center}
+.resu .li b,.resu p b{color:var(--tx)}
+.resu p{margin:10px 0 0;font-size:.86rem;line-height:1.5;color:var(--tx2)}
+details.ideas{margin-top:18px}details.ideas>summary{font-weight:600;padding:4px 0}
+.no-part{display:block;width:100%;margin:18px 0 6px;padding:12px;border:0;background:none;color:var(--tx2);font:inherit;font-size:.88rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mb-op{display:flex;gap:10px;align-items:center;padding:12px 14px;margin-bottom:8px;border:1px solid var(--linea);border-radius:14px;font-size:.92rem;cursor:pointer}
+.mb-op input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--rosa)}
+#mb-detalle{width:100%;box-sizing:border-box;margin:4px 0 12px}
+#mb-err{color:var(--no);font-size:.86rem;margin:0 0 10px}
 .pasos-cima li{line-height:1.5}
 details.ej{border:1px solid var(--linea);border-radius:14px;padding:10px 13px;margin:0 0 10px;background:var(--sup)}
 details.ej summary{cursor:pointer;font-size:.9rem;color:var(--tx)}
@@ -616,13 +628,15 @@ details.ej summary{cursor:pointer;font-size:.9rem;color:var(--tx)}
       </div>
       </div>
     </form>
+    <div id="trato-ficha"></div>
+    <button type="button" class="no-part oculto" data-mebajo>No quiero participar</button>
   </section>
 
   
   <section id="v-brief" class="oculto">
     <p class="eyebrow">Paso 2 de 2</p>
     <h1>Cómo hacemos el video</h1>
-    <p class="lead">Cinco minutos de lectura. Es la diferencia entre un video que funciona y uno que no.</p>
+    <p class="lead" id="brief-lead">Cinco minutos de lectura. Es la diferencia entre un video que funciona y uno que no.</p>
     <div class="card sutil" id="brief-falta" style="padding:14px 16px">
       <small style="margin:0 0 10px;display:block"><b>Tu kit todavía no está en la lista de envíos.</b> Leé esto y confirmá al final de la página: sin esa confirmación no te lo mandamos.</small>
       <button class="btn sec" type="button" id="btn-ir-confirmar">Ir a confirmar ↓</button>
@@ -637,6 +651,17 @@ details.ej summary{cursor:pointer;font-size:.9rem;color:var(--tx)}
       </label>
       <button class="btn" id="btn-brief" disabled>Confirmar y activar mi envío</button>
       <small style="margin-top:12px;text-align:center">Recién cuando confirmes entrás en la lista de envíos.</small>
+    </div>
+    <button type="button" class="no-part oculto" data-mebajo>No quiero participar</button>
+  </section>
+
+  <section id="v-baja" class="oculto">
+    <p class="eyebrow">Tu collab</p>
+    <h1>Listo, tu lugar quedó liberado</h1>
+    <p class="lead">Gracias por avisarnos 💛 No te vamos a mandar más recordatorios de esta campaña.</p>
+    <div class="card sutil" id="baja-volver">
+      <small style="display:block;margin:0 0 12px">Si más adelante te dan ganas, podés volver a anotarte cuando quieras.</small>
+      <a class="btn sec" id="baja-link" style="display:block;text-align:center;text-decoration:none">Volver a anotarme</a>
     </div>
   </section>
 
@@ -888,9 +913,23 @@ details.ej summary{cursor:pointer;font-size:.9rem;color:var(--tx)}
       <h2>¿Dudas?</h2>
       <small id="dudas-txt"></small>
     </div>
+    <button type="button" class="no-part oculto" data-mebajo>No quiero participar</button>
   </section>
 
 </div>
+
+<dialog class="pop" id="pop-mebajo">
+  <div class="cuerpo">
+    <h2>¿Liberamos tu lugar?</h2>
+    <p class="nota" style="margin:0 0 14px">Todo bien si no es para vos. Tu kit va a otra creadora y no te escribimos más por esta campaña. Si querés, contanos por qué:</p>
+    <div id="mb-ops"></div>
+    <input id="mb-detalle" maxlength="300" placeholder="Contanos más (opcional)" autocomplete="off">
+    <label class="mb-op"><input type="checkbox" id="mb-otro"><span>Me interesa hacer otro tipo de contenido con Valca</span></label>
+    <p id="mb-err" class="oculto"></p>
+    <button class="btn" id="mb-si">Sí, liberar mi lugar</button>
+    <button class="btn sec cerrar" id="mb-no">Quiero seguir</button>
+  </div>
+</dialog>
 
 <dialog class="pop" id="pop-llamada">
   <div class="cuerpo">
@@ -1099,6 +1138,22 @@ function fichaKit(f, kitId, etiqueta){
   </div>`;
 }
 
+// 23/12 (Ferni): lo que se pide, lo que decide ella y lo que recibe, en una sola tarjeta. Sin `briefing.resumen`
+// en la marca (Chile) no aparece nada y el brief queda como estaba.
+const conResumen = () => !!(CFG.briefing || {}).resumen;
+const filaTrato = (i, t) => `<div class="li"><span>${i}</span><span>${t}</span></div>`;
+function seccionResumen(){
+  const r = CFG.briefing.resumen;
+  return `<div class="resu"><h3>${r.t}</h3>
+    <h4>Lo que te pedimos</h4>${r.si.map(x => filaTrato('✓', x)).join('')}
+    <h4>Lo que decidís vos</h4>${r.libre.map(x => filaTrato('✨', x)).join('')}
+    <h4>Lo que recibís</h4>${r.recibis.map(x => filaTrato(x.i, x.t)).join('')}
+    <p>${r.pago}</p></div>`;
+}
+// hooks, tomas, ChatGPT y referencias van plegados: son ideas, no requisitos
+const plegarIdeas = l => { const x = l.filter(Boolean).join('\n');
+  return !x ? '' : conResumen() ? `<details class="ej ideas"><summary>💡 Ideas para inspirarte (opcional)</summary>${x}</details>` : x; };
+
 function seccionesKit(kitId, numero, br){
   const bk = (CFG.briefingPorKit || {})[kitId]; if (!bk) return [];
   const k = kitInfo(kitId) || { nom: kitId };
@@ -1117,13 +1172,15 @@ function seccionesKit(kitId, numero, br){
     if (n1) { gs = gs.filter(suyo).concat(gs.filter(g => !suyo(g)));
       out.push(`<p class="nota-pantalla">🎯 Los primeros ${n1} hooks son de ${B(pref)}, lo que elegiste al anotarte. Abajo siguen los otros, por si alguno se parece más a tu caso.</p>`); }
   }
-  out.push(seccionGanchos(gs, br, !!guion));
-  if (conFormatos(bk)) out.push(seccionFormato(bk, kitId), seccionBroll(bk), seccionGpt(bk, kitId));
-  else if (conEstructura(bk)) out.push(numero === 1 ? seccionEstructura() : '', seccionEditados(bk), seccionEjemplos(bk), seccionBroll(bk), seccionGpt(bk, kitId));
+  const plegado = conFormatos(bk) && conResumen();
+  if (plegado) out.push(seccionFormato(bk, kitId), plegarIdeas([seccionGanchos(gs, br, !!guion), seccionBroll(bk), seccionGpt(bk, kitId), seccionReferencias(bk.referencias || [])]));
+  else out.push(seccionGanchos(gs, br, !!guion));
+  if (!plegado && conFormatos(bk)) out.push(seccionFormato(bk, kitId), seccionBroll(bk), seccionGpt(bk, kitId));
+  else if (!plegado && conEstructura(bk)) out.push(numero === 1 ? seccionEstructura() : '', seccionEditados(bk), seccionEjemplos(bk), seccionBroll(bk), seccionGpt(bk, kitId));
   if (bk.casos) out.push(`<h3>Casos reales</h3>${bk.casos.html}${bk.casos.drive
     ? `<p><a href="${bk.casos.drive}" target="_blank" rel="noopener">Abrir la carpeta con los casos →</a></p>`
     : `<p class="guion-nota">La carpeta con los casos la compartimos en la comunidad. Si no la ves, pedila ahí.</p>`}`);
-  out.push(seccionReferencias(bk.referencias || []));
+  if (!plegado) out.push(seccionReferencias(bk.referencias || []));
   return out;
 }
 
@@ -1155,7 +1212,7 @@ function itemsChecklist(){
     br.checkInicio || `¿Aparece ${B('tu cara al inicio, con el producto')}?`,
     `¿Dura ${B(`${CFG.duracionMin || 30} segundos o más`)}?`,
     `¿Dijiste ${B('el nombre del producto')} en voz alta?`,
-    ...(conFormatos(briefKit()) ? [`¿Seguiste ${B('tu formato')} (o contaste tu propio testimonio)?`] : []),
+    ...(conFormatos(briefKit()) ? [conResumen() ? `¿${B('Suena a vos')}, como se lo contarías a tu gente?` : `¿Seguiste ${B('tu formato')} (o contaste tu propio testimonio)?`] : []),
     ...(conEstructura(briefKit()) && !conFormatos(briefKit()) ? [`¿El nombre aparece ${B('recién después del segundo 20')}?`, `¿Contaste ${B('quién te lo pasó y qué te explicó')}, antes del producto?`, ...(CFG.sinBroll ? [] : [`Si tenías alguna toma extra, ¿la pusiste ${B('arriba de lo que decís')}? (opcional)`])] : []),
     ...(br.checksExtra || []),
     ((((CFG.briefingPorKit || {})[kitActual()]) || {}).checkUso) || `¿Mostraste ${B('cómo lo usás')}?`,
@@ -1173,7 +1230,7 @@ function leerChk(){ try { return JSON.parse(localStorage.getItem(CHK_KEY()) || '
 function seccionChecklist(){
   const it = itemsChecklist(), ok = leerChk();
   return `<h3 id="checklist">Antes de entregar: tu checklist</h3>
-     <p>Mirá tu video y tildá. Si alguna es «no», regrabalo antes de mandarlo.</p>
+     <p>${conResumen() ? 'Un repaso rápido antes de mandarlo. Si algo quedó en «no», fijate si lo podés ajustar.' : 'Mirá tu video y tildá. Si alguna es «no», regrabalo antes de mandarlo.'}</p>
      <div class="chk-lista">${it.map((t, n) => `<label class="chk-it"><input type="checkbox" data-n="${n}" ${ok.includes(n) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>
      <p class="chk-res" id="chk-res"></p>`;
 }
@@ -1236,14 +1293,14 @@ function seccionFormato(bk, kitId){
   const otros = formatosKit(bk).filter(x => x.id !== f.id);
   const propio = (CFG.briefing || {}).formatoPropio || CFG.formatoPropio || '¿Ya usabas el producto y tenés tu propio testimonio? Podés contar tu experiencia a tu manera en lugar del formato que te tocó.';
   return `<h3>Cómo armar tu video</h3>
-     <div class="principio"><p>${B('No es una publicidad.')} Contalo desde tu experiencia y con tus palabras. Para que no salgan todos los videos iguales, ${B('a cada creadora le toca un formato distinto')}.</p></div>
-     <h3>Tu formato: ${f.t}</h3>
+     <div class="principio"><p>${B('No es una publicidad.')} Contalo desde tu experiencia y con tus palabras. ${conResumen() ? `Por si no sabés por dónde empezar, ${B('te sugerimos un formato')}. Si tenés otra idea, va la tuya.` : `Para que no salgan todos los videos iguales, ${B('a cada creadora le toca un formato distinto')}.`}</p></div>
+     <h3>${conResumen() ? 'Una idea para arrancar' : 'Tu formato'}: ${f.t}</h3>
      <p>${f.como}</p>
      <p>Dura ${B(`${CFG.duracionMin || 45} segundos o más`)}, sin tope. El ejemplo es una guía: ${B('el orden y las palabras son tuyos')}. ${B('«📝»')} es el texto en pantalla y ${B('«🎬»')} lo que se ve.</p>
      ${f.ejemplo ? `<details class="ej" open><summary>${B('Ejemplo')} · «${f.ejemplo.t}»</summary><div class="ej-filas">${f.ejemplo.filas.map(fila).join('')}</div></details>` : ''}
      ${f.id === 'historia' ? seccionEditados(bk) + seccionEjemplos(bk) : ''}
      ${propio ? `<p class="guion-nota">💬 ${propio}</p>` : ''}
-     ${otros.length ? `<details class="g-trad"><summary>Los otros formatos (les tocan a otras creadoras)</summary>${otros.map(o => `<p><b>${o.t}:</b> ${o.como}</p>`).join('')}</details>` : ''}`;
+     ${otros.length ? `<details class="g-trad"><summary>${conResumen() ? 'Ver otros formatos' : 'Los otros formatos (les tocan a otras creadoras)'}</summary>${otros.map(o => `<p><b>${o.t}:</b> ${o.como}</p>`).join('')}</details>` : ''}`;
 }
 
 function seccionEjemplos(bk){
@@ -1340,6 +1397,7 @@ function armarBriefing(){
     if ((CFG.reglas || []).length) secciones.push(`<h3>Reglas técnicas</h3><ul class="limpia">${CFG.reglas.map(r => `<li>${r}</li>`).join('')}</ul>`);
     return secciones.join('\n');
   }
+  if (conResumen()) secciones.push(seccionResumen());
   if (br.principio) secciones.push(`<div class="principio"><h3>Lo más importante</h3><p>${br.principio}</p></div>`);
   const dosKits = !!(bk && CFG.kitPorRespuesta && D && D.kit2 && CFG.briefingPorKit && CFG.briefingPorKit[D.kit2]);
   if (bk && CFG.kitPorRespuesta){
@@ -1413,11 +1471,43 @@ function armarBriefing(){
 let D = null;
 const $ = s => document.querySelector(s);
 const ver = id => {
-  ['v-load','v-error','v-ficha','v-brief','v-estado','v-cyber','v-inspi'].forEach(v =>
+  if (D && D.estado === 'baja' && id !== 'v-baja') id = 'v-baja';
+  ['v-load','v-error','v-ficha','v-brief','v-estado','v-cyber','v-inspi','v-baja'].forEach(v =>
     $('#'+v).classList.toggle('oculto', v !== id));
+  pintarMeBajo(id);
   window.scrollTo(0,0);
 };
 const TOKEN = QS.get('t');
+
+// 23/12: «No quiero participar» (acción me_bajo): se ve mientras el kit no salió
+const PUEDE_BAJARSE = () => !!(CFG && CFG.meBajo && D && ['invitada','ficha_completa','briefing_ok'].includes(D.estado));
+function pintarMeBajo(id){
+  document.querySelectorAll('[data-mebajo]').forEach(b => b.classList.toggle('oculto', !PUEDE_BAJARSE()));
+  if (id === 'v-ficha') $('#trato-ficha').innerHTML = CFG && conResumen()
+    ? `<details class="ej" style="margin-top:14px"><summary><b>Qué te pedimos y qué recibís</b></summary><div style="margin-top:12px">${seccionResumen()}</div></details>` : '';
+  if (id === 'v-baja'){
+    $('#baja-volver').classList.toggle('oculto', !!(D.seguimiento || D.deadline || !CFG.landing));
+    $('#baja-link').href = CFG.landing || '#';
+  }
+}
+document.querySelectorAll('[data-mebajo]').forEach(b => b.addEventListener('click', () => {
+  $('#mb-ops').innerHTML = CFG.meBajo.motivos.map(m => `<label class="mb-op"><input type="radio" name="mb" value="${m[0]}"><span>${m[1]}</span></label>`).join('');
+  $('#mb-detalle').value = ''; $('#mb-otro').checked = false; $('#mb-err').classList.add('oculto');
+  $('#pop-mebajo').showModal();
+}));
+$('#mb-no').addEventListener('click', () => $('#pop-mebajo').close());
+$('#mb-si').addEventListener('click', async () => {
+  const b = $('#mb-si'), err = $('#mb-err'), m = document.querySelector('input[name=mb]:checked');
+  b.disabled = true; b.textContent = 'Un segundo…'; err.classList.add('oculto');
+  try {
+    D = (await api('me_bajo', { motivo: m ? m.value : null, detalle: $('#mb-detalle').value.trim(), otroContenido: $('#mb-otro').checked })).creadora;
+    $('#pop-mebajo').close(); ver('v-baja');
+  } catch (e) {
+    err.textContent = /409/.test(e.message) ? 'Tu kit ya salió, así que desde acá no se puede. Escribinos por WhatsApp y lo vemos.' : 'No se pudo guardar. Probá de nuevo en un rato.';
+    err.classList.remove('oculto');
+  }
+  b.disabled = false; b.textContent = 'Sí, liberar mi lugar';
+});
 
 const SOPORTE_WA = '5492617167270';          // WhatsApp de Valca Argentina (Mendoza)
 const SOPORTE_WA_TXT = '+54 9 261 716-7270';
@@ -1740,6 +1830,7 @@ function demo(accion, datos){
   };
   if (accion === 'ficha'){ Object.assign(g, datos.ficha, {estado:'ficha_completa'}); }
   if (accion === 'briefing'){ g.estado = 'briefing_ok'; }
+  if (accion === 'me_bajo'){ g.estado = 'baja'; }
   if (accion === 'cobro'){ g.cobro = { alias: datos.alias, titular: datos.titular }; }
   if (accion === 'entregar_cyber'){ g.cyberVideos = (g.cyberVideos || []).concat([{ n: (g.cyberVideos || []).length + 1, drive: datos.drive, reel: datos.ig ? { url: datos.ig, views: 0 } : null, tiktok: datos.tiktok ? { url: datos.tiktok, views: 0 } : null }]); }
   if (accion === 'entregar_extra'){ g.extras = g.extras || []; const n = datos.n || g.extras.length + 1, p = g.extras[n-1] || {}, nuevo = p.drive !== datos.drive;
@@ -2326,6 +2417,7 @@ function modoBriefing(){
   const wrap = chk && chk.closest('label');
   if (wrap) wrap.classList.toggle('oculto', !primera);
   const falta = $('#brief-falta'); if (falta) falta.classList.toggle('oculto', !primera);
+  if (conResumen()) $('#brief-lead').textContent = 'Lo importante está en la primera tarjeta. El resto son ideas y detalles para cuando grabes.';
   if (!primera){ btn.textContent = 'Volver a mi app'; btn.disabled = false; btn.dataset.volver = '1'; }
   else { btn.textContent = 'Confirmar y activar mi envío'; btn.disabled = !chk.checked; delete btn.dataset.volver; }
 }

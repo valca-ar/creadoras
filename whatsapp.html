@@ -178,6 +178,7 @@ function hilo(c, foco){
     <div class="msgs" id="msgs">${comunes.map(m => `<div class="m ${m.dir}${m.dir === 'out' && !m.manual ? ' auto' : ''}${caras.has(m) ? ' cara' : ''}">${esc(m.texto)}<i>${m.dir === 'out' ? (m.manual ? 'Equipo · ' : m.plantilla ? 'Aviso automático · ' : 'Respuesta automática · ') : ''}${hora(m.ts)}</i>${caras.has(m) ? `<span class="cara-b">${esc(caras.get(m))}</span>` : ''}</div>`).join('')}</div>
     <div class="pie">
       ${c.abierta ? `<textarea id="txt" placeholder="Escribile…">${esc(borrador)}</textarea>` : ''}
+      ${c.abierta && c.marca === 'valca' && c.f.link && ['invitada','ficha_completa','briefing_ok'].includes(c.f.estado) ? '<div class="fila"><button class="btn" id="rta-no">Respuesta: no quiere participar</button></div>' : ''}
       <div class="fila"><span class="nota${c.abierta ? '' : ' no'}">${c.abierta ? `Podés contestarle desde acá ${Math.floor(quedan / 36e5)} h ${Math.floor(quedan % 36e5 / 6e4)} min más.` : 'Pasaron más de 24 h desde su último mensaje: pedile que responda y se abren 24 h.'}</span>
       ${c.abierta ? '<button class="btn pri" id="env">Enviar</button>' : '<button class="btn pri" id="cons">Pedirle que responda</button>'}</div>
     </div>`;
@@ -200,6 +201,13 @@ function hilo(c, foco){
     co.disabled = true; const r = await api('wa_consulta', { marca: c.marca, tel: c.tel, id: c.f.id || null }).catch(() => ({}));
     if (!r.ok) { alert(r.msg || 'No se pudo enviar.'); co.disabled = false; return; }
     S.mensajes.push({ tel: c.tel, marca: c.marca, dir: 'out', texto: `Collabs de ${M.nombre} 💛 Te escribimos por tu collab. Respondé este mensaje así seguimos la charla por acá.`, ts: Date.now(), manual: true, plantilla: 'cima_consulta' }); pintar();
+  };
+  // 23/12: deja escrita la respuesta para la que avisa que no sigue; se manda recién con «Enviar»
+  const rn = $('#rta-no'); if (rn) rn.onclick = () => {
+    const n = String(c.nombre || '').trim().split(/\s+/)[0] || '', t = $('#txt');
+    if (t.value.trim() && !confirm('¿Reemplazo lo que tenías escrito?')) return;
+    t.value = `¡Hola${n && !/^[@+\d]/.test(n) ? ' ' + n : ''}! Gracias por contarnos y por tomarte el tiempo de explicarlo 💛\n\nTe entendemos. Es un canje, sin un pago fijo, y queremos que cada una lo cuente a su manera: los guiones son ideas, no una obligación. Si igual preferís no seguir, está perfecto. Entrá acá, tocá «No quiero participar» abajo de todo y liberamos tu kit para otra creadora:\n${c.f.link}\n\nSi más adelante te interesa hacer otro tipo de contenido con nosotros, marcalo ahí mismo y lo tenemos en cuenta.`;
+    t.focus();
   };
   const en = $('#env'); if (en) en.onclick = async () => {
     const t = $('#txt').value.trim(); if (!t) return;

@@ -164,6 +164,14 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 
 .reqs{display:flex;flex-direction:column;gap:9px;margin:24px 0 0;text-align:left}
 .req{display:flex;gap:11px;align-items:flex-start;font-size:.95rem;color:var(--tx2)}
 .req svg{flex:0 0 19px;width:19px;height:19px;color:var(--ok);margin-top:2px}
+.trato{margin:22px 0 0;padding:18px;border-radius:18px;background:var(--sup);border:1px solid var(--linea);text-align:left}
+.trato h2{font-size:1.15rem;margin:0 0 12px}
+.trato .li{display:flex;gap:11px;align-items:flex-start;font-size:.95rem;line-height:1.45;color:var(--tx2);margin-bottom:10px}
+.trato .li>span:first-child{flex:0 0 24px;text-align:center}
+.trato .li b,.trato p b{color:var(--tx)}
+.trato .n{height:24px;border-radius:50%;background:var(--bg2);color:var(--tx);font-size:.78rem;font-weight:700;display:grid;place-items:center}
+.trato p{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--linea);font-size:.9rem;line-height:1.5;color:var(--tx2)}
+.reqs-t{font-size:1.15rem;margin:26px 0 -12px;text-align:left}
 .sello{
   width:74px;height:74px;border-radius:50%;background:var(--grad);color:#fff;
   display:grid;place-items:center;margin:0 auto 20px
@@ -472,6 +480,13 @@ function plantilla(p){
       <p class="ayuda">${F.intro || `${CFG.kit}, sin costo. A cambio, un reel en colaboración con ${CFG.nombre}.`}</p>
     </div>
     ${(F.beneficios || []).length ? `<div class="benefs${F.beneficios.length === 4 ? ' de4' : ''}">${F.beneficios.map(b => `<div class="benef"><span class="benef-i">${b.i || '✓'}</span><span>${b.t}</span></div>`).join('')}</div>` : ''}
+    ${(F.recibis || []).length ? `<div class="trato"><h2>Qué recibís</h2>
+      ${F.recibis.map(x => `<div class="li"><span>${x.i}</span><span>${x.t}</span></div>`).join('')}
+      ${F.pago ? `<p>${F.pago}</p>` : ''}</div>` : ''}
+    ${(F.haces || []).length ? `<div class="trato"><h2>Qué hacés vos</h2>
+      ${F.haces.map((x, n) => `<div class="li"><span class="n">${n + 1}</span><span>${x}</span></div>`).join('')}
+      ${F.libre ? `<p>${F.libre}</p>` : ''}</div>` : ''}
+    ${(F.recibis || []).length ? '<h2 class="reqs-t">Es para vos si…</h2>' : ''}
     <div class="reqs">
       ${(F.requisitos || []).map(t => `
         <div class="req">
