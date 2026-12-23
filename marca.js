@@ -5,7 +5,7 @@
       tome el color y la foto de ese producto.
    Si algo falla, devuelve la respuesta original tal cual. */
 (function(){
-  var COLOR = { ceras:'#40717F', talones:'#0A72B4', capilar:'#DE7A2F', estrias:'#574872', intima:'#8A3066' };
+  var COLOR = { ceras:'#40717F', talones:'#0A72B4', capilar:'#DE7A2F', estrias:'#574872', intima:'#8A3066', postsolar:'#F47F5C' };
   var API = 'cloudfunctions.net/canje';
   var html = document.documentElement;
   var orig = window.fetch;

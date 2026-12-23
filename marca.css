@@ -3,7 +3,7 @@
    <html data-p="app|aplicar|panel|sumate|wa">. El color del producto lo pone marca.js en
    <html data-kit="…"> (ceras, talones, capilar, estrias, intima). Va con !important porque
    la página aplica el estilo de la marca que viene de la API por encima de su :root. */
-@import url('https://fonts.googleapis.com/css2?family=Jost:wght@200..600&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@200..600&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=Libre+Baskerville:ital@0;1&family=Manrope:wght@400..800&display=swap');
 
 :root{
   --v-tinta:#14222E; --v-tinta2:#4A5965; --v-tinta3:#5F6E78;
@@ -19,6 +19,7 @@ html[data-kit="ceras"]{--v-k:#40717F;--v-k2:#2F5763;--v-kt:#E8F0F2;--v-krgb:64,1
 html[data-kit="talones"]{--v-k:#0A72B4;--v-k2:#08588B;--v-kt:#E3EFF7;--v-krgb:10,114,180;--v-kimg:url(img/productos/talones.jpg)}
 html[data-kit="capilar"]{--v-k:#A9561B;--v-k2:#DE7A2F;--v-kt:#FBEDE2;--v-krgb:169,86,27;--v-kimg:url(img/productos/capilar.jpg)}
 html[data-kit="estrias"]{--v-k:#574872;--v-k2:#433759;--v-kt:#EEEBF2;--v-krgb:87,72,114;--v-kimg:url(img/productos/estrias.jpg)}
+html[data-kit="postsolar"],.fp[data-k="postsolar"]{--v-k:#BF4A2A;--v-k2:#DB6640;--v-kt:#FCEBE5;--v-krgb:191,74,42;--v-kimg:url(img/productos/postsolar.jpg)}
 html[data-kit="intima"]{--v-k:#8A3066;--v-k2:#6D2550;--v-kt:#F4E6EE;--v-krgb:138,48,102;--v-kimg:url(img/productos/intima.jpg)}
 
 /* ---------- App de la creadora, registro (misma familia de variables) ---------- */
@@ -99,9 +100,10 @@ html[data-p="app"] .cy-banner{background:var(--v-tinta);border-radius:16px}
 :is(.sw,.tec,.kitlista i,.kit2-ops i)[style*="#DE7A2F"]{--v-sw:url(img/productos/capilar.jpg)}
 :is(.sw,.tec,.kitlista i,.kit2-ops i)[style*="#574872"]{--v-sw:url(img/productos/estrias.jpg)}
 :is(.sw,.tec,.kitlista i,.kit2-ops i)[style*="#8A3066"]{--v-sw:url(img/productos/intima.jpg)}
+:is(.sw,.tec,.kitlista i,.kit2-ops i)[style*="#F47F5C"]{--v-sw:url(img/productos/postsolar.jpg)}
 :is(.sw,.tec,.kitlista i,.kit2-ops i)[style*="#40717F"],:is(.sw,.tec,.kitlista i,.kit2-ops i)[style*="#0A72B4"],
 :is(.sw,.tec,.kitlista i,.kit2-ops i)[style*="#DE7A2F"],:is(.sw,.tec,.kitlista i,.kit2-ops i)[style*="#574872"],
-:is(.sw,.tec,.kitlista i,.kit2-ops i)[style*="#8A3066"]{
+:is(.sw,.tec,.kitlista i,.kit2-ops i)[style*="#8A3066"],:is(.sw,.tec,.kitlista i,.kit2-ops i)[style*="#F47F5C"]{
   background:var(--v-sw) center/cover no-repeat #fff!important;color:transparent!important;text-shadow:none;border:1px solid var(--v-linea)
 }
 .kits .op .sw,.kits .op .tec{flex:0 0 56px!important;width:56px;height:56px!important;border-radius:14px!important}
@@ -116,3 +118,54 @@ html[data-p="app"] .cy-banner{background:var(--v-tinta);border-radius:16px}
   }
   html[data-p="app"] .hero-tx,html[data-p="app"] #hero-bienvenida>*{max-width:62%;text-shadow:0 1px 10px rgba(0,0,0,.25)}
 }
+
+/* ---------- Ficha de producto en el briefing (23/12, estética del brief impreso) ----------
+   La arma fichaKit() en creadora.html con briefingPorKit[kit].ficha. El color sale de --v-k: para sumar otro kit alcanza
+   con agregar .fp[data-k="…"] a su línea de colores de arriba. */
+.fp{--fs:"Libre Baskerville",Georgia,serif;font-family:Manrope,Inter,Arial,sans-serif;margin:0 0 22px;color:var(--v-tinta);container-type:inline-size}
+.fp p,.fp h3,.fp h4,.fp ul,.fp ol,.fp dl,.fp dd{margin:0;padding:0}
+.brief .fp p{margin-bottom:0}
+.fp .fp-eti{font-size:.68rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--v-k);line-height:1.6}
+.fp-hero,.fp-cons{background:var(--v-k);color:#fff;border-radius:20px;padding:18px}
+.fp-cons{background:linear-gradient(120deg,var(--v-k) 40%,var(--v-k2));margin-top:12px}
+.brief .fp-hero p,.brief .fp-cons p{color:#fff}
+.fp-hero b,.fp-cons b{color:#fff}
+.fp-top{display:grid;grid-template-columns:38% 1fr;gap:16px;align-items:center}
+.fp-top img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block;box-shadow:0 14px 28px rgba(0,0,0,.18)}
+.fp-eti em{display:inline-block;font-style:normal;background:#fff;color:var(--v-k);border-radius:99px;padding:1px 9px;letter-spacing:.1em;font-size:.6rem;vertical-align:1px}
+.brief .fp h3{font-family:var(--fs);font-weight:400;font-size:1.75rem;line-height:1.15;color:#fff;margin:4px 0 6px}
+.fp h3 small{display:block;font-family:Manrope,Inter,sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.12em;color:#fff;margin:0 0 2px}
+.brief .fp .fp-sub{font-weight:700;font-size:.82rem}
+.brief .fp .fp-frase{font-family:var(--fs);font-style:italic;font-size:.98rem;line-height:1.45;margin-top:8px}
+.brief .fp .fp-tx{font-size:.9rem;line-height:1.55;margin-top:14px}
+.fp-chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 20px}
+.fp-chips span{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.13);border-radius:99px;padding:4px 11px;font-size:.76rem;font-weight:700}
+.fp-dist{display:grid;gap:9px;margin-top:10px}
+.fp-dist>div{display:flex;gap:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.09);border-radius:14px;padding:13px}
+.fp-dist b{display:block;font-size:.92rem;line-height:1.3}
+.brief .fp .fp-dist p{font-size:.84rem;line-height:1.45;margin-top:3px}
+.fp-ic{flex:0 0 36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.fp-ic svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fp .fp-h{font-size:1.02rem;font-weight:800;text-transform:uppercase;color:var(--v-k);border-bottom:2px solid var(--v-k);padding-bottom:8px;margin:26px 0 12px}
+.fp .fp-h i{font-family:var(--fs);font-weight:400;font-size:.88rem;text-transform:none;color:var(--v-tinta2)}
+.fp-dos{display:grid;gap:10px}
+.fp-caja{background:#F5F8F8;border-radius:14px;padding:15px}
+.fp-caja>b{font-size:.88rem;color:var(--v-k);line-height:1.35;display:block}
+.brief .fp .fp-caja>p:not(.fp-eti){font-size:.85rem;line-height:1.5;color:var(--v-tinta);margin-top:4px}
+.fp ol{list-style:none;counter-reset:fp;margin-top:8px}
+.fp ol li{counter-increment:fp;position:relative;padding-left:33px;margin-bottom:11px;font-size:.87rem;line-height:1.5}
+.fp ol li::before{content:counter(fp);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--v-k);color:#fff;font-size:.74rem;font-weight:800;display:grid;place-items:center}
+.fp dl{margin-top:8px}.fp dt{font-weight:800;color:var(--v-k);font-size:.88rem}.fp dd{font-size:.85rem;line-height:1.45;margin-bottom:8px}
+.brief .fp .fp-caja>p.fp-nota{font-size:.74rem;color:var(--v-tinta2);border-top:1px solid var(--v-linea);padding-top:9px}
+.brief .fp .fp-cons h4{font-family:var(--fs);font-weight:400;font-size:1.35rem;line-height:1.3;margin-top:4px}
+.brief .fp .fp-cons p.fp-imp{background:#FFF7F4;color:var(--v-k);font-weight:800;font-size:.82rem;line-height:1.45;border-radius:11px;padding:10px 13px;margin-top:10px}
+.fp-si,.fp-no{border-radius:14px;padding:15px;border:1px solid #CFE8DB;background:#EDF7F1}
+.fp-no{border-color:#F3CFCB;background:#FCEEEC}
+.fp-si>b::before,.fp-no>b::before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1F8A5B;color:#fff;font-size:.7rem;margin-right:8px}
+.fp-no>b::before{content:"✕";background:#C93A2E}
+.brief .fp ul:not(.limpia){list-style:none;margin:9px 0 0}
+.fp ul li{position:relative;padding-left:15px;font-size:.86rem;line-height:1.5;margin-bottom:7px;color:var(--v-tinta)}
+.fp ul li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:#1F8A5B}
+.fp-no ul li::before{background:#C93A2E}
+.brief .fp p.fp-dud{margin:18px 0 9px}
+@container (min-width:560px){.fp-dos,.fp-dist{grid-template-columns:1fr 1fr}.fp-hero,.fp-cons{padding:26px}.brief .fp h3{font-size:2.3rem}}

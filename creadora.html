@@ -2,7 +2,7 @@
 <html lang="es" data-p="app">
 <head>
 <meta charset="utf-8">
-<link rel="stylesheet" href="/marca.css?v=3"><script src="/marca.js?v=3"></script>
+<link rel="stylesheet" href="/marca.css?v=4"><script src="/marca.js?v=4"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="theme-color" id="theme-color" content="#F7F6F4">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -1053,7 +1053,7 @@ function seccionGuion(g){
   if (!g) return '';
   const h = hookDe(g);
   return `<h3>Tu hook: ${g.t}</h3>
-     <p>Sale de lo que contaste al aplicar y de videos que funcionaron en ${CFG.nombre}. ${g.hooks ? `${B('Abrí con esta idea:')} podés decirla así o con tus palabras, lo importante es que en los primeros 3 segundos se entienda de qué va tu video.` : B('Abrí con esto y decilo tal cual.')} Lo que viene después, contalo con tus palabras. ${B('«En pantalla»')} es el texto que escribís arriba del video desde el primer segundo.</p>
+     <p>Sale de lo que contaste al aplicar${g.ref ? ` y de videos que funcionaron en ${CFG.nombre}` : ''}. ${g.hooks ? `${B('Abrí con esta idea:')} podés decirla así o con tus palabras, lo importante es que en los primeros 3 segundos se entienda de qué va tu video.` : B('Abrí con esto y decilo tal cual.')} Lo que viene después, contalo con tus palabras. ${B('«En pantalla»')} es el texto que escribís arriba del video desde el primer segundo.</p>
      <div class="angulos guion"><div class="angulo">
        <b>Primeros 3 segundos</b>
        <div class="l"><span>🎬</span><i>Se ve</i>${h.ve}</div>
@@ -1063,11 +1063,48 @@ function seccionGuion(g){
      ${g.nota ? `<p class="guion-nota">⚠️ ${g.nota}</p>` : ''}`;
 }
 
+// 23/12: ficha de producto con la estética del brief impreso (fondo del color del producto, tarjetas, sí/no, dudas).
+// La usa cualquier kit que traiga `ficha` en briefingPorKit; los que no, siguen con `intro`. Estilos .fp en marca.css.
+const FP_IC = {
+  frio:'<path d="M12 2v20M4 7l16 10M20 7L4 17M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.5 10.5L7 9.2 6.3 5.7M20.5 13.5L17 14.8l.7 3.5M20.5 10.5L17 9.2l.7-3.5M3.5 13.5L7 14.8l-.7 3.5"/>',
+  hoja:'<path d="M5 19c0-9 5-14 15-14 0 10-5 15-13 14M5 19c2-5 5-8 9-10"/>',
+  brillo:'<path d="M12 4c.8 5 3 7.2 8 8-5 .8-7.2 3-8 8-.8-5-3-7.2-8-8 5-.8 7.2-3 8-8z"/>',
+  gota:'<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11zM9.5 14.5a2.5 2.5 0 0 0 2 2.3"/>',
+  sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  luna:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
+};
+const fpIc = n => `<span class="fp-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${FP_IC[n] || FP_IC.brillo}</svg></span>`;
+function fichaKit(f, kitId, etiqueta){
+  const c = f.consejo, lista = l => `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  return `<div class="fp" data-k="${kitId}">
+    <section class="fp-hero">
+      <div class="fp-top"><img src="${f.foto}" alt="VALCA ${f.nombre}"><div>
+        <p class="fp-eti">${etiqueta}${f.chip ? ` <em>${f.chip}</em>` : ''}</p>
+        <h3><small>VALCA®</small>${f.nombre}</h3><p class="fp-sub">${f.sub}</p><p class="fp-frase">${f.frase}</p></div></div>
+      <p class="fp-tx">${f.texto}</p>
+      <div class="fp-chips">${(f.chips || []).map(x => `<span>${x}</span>`).join('')}</div>
+      <p class="fp-eti">Lo que lo hace distinto</p>
+      <div class="fp-dist">${f.distinto.map(([i, t, d]) => `<div>${fpIc(i)}<div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div>
+    </section>
+    <h4 class="fp-h">${f.nombre} <i>· en detalle</i></h4>
+    <div class="fp-dos">
+      <div class="fp-caja"><p class="fp-eti">Cómo se usa</p><ol>${f.uso.map(x => `<li>${x}</li>`).join('')}</ol></div>
+      <div class="fp-caja"><p class="fp-eti">Activos y qué hace cada uno</p><dl>${f.activos.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${f.activosNota ? `<p class="fp-nota">${f.activosNota}</p>` : ''}</div>
+    </div>
+    ${c ? `<section class="fp-cons"><p class="fp-eti">${c.eti}</p><h4>${c.t} <i>${c.t2}</i></h4><p class="fp-tx">${c.texto}</p>
+      <div class="fp-dist">${c.pasos.map(([i, t, d]) => `<div>${fpIc(i)}<div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div>${c.nota ? `<p class="fp-imp">${c.nota}</p>` : ''}</section>` : ''}
+    <h4 class="fp-h">${f.nombre} <i>· qué se dice y qué no</i></h4>
+    <div class="fp-dos"><div class="fp-si"><b>Lo que comunicamos</b>${lista(f.si)}</div><div class="fp-no"><b>Lo que no decimos</b>${lista(f.no)}</div></div>
+    ${(f.dudas || []).length ? `<p class="fp-eti fp-dud">Dudas frecuentes de los clientes</p><div class="fp-dos">${f.dudas.map(([q, a]) => `<div class="fp-caja"><b>${q}</b><p>${a}</p></div>`).join('')}</div>` : ''}
+  </div>`;
+}
+
 function seccionesKit(kitId, numero, br){
   const bk = (CFG.briefingPorKit || {})[kitId]; if (!bk) return [];
   const k = kitInfo(kitId) || { nom: kitId };
-  const out = [`<h3 class="kit-h">${numero === 2 ? 'Tu segundo kit' : (D && D.kit2 ? 'Tu primer kit' : 'Tu kit')}: ${k.nom}</h3><p>${k.desc ? k.desc + '. ' : ''}${numero === 2 ? 'Este es el briefing de tu segundo video.' : 'Este briefing es el de tu kit.'}</p>`];
-  (bk.intro || []).forEach(x => out.push(`<h3>${x.t}</h3>${x.html}`));
+  const eti = numero === 3 ? 'Tu kit extra' : numero === 2 ? 'Tu segundo kit' : (D && D.kit2 ? 'Tu primer kit' : 'Tu kit');
+  const out = bk.ficha ? [fichaKit(bk.ficha, kitId, eti)] : [`<h3 class="kit-h">${eti}: ${k.nom}</h3><p>${k.desc ? k.desc + '. ' : ''}${numero === 2 ? 'Este es el briefing de tu segundo video.' : 'Este briefing es el de tu kit.'}</p>`];
+  if (!bk.ficha) (bk.intro || []).forEach(x => out.push(`<h3>${x.t}</h3>${x.html}`));
   if ((bk.reglas || []).length) out.push(`<h3>Reglas técnicas${numero === 2 ? ` · ${k.nom}` : ''}</h3><ul class="limpia">${bk.reglas.map(r => `<li>${r}</li>`).join('')}</ul>`);
   const guion = numero === 1 ? guionDe(kitId) : null;
   if (guion) out.push(seccionGuion(guion));
@@ -1093,7 +1130,7 @@ function seccionesKit(kitId, numero, br){
 function seccionCta(){
   const c = CFG.cta || {};
   const cod = (D && D.codigo) || '';
-  const ej = (c.ejemplos || []).slice(0, 2).map(x => x.replace(/\{codigo\}/g, cod || 'TUCÓDIGO'));
+  const ej = ((briefKit() || {}).ctaEjemplos || c.ejemplos || []).slice(0, 2).map(x => x.replace(/\{codigo\}/g, cod || 'TUCÓDIGO'));
   const viejo = !conEstructura(briefKit()) && !conFormatos(briefKit());
   return (viejo ? `<h3>Cómo armar tu video</h3>
      <p>No hace falta un guion. Contalo como se lo contarías ${CFG.genero === 'm' ? 'a un amigo' : 'a una amiga'}, en este orden:</p>
@@ -1478,7 +1515,7 @@ function pintarKitExtra(e){
       recibido: `Tenés hasta el <b>${x.deadline ? fecha(x.deadline) : ''}</b> para subir tu video con <b>${nom}</b>. Subilo abajo, en <b>Más videos</b>.`,
       entregado: `Recibimos tu video con <b>${nom}</b>. Lo estamos revisando: cuando esté aprobado vas a poder pedir otro producto.`,
     }[x.estado];
-    b.innerHTML = `<h2>Tu kit extra ✨</h2><small>${txt}</small>${x.estado === 'enviado' ? '<button class="btn" id="kx-llego" style="margin-top:14px">Me llegó</button><p class="r2-err oculto" id="kx-err"></p>' : ''}`;
+    b.innerHTML = `<h2>Tu kit extra ✨</h2><small>${txt}</small>${x.estado === 'enviado' ? '<button class="btn" id="kx-llego" style="margin-top:14px">Me llegó</button><p class="r2-err oculto" id="kx-err"></p>' : ''}${x.estado !== 'pedido' && ((CFG.briefingPorKit || {})[x.kit] || {}).ficha ? `<details class="ej brief" style="margin-top:14px;text-align:left"><summary><b>Ver el briefing de ${nom}</b></summary>${seccionesKit(x.kit, 3, CFG.briefing || {}).join('')}</details>` : ''}`;
     const bl = b.querySelector('#kx-llego');
     if (bl) bl.addEventListener('click', async () => {
       bl.disabled = true; bl.textContent = 'Guardando…';
@@ -1750,7 +1787,8 @@ function montarKit2Fix(){
   if (!kit2Repetido()) return;
   const lleno = id => { const c = CFG.cupos, u = CFG.cuposUsados; if (!c || !u) return false;
     const tope = (c.tanda1 && c.tanda1[id] != null) ? c.tanda1[id] : (c.kit && c.kit[id]); return tope != null && ((u.kit[id] || {}).aprobadas || 0) >= tope; };
-  const ops = (CFG.opciones || []).filter(o => o.id !== D.kit && !lleno(o.id));
+  const aprobada = ['invitada','ficha_completa','briefing_ok'].includes(D.estado);   // los que piden aprobación, solo antes de aprobarla
+  const ops = (CFG.opciones || []).filter(o => o.id !== D.kit && !lleno(o.id) && !(aprobada && o.pideAprobacion));
   const html = `<div class="kit2-fix">
       <b>Tus dos kits quedaron iguales (${nombreKit(D.kit)} y ${nombreKit(D.kit)}).</b> ${ops.length ? 'Elegí el producto de tu segundo video:' : 'Por ahora no queda cupo en otro producto.'}
       <div class="kit2-ops">${ops.map(o => `<button type="button" data-k="${o.id}"><i style="background:${o.hex || 'var(--rosa)'}"></i>${o.nom}</button>`).join('')}<button type="button" data-uno="1">Hago 1 solo video</button></div>
