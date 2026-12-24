@@ -15,12 +15,12 @@
   --v-kimg:url(img/productos/regeneradora.jpg);
   --v-titulos:Jost,Verdana,sans-serif; --v-texto:Inter,Arial,sans-serif;
 }
-html[data-kit="ceras"]{--v-k:#40717F;--v-k2:#2F5763;--v-kt:#E8F0F2;--v-krgb:64,113,127;--v-kimg:url(img/productos/regeneradora.jpg)}
-html[data-kit="talones"]{--v-k:#0A72B4;--v-k2:#08588B;--v-kt:#E3EFF7;--v-krgb:10,114,180;--v-kimg:url(img/productos/talones.jpg)}
-html[data-kit="capilar"]{--v-k:#A9561B;--v-k2:#DE7A2F;--v-kt:#FBEDE2;--v-krgb:169,86,27;--v-kimg:url(img/productos/capilar.jpg)}
-html[data-kit="estrias"]{--v-k:#574872;--v-k2:#433759;--v-kt:#EEEBF2;--v-krgb:87,72,114;--v-kimg:url(img/productos/estrias.jpg)}
+html[data-kit="ceras"],.fp[data-k="ceras"]{--v-k:#40717F;--v-k2:#2F5763;--v-kt:#E8F0F2;--v-krgb:64,113,127;--v-kimg:url(img/productos/regeneradora.jpg)}
+html[data-kit="talones"],.fp[data-k="talones"]{--v-k:#0A72B4;--v-k2:#08588B;--v-kt:#E3EFF7;--v-krgb:10,114,180;--v-kimg:url(img/productos/talones.jpg)}
+html[data-kit="capilar"],.fp[data-k="capilar"]{--v-k:#A9561B;--v-k2:#DE7A2F;--v-kt:#FBEDE2;--v-krgb:169,86,27;--v-kimg:url(img/productos/capilar.jpg)}
+html[data-kit="estrias"],.fp[data-k="estrias"]{--v-k:#574872;--v-k2:#433759;--v-kt:#EEEBF2;--v-krgb:87,72,114;--v-kimg:url(img/productos/estrias.jpg)}
 html[data-kit="postsolar"],.fp[data-k="postsolar"]{--v-k:#BF4A2A;--v-k2:#DB6640;--v-kt:#FCEBE5;--v-krgb:191,74,42;--v-kimg:url(img/productos/postsolar.jpg)}
-html[data-kit="intima"]{--v-k:#8A3066;--v-k2:#6D2550;--v-kt:#F4E6EE;--v-krgb:138,48,102;--v-kimg:url(img/productos/intima.jpg)}
+html[data-kit="intima"],.fp[data-k="intima"]{--v-k:#8A3066;--v-k2:#6D2550;--v-kt:#F4E6EE;--v-krgb:138,48,102;--v-kimg:url(img/productos/intima.jpg)}
 
 /* ---------- App de la creadora, registro (misma familia de variables) ---------- */
 html[data-p="app"],html[data-p="aplicar"]{
@@ -143,6 +143,7 @@ html[data-p="app"] .cy-banner{background:var(--v-tinta);border-radius:16px}
 .fp-dist{display:grid;gap:9px;margin-top:10px}
 .fp-dist>div{display:flex;gap:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.09);border-radius:14px;padding:13px}
 .fp-dist b{display:block;font-size:.92rem;line-height:1.3}
+.fp-dist p b{display:inline;font-size:inherit}
 .brief .fp .fp-dist p{font-size:.84rem;line-height:1.45;margin-top:3px}
 .fp-ic{flex:0 0 36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
 .fp-ic svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -159,6 +160,8 @@ html[data-p="app"] .cy-banner{background:var(--v-tinta);border-radius:16px}
 .brief .fp .fp-caja>p.fp-nota{font-size:.74rem;color:var(--v-tinta2);border-top:1px solid var(--v-linea);padding-top:9px}
 .brief .fp .fp-cons h4{font-family:var(--fs);font-weight:400;font-size:1.35rem;line-height:1.3;margin-top:4px}
 .brief .fp .fp-cons p.fp-imp{background:#FFF7F4;color:var(--v-k);font-weight:800;font-size:.82rem;line-height:1.45;border-radius:11px;padding:10px 13px;margin-top:10px}
+.brief .fp p.fp-esp{background:var(--v-kt);border-radius:14px;padding:13px 15px;margin-top:10px;font-size:.86rem;line-height:1.5;color:var(--v-tinta)}
+.fp-esp b{color:var(--v-k)}
 .fp-si,.fp-no{border-radius:14px;padding:15px;border:1px solid #CFE8DB;background:#EDF7F1}
 .fp-no{border-color:#F3CFCB;background:#FCEEEC}
 .fp-si>b::before,.fp-no>b::before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1F8A5B;color:#fff;font-size:.7rem;margin-right:8px}
@@ -166,6 +169,7 @@ html[data-p="app"] .cy-banner{background:var(--v-tinta);border-radius:16px}
 .brief .fp ul:not(.limpia){list-style:none;margin:9px 0 0}
 .fp ul li{position:relative;padding-left:15px;font-size:.86rem;line-height:1.5;margin-bottom:7px;color:var(--v-tinta)}
 .fp ul li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:#1F8A5B}
+.fp-caja ul li::before{background:var(--v-k)}
 .fp-no ul li::before{background:#C93A2E}
 .brief .fp p.fp-dud{margin:18px 0 9px}
 @container (min-width:560px){.fp-dos,.fp-dist{grid-template-columns:1fr 1fr}.fp-hero,.fp-cons{padding:26px}.brief .fp h3{font-size:2.3rem}}
