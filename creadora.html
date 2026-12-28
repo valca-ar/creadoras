@@ -255,7 +255,14 @@ dialog.pop::backdrop{background:rgba(42,35,29,.45)}
 .lz-dia{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--linea);font-size:.9rem;line-height:1.4}
 .lz-dia input{margin-top:3px;width:20px;height:20px;flex-shrink:0}
 .lz-dia.hecho span{color:var(--tx3)}
-.lz-foto{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center 70%;border-radius:14px;margin:12px 0}
+.lz-foto{display:block;width:100%;height:auto;border-radius:14px;margin:12px 0}
+.lz-sec-p{margin:22px 0 0;font-size:.94rem;line-height:1.5}
+.lz-sec-p h3{margin:0 0 4px;font-size:1.12rem}
+.lz-sec-p .lz-foto{margin:0 0 10px}
+.lz-sec-p p{margin:0}
+.lz-sec-p ul,.lz-sec-p ol{margin:6px 0 0;padding-left:20px}
+.lz-sec-p li{margin:3px 0}
+.lz-sec-p .lz-cuando{color:#0374AD;font-weight:700;font-size:.82rem}
 .lz-vid{border:1px solid var(--linea);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:.92rem;line-height:1.45}
 .lz-vid small{display:block;margin:2px 0 6px}
 .lz-vid .lz-est{margin:6px 0 0;font-size:.88rem}
@@ -1700,6 +1707,8 @@ function lzMasHTML(L){
     + ((L.referencias || []).length ? `<details class="lz-broll" style="margin-top:12px"><summary><b>Videos de referencia</b></summary><ul>${L.referencias.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t} ↗</a></li>`).join('')}</ul></details>` : '')
     + (L.presentacion ? `<a class="btn sec" href="${L.presentacion}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:12px">Ver la presentación de la campaña</a>` : '');
 }
+/* La propuesta completa, por partes (L.propuesta): foto, título, texto y lista */
+const lzPropuestaHTML = L => (L.propuesta || []).map(x => `<section class="lz-sec-p">${x.foto ? `<img class="lz-foto" src="${x.foto}" alt="" loading="lazy">` : ''}${x.cuando ? `<span class="lz-cuando">${x.cuando}</span>` : ''}<h3>${x.t}</h3>${x.d ? `<p>${x.d}</p>` : ''}${x.lista ? `<${x.pasos ? 'ol' : 'ul'}>${x.lista.map(t => `<li>${t}</li>`).join('')}</${x.pasos ? 'ol' : 'ul'}>` : ''}</section>`).join('') + ((L.propuesta || []).some(x => x.foto) ? '<small style="display:block;margin-top:14px">Imágenes ilustrativas.</small>' : '');
 function lzBonoHTML(L){
   if (!L.bonoViews || !L.videos) return '';
   const v = L.videos.reduce((t, x) => t + lzViews(lzVid(L, x.n)), 0), pubs = L.videos.filter(x => (lzVid(L, x.n) || {}).reel).length, gano = pubs === L.videos.length && v > L.bonoViews.views;
@@ -1813,9 +1822,10 @@ function pintarLanz(e){
 
   b.innerHTML = SW + `<h2>${L.titulo} · postulate ✨</h2>
     ${L.foto ? `<img class="lz-foto" src="${L.foto}" alt="${L.titulo}">` : ''}<small>${L.intro}</small>
+    ${L.propuesta ? lzPropuestaHTML(L) : ''}
     <div class="lz-req"><b>Para postularte tenés que…</b><br>${L.requisito}</div>
-    <div class="lz-haces">${(L.haces || []).map(t => `<div>${t}</div>`).join('')}</div>
-    <div class="lz-gana">${L.ganas}</div>
+    ${L.propuesta ? '' : `<div class="lz-haces">${(L.haces || []).map(t => `<div>${t}</div>`).join('')}</div>
+    <div class="lz-gana">${L.ganas}</div>`}
     ${L.presentacion ? `<a class="btn sec" href="${L.presentacion}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Ver la presentación de la campaña</a>` : ''}
     <p style="margin:12px 0 0;font-weight:700">${L.fotos.q}</p><small>${L.fotos.a}</small>
     <div class="r2-fotos">${[0,1].map(n => `<label class="r2-slot" data-n="${n}">${LZ.fotos[n] ? `<img src="${LZ.fotos[n]}" alt="Foto ${n+1}">` : ((L.fotos.slots || ['📷 De atrás', '📷 De cerca'])[n])}<input type="file" accept="image/*"></label>`).join('')}</div>
