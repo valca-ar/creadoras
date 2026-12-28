@@ -2528,7 +2528,7 @@ function celdaVencida(c){
   const n = String(c.nom || '').split(' ')[0];
   const txt = c.estado === 'vencida'
     ? `Hola ${n}! Te escribimos de ${CFG.nombre} 💛 Se te pasó el plazo de tu video y no supimos nada de vos. ¿Lo podés subir hoy? Acá está tu app: ${LINK_APP(c.id)}`
-    : `Hola ${n}! Te escribimos de ${CFG.nombre}. Como no entregaste el video, necesitamos el kit de vuelta${c.devolucion ? ': mandalo a ' + c.devolucion + ' con tu nombre adentro' : ''}. Si igual querés subir el video, tu app sigue abierta: ${LINK_APP(c.id)}`;
+    : `Hola ${n}! Te escribimos de ${CFG.nombre}. Recibiste el kit y no nos llegó tu video, así que cerramos tu collab. Si igual querés subirlo, tu app sigue abierta: ${LINK_APP(c.id)}`;
   const wa = c.tel ? `<a class="mini" target="_blank" href="${waLinkTexto(c.tel, txt)}" title="Abre WhatsApp con el mensaje armado">WhatsApp</a>` : '';
   const dev = ['sin_respuesta','devolucion'].includes(c.estado) && ROL !== 'avisos'
     ? `<label class="mini" style="display:inline-flex;gap:4px;align-items:center;cursor:pointer" title="Tildá cuando el kit llegue al depósito"><input type="checkbox" class="kitdev" data-id="${c.id}" ${c.kitDevueltoEn ? 'checked' : ''}> kit recibido</label>` : '';
