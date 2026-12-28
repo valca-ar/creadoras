@@ -1543,10 +1543,10 @@ function tarjetasExtra(e){
         : `<a href="${escH(DRV1(x.drive))}" target="_blank" rel="noopener">📁<span>Abrir Drive</span></a>`}${MAS_DRV(x.drive)}</div>
       <div class="cuerpo">
         <h3>${escH(e.nom)} <span class="hand">@${escH(e.ig)}</span></h3>
-        <div class="pills"><span class="pill">Video extra ${x.n}</span>${x.kit ? `<span class="pill">Kit extra: ${escH(nombreKit(x.kit))}</span>` : ''}
+        <div class="pills"><span class="pill">${x.camp ? `${escH((LANZS_P().find(l => l.id === x.camp) || {}).titulo || 'Campaña')} · video ${x.campN}` : `Video extra ${x.n}`}</span>${x.kit ? `<span class="pill">Kit extra: ${escH(nombreKit(x.kit))}</span>` : ''}
           ${x.en ? `<span class="pill">mandado el ${new Date(x.driveEn || x.en).toLocaleDateString('es-AR', { day: 'numeric', month: 'numeric' })}</span>` : ''}
           <a class="pill" href="${escH(DRV1(x.drive))}" target="_blank" rel="noopener" style="text-decoration:none">📁 Drive</a>${MAS_DRV(x.drive, 'class="pill" style="text-decoration:none"')}</div>
-        <p class="n2" style="margin:8px 0">Aparte de su collab. Si lo aprobás, le avisamos que lo publique etiquetando a la marca; sus vistas suman para sus bonos.</p>
+        <p class="n2" style="margin:8px 0">${x.camp ? 'Es de la campaña: también lo ves en la solapa Campañas.' : 'Aparte de su collab.'} Si lo aprobás, le avisamos que lo publique etiquetando a la marca; ${x.camp ? 'sus vistas suman para el bono de la campaña' : 'sus vistas suman para sus bonos'}.</p>
         <div class="acc"><button class="bsec pri" onclick="resolverExtra('${e.id}', ${x.n}, true)">Aprobar</button>
           <button class="bsec" onclick="resolverExtra('${e.id}', ${x.n}, false)">Pedir un cambio</button></div>
       </div></div>`;
@@ -2940,21 +2940,37 @@ async function cargarLanz(){
   pintarLanz();
   if (puede('entregas')) pintarEntregas();
 }
+/* 28/12: campañas con videos propios (canje): cada video se aprueba por separado */
+const lzVideos = f => f.videos || [];
+const lzPorVer = f => f.estado === 'elegida' ? lzVideos(f).filter(v => v.drive && !v.aprobadoEn && !v.cambiosMotivo) : [];
+function lzVideosP(L, f){
+  const lk = f.links || {}, pubs = lzVideos(f).filter(v => v.reel).length, vw = f.viewsCamp || 0, B = L.bonoViews;
+  const a = (u, t) => `<a href="${escH(u)}" target="_blank" rel="noopener">${t} ↗</a>`;
+  return `<div>${lk.antes ? a(lk.antes.url, 'Su antes') : '<span class="n2">Su antes: falta</span>'}${f.limiteEn ? ` · <span class="n2">hasta el ${new Date(f.limiteEn).toLocaleDateString('es-AR', { day: 'numeric', month: 'numeric' })}</span>` : ''}</div>` +
+    L.videos.map(x => { const v = lzVideos(f).find(y => y.campN === x.n);
+      const est = !v ? 'falta' : v.cambiosMotivo ? 'se le pidió un cambio' : !v.aprobadoEn ? '<b>para revisar</b>' : v.reel && v.tiktok ? '✓ publicado' : v.reel || v.tiktok ? 'aprobado, falta un link' : 'aprobado, falta que lo publique';
+      return `<div style="border-top:1px solid var(--linea);padding-top:6px"><b>${x.n}. ${escH(x.t)}</b><br><span class="n2">${est}</span>${v ? ` ${a(DRV1(v.drive), 'Drive')}` : ''}${v && v.reel ? ` ${a(v.reel, 'Reel')}` : ''}${v && v.tiktok ? ` ${a(v.tiktok, 'TikTok')}` : ''}
+        ${v && !v.aprobadoEn && !v.cambiosMotivo ? `<div class="lz-bt" style="margin-top:6px"><button class="bsec pri" data-lzvid="${v.n}" data-ok="1">Aprobar</button><button class="bsec" data-lzvid="${v.n}">Pedir un cambio</button></div>` : ''}</div>`; }).join('') +
+    (B ? `<div class="n2">${Number(vw).toLocaleString('es-AR')} de ${B.views.toLocaleString('es-AR')} views · ${f.bonoEn ? `<b>bono de $${B.monto.toLocaleString('es-AR')} acreditado</b>` : pubs === L.videos.length && vw > B.views ? 'el bono se acredita en el próximo repaso diario' : 'sin bono todavía'}</div>` : '');
+}
 function pintarLanz(){
   const L = lzSel(), el = LZL.filter(f => f.estado === 'elegida'), cuenta = e => LZL.filter(f => f.estado === e).length;
   const etq = (pid, v) => { const p = L.preguntas.find(x => x.id === pid); const o = p && p.ops.find(x => x[0] === v); return o ? o[1] : v; };
-  setN('n-lz', cuenta('postulada'));
+  setN('n-lz', cuenta('postulada') + LZL.reduce((t, f) => t + lzPorVer(f).length, 0));
+  const porVer = f => lzPorVer(f).length;
   const SWP = LANZS_P().length > 1 ? `<span style="display:inline-flex;gap:6px;flex-wrap:wrap;margin-right:10px">${LANZS_P().map(x => `<button class="bsec ${x.id === L.id ? 'pri' : ''}" data-lzsel="${x.id}">${escH(x.corto || x.titulo)}</button>`).join('')}</span><br>` : '';
   $('#lz-sub').innerHTML = SWP + `${L.abierta ? '<b style="color:var(--ok)">Postulación abierta</b>' : '<b style="color:var(--no)">Postulación cerrada</b> (las creadoras no la ven todavía)'} · <b>${el.length} de ${L.cupo}</b> elegidas <span class="lz-barra" style="display:inline-block;vertical-align:middle;margin-left:8px"><i style="width:${Math.min(100, el.length / L.cupo * 100)}%"></i></span>`;
   $('#lz-sub').querySelectorAll('[data-lzsel]').forEach(bt => bt.onclick = () => { if (bt.dataset.lzsel === LZ_SEL) return; LZ_SEL = bt.dataset.lzsel; LZF = 'postulada'; cargarLanz(); });
   const fil = [['postulada','Por revisar'],['elegida','Elegidas'],['descartada','Descartadas'],['no_apta','No aptas']];
+  const nVer = LZL.reduce((t, f) => t + porVer(f), 0);
+  if (L.videos && nVer) $('#lz-sub').insertAdjacentHTML('beforeend', ` · <b>${nVer} video${nVer > 1 ? 's' : ''} para revisar</b>`);
   $('#lz-barra').innerHTML = fil.map(([k, t]) => `<button class="bsec ${LZF === k ? 'pri' : ''}" data-lzf="${k}">${t} · ${cuenta(k)}</button>`).join('') +
     `<button class="bsec" id="lz-csv" ${el.length ? '' : 'disabled'}>Exportar elegidas (envío)</button>`;
   $('#lz-barra').querySelectorAll('[data-lzf]').forEach(b => b.onclick = () => { LZF = b.dataset.lzf; pintarLanz(); });
-  const csv = $('#lz-csv'); if (csv) csv.onclick = () => bajarCsv(L.id + '-elegidas', [['Nombre','Instagram','Teléfono','Dirección','Despachado','Seguimiento','Días','Videos','Tomas','Reel'].concat(L.preguntas.map(p => p.q))]
-    .concat(el.map(f => [f.nombre, '@' + f.ig, f.tel, f.direccion, f.despachadoEn ? 'sí' : 'no', f.seguimiento ? f.seguimiento.correo + ' ' + f.seguimiento.codigo : '', Object.keys(f.dias || {}).length + '/' + L.semana.length,
-      (f.links.videos || {}).url || '', (f.links.broll || {}).url || '', (f.links.reel || {}).url || ''].concat(L.preguntas.map(p => etq(p.id, (f.resp || {})[p.id]) || '')))));
-  const lista = LZL.filter(f => f.estado === LZF);
+  const csv = $('#lz-csv'); if (csv) csv.onclick = () => bajarCsv(L.id + '-elegidas', [['Nombre','Instagram','Teléfono','Dirección','Despachado','Seguimiento',...(L.videos ? ['Su antes', ...L.videos.flatMap(v => [`Video ${v.n}`, `Reel ${v.n}`, `TikTok ${v.n}`]), 'Views'] : ['Días','Videos','Tomas','Reel'])].concat(L.preguntas.map(p => p.q))]
+    .concat(el.map(f => [f.nombre, '@' + f.ig, f.tel, f.direccion, f.despachadoEn ? 'sí' : 'no', f.seguimiento ? f.seguimiento.correo + ' ' + f.seguimiento.codigo : '', ...(L.videos ? [((f.links || {}).antes || {}).url || '', ...L.videos.flatMap(x => { const v = lzVideos(f).find(y => y.campN === x.n) || {}; return [v.drive || '', v.reel || '', v.tiktok || '']; }), f.viewsCamp || 0]
+      : [Object.keys(f.dias || {}).length + '/' + L.semana.length, (f.links.videos || {}).url || '', (f.links.broll || {}).url || '', (f.links.reel || {}).url || ''])].concat(L.preguntas.map(p => etq(p.id, (f.resp || {})[p.id]) || '')))));
+  const lista = LZL.filter(f => f.estado === LZF).sort((a, b) => porVer(b) - porVer(a));   // primero las que tienen videos para revisar
   if (!lista.length){ $('#lz-cuerpo').innerHTML = `<div class="vacio"><b class="serif" style="font-size:1.1rem">Nada por acá todavía</b></div>`; return; }
   const lleno = el.length >= L.cupo;
   $('#lz-cuerpo').innerHTML = `<div class="lz-grid">${lista.map(f => {
@@ -2969,12 +2985,12 @@ function pintarLanz(){
         <div class="n2">7 días: ${escH(etq('semana', f.resp.semana))}</div>` : L.preguntas.map(p => `<div class="n2"><b>${escH(p.q.replace(/^¿|\?$/g, ''))}:</b> ${escH(etq(p.id, (f.resp || {})[p.id]) || '—')}</div>`).join('')}
         ${f.estado === 'elegida' ? `
           ${L.semana.length ? `<div>Semana: <b>${dias} de ${L.semana.length}</b> días</div>` : ''}
-          ${L.entregas.length ? `<div style="display:flex;gap:10px;flex-wrap:wrap">${link('videos','3 videos')} ${link('broll','Tomas en crudo')} ${link('reel','Reel')}</div>` : ''}
+          ${L.videos ? lzVideosP(L, f) : L.entregas.length ? `<div style="display:flex;gap:10px;flex-wrap:wrap">${link('videos','3 videos')} ${link('broll','Tomas en crudo')} ${link('reel','Reel')}</div>` : ''}
           <div class="n2">${f.direccion ? escH(f.direccion) : '⚠ sin dirección cargada'}</div>
           <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-lzdesp ${f.despachadoEn ? 'checked' : ''}> Producto despachado${f.seguimiento ? ` · <a href="${escH(f.seguimiento.url)}" target="_blank" rel="noopener">${escH(f.seguimiento.correo)} ${escH(f.seguimiento.codigo)} ↗</a>` : ''}</label>
           <div class="lz-bt">
-            ${f.tel ? `<a class="bsec" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${waLinkTexto(f.tel, `¡Hola ${String(f.nombre || '').split(' ')[0]}! Quedaste en ${L.titulo} 🎉 ${L.id === 'talones' ? `Antes de abrir el producto grabá tus talones como están hoy: es tu día 1. Tu semana y la lista de tomas están en tu app: ${f.link}` : `Te mandamos el producto y tu malla y por acá te vamos avisando los próximos pasos. Todo está en tu app: ${f.link}`}`)}">WhatsApp</a>` : '<span></span>'}
-            ${f.aprobadoEn ? '<span class="pill ok" style="text-align:center">✓ Aprobada y paga</span>' : `<button class="bsec pri" data-lzok ${lk.videos ? '' : 'disabled title="Todavía no cargó los videos"'}>Aprobar y pagar $${Number(L.pagoFijo).toLocaleString('es-AR')}</button>`}
+            ${f.tel ? `<a class="bsec" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${waLinkTexto(f.tel, `¡Hola ${String(f.nombre || '').split(' ')[0]}! Quedaste en ${L.titulo} 🎉 ${L.waElegida ? `${L.waElegida} ${f.link}` : L.id === 'talones' ? `Antes de abrir el producto grabá tus talones como están hoy: es tu día 1. Tu semana y la lista de tomas están en tu app: ${f.link}` : `Te mandamos el producto y tu malla y por acá te vamos avisando los próximos pasos. Todo está en tu app: ${f.link}`}`)}">WhatsApp</a>` : '<span></span>'}
+            ${L.videos ? '<span></span>' : f.aprobadoEn ? '<span class="pill ok" style="text-align:center">✓ Aprobada y paga</span>' : `<button class="bsec pri" data-lzok ${lk.videos ? '' : 'disabled title="Todavía no cargó los videos"'}>Aprobar y pagar $${Number(L.pagoFijo).toLocaleString('es-AR')}</button>`}
           </div>` : ''}
         ${f.estado === 'postulada' ? `<div class="lz-bt"><button class="bsec pri" data-lzsi ${lleno ? 'disabled title="Ya están las ' + L.cupo + '"' : ''}>Elegir</button><button class="bsec" data-lzno>Descartar</button></div>` : ''}
         ${f.estado === 'descartada' ? `<div class="lz-bt"><button class="bsec" data-lzsi ${lleno ? 'disabled' : ''}>Elegir igual</button><span></span></div>` : ''}
@@ -2989,6 +3005,17 @@ function pintarLanz(){
     const f = card(b);
     try { if (!DEMO) await api('lanz_despachado', { id: f.id, si: b.checked, lanz: L.id }); f.despachadoEn = b.checked ? Date.now() : null; }
     catch { b.checked = !b.checked; alert('No se pudo guardar.'); }
+  });
+  $('#lz-cuerpo').querySelectorAll('[data-lzvid]').forEach(b => b.onclick = async () => {
+    const f = card(b), n = Number(b.dataset.lzvid), ok = !!b.dataset.ok, v = lzVideos(f).find(x => x.n === n);
+    const motivo = ok ? '' : (prompt('¿Qué tiene que cambiar? Se lo mandamos por WhatsApp.') || '').trim();
+    if (!ok && !motivo) return;
+    b.disabled = true;
+    try { if (!DEMO){ const r = await api('resolver', { id: f.id, decision: ok ? 'aprobar_extra' : 'cambios_extra', n, motivo }); if (!r.ok) throw 0; }
+      if (ok) v.aprobadoEn = Date.now(); else v.cambiosMotivo = motivo;
+      const x = ((ENTREGAS.find(e => e.id === f.id) || {}).extras || []).find(y => y.n === n); if (x) Object.assign(x, ok ? { aprobadoEn: v.aprobadoEn } : { cambiosMotivo: motivo });
+      pintarLanz(); if (puede('entregas')) pintarEntregas(); }
+    catch { alert('No se pudo guardar.'); b.disabled = false; }
   });
   $('#lz-cuerpo').querySelectorAll('[data-lzok]').forEach(b => b.onclick = async () => {
     const f = card(b);

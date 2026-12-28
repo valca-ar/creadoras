@@ -255,6 +255,13 @@ dialog.pop::backdrop{background:rgba(42,35,29,.45)}
 .lz-dia{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--linea);font-size:.9rem;line-height:1.4}
 .lz-dia input{margin-top:3px;width:20px;height:20px;flex-shrink:0}
 .lz-dia.hecho span{color:var(--tx3)}
+.lz-foto{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center 70%;border-radius:14px;margin:12px 0}
+.lz-vid{border:1px solid var(--linea);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:.92rem;line-height:1.45}
+.lz-vid small{display:block;margin:2px 0 6px}
+.lz-vid .lz-est{margin:6px 0 0;font-size:.88rem}
+.lz-vid input[type=url]{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--linea);border-radius:10px;font:inherit;margin:6px 0}
+.lz-barrita{height:8px;border-radius:99px;background:rgba(255,255,255,.25);margin:8px 0 4px;overflow:hidden}
+.lz-barrita i{display:block;height:100%;background:#fff}
 .lz-ent{border-top:1px solid var(--linea);padding:12px 0 4px}
 .lz-ent input[type=url]{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--linea);border-radius:10px;font:inherit;margin:6px 0}
 .lz-broll ol,.lz-broll ul{margin:8px 0 0;padding-left:20px;font-size:.88rem;line-height:1.5}
@@ -1661,6 +1668,69 @@ const LZ = { fotos: [], resp: {}, sec: false };
 const ESTADOS_LZ = ['invitada','ficha_completa','briefing_ok','enviado','recibido','cambios','entregado','publicado','cumplida','vencida','sin_respuesta'];
 
 let LZ_ID = null;
+/* 28/12: campañas con videos propios (L.videos, ej. «Una grieta que nos une»): cada uno va por Drive → OK del equipo → links */
+const lzEsc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lzVid = (L, n) => ((D && D.extras) || []).find(v => v.camp === L.id && v.campN === n) || null;
+const lzViews = v => v ? ((v.reel && v.reel.views) || 0) + ((v.tiktok && v.tiktok.views) || 0) : 0;
+const lzFecha = t => new Date(t).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', timeZone: 'America/Argentina/Buenos_Aires' });
+const lzEntHTML = (x, links) => `<div class="lz-ent"><b>${x.t}</b>${links[x.id] ? ' <span style="color:var(--acento)">✓ cargado</span>' : ''}<small style="display:block;margin-top:2px">${x.a}</small>
+        <input type="url" data-ent="${x.id}" aria-label="Link: ${x.t}" placeholder="Pegá el link acá" value="${links[x.id] ? lzEsc(links[x.id].url) : ''}">
+        <button class="btn sec" data-guardar="${x.id}" style="width:100%">${links[x.id] ? 'Cambiar el link' : 'Guardar el link'}</button></div>`;
+function lzVideosHTML(L, l){
+  const A = L.antesDeTodo, links = l.links || {};
+  const llego = !l.despachadoEn ? '' : l.recibidoEn
+    ? `<div class="lz-req" style="margin-top:10px">🗓 <b>Tenés hasta el ${lzFecha(l.limiteEn)}</b> para los ${L.videos.length} videos.</div>`
+    : `<button class="btn" data-lzllego style="margin-top:4px">Me llegó la caja</button><small style="display:block;margin-top:6px">Tocalo cuando la tengas: ahí empieza tu mes.</small>`;
+  const antes = A ? `<div class="lz-vid" style="border:2px solid #0374AD"><b>${A.t}</b><small>${A.d}</small><ul style="margin:0;padding-left:20px">${A.pasos.map(t => `<li>${t}</li>`).join('')}</ul><p style="margin:8px 0 4px">${A.fin}</p>${L.entregas.map(x => lzEntHTML(x, links)).join('')}</div>` : '';
+  const vids = L.videos.map(x => {
+    const v = lzVid(L, x.n), pub = v && v.reel && v.tiktok, ok = v && v.aprobadoEn && !v.cambiosMotivo;
+    const est = !v ? '' : v.cambiosMotivo ? `<b style="color:#B4541E">Te pedimos un cambio:</b> ${lzEsc(v.cambiosMotivo)}`
+      : !ok ? 'En revisión: todavía no lo publiques.'
+      : pub ? `✓ Publicado · ${numero(lzViews(v))} views` : `<b>¡Aprobado!</b> Publicalo en Instagram y TikTok etiquetando a @${lzEsc(CFG.cuentaIg)} y cargá los dos links.`;
+    return `<div class="lz-vid"><b>Video ${x.n}. ${x.t}</b><small>${x.cuando}</small>${x.a}${est ? `<p class="lz-est">${est}</p>` : ''}
+      ${ok ? `<input type="url" data-vig="${x.n}" aria-label="Link del reel, video ${x.n}" placeholder="Link del reel en Instagram" value="${v.reel ? lzEsc(v.reel.url) : ''}">
+      <input type="url" data-vtt="${x.n}" aria-label="Link de TikTok, video ${x.n}" placeholder="Link del video en TikTok" value="${v.tiktok ? lzEsc(v.tiktok.url) : ''}">`
+      : `<input type="url" data-vdr="${x.n}" aria-label="Link de Drive, video ${x.n}" placeholder="Link de Drive con el video" value="${v ? lzEsc(v.drive) : ''}">`}
+      <button class="btn sec" data-vsube="${x.n}" style="width:100%">${ok ? (pub ? 'Cambiar los links' : 'Guardar los links') : v ? (v.cambiosMotivo ? 'Mandar el video corregido' : 'Cambiar el Drive') : 'Mandar a revisión'}</button></div>`;
+  }).join('');
+  return `${llego}${antes}<h3 style="margin:18px 0 0">Tus ${L.videos.length} videos</h3>${vids}`;
+}
+function lzMasHTML(L){
+  return ((L.frases || []).length ? `<details class="lz-broll" style="margin-top:12px"><summary><b>Frases para usar o adaptar</b></summary><ul>${L.frases.map(t => `<li>${t}</li>`).join('')}</ul></details>` : '')
+    + ((L.referencias || []).length ? `<details class="lz-broll" style="margin-top:12px"><summary><b>Videos de referencia</b></summary><ul>${L.referencias.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t} ↗</a></li>`).join('')}</ul></details>` : '')
+    + (L.presentacion ? `<a class="btn sec" href="${L.presentacion}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:12px">Ver la presentación de la campaña</a>` : '');
+}
+function lzBonoHTML(L){
+  if (!L.bonoViews || !L.videos) return '';
+  const v = L.videos.reduce((t, x) => t + lzViews(lzVid(L, x.n)), 0), pubs = L.videos.filter(x => (lzVid(L, x.n) || {}).reel).length, gano = pubs === L.videos.length && v > L.bonoViews.views;
+  return `<div class="lz-barrita"><i style="width:${Math.min(100, v / L.bonoViews.views * 100)}%"></i></div>${gano ? `¡Ganaste el bono de ${pesos(L.bonoViews.monto)}! ` : ''}${numero(v)} de ${numero(L.bonoViews.views)} views entre tus ${L.videos.length} videos.`;
+}
+function lzEngancharVideos(b, L, l, e, err){
+  const ll = b.querySelector('[data-lzllego]');
+  if (ll) ll.addEventListener('click', async () => {
+    ll.disabled = true;
+    try {
+      if (DEMO){ l.recibidoEn = Date.now(); l.limiteEn = l.recibidoEn + L.dias * 864e5; }
+      else { const j = await api('lanz_llego', { lanz: L.id }); if (!j.ok) throw 0; if (j.creadora) D = Object.assign(D, j.creadora); }
+      pintarLanz(e);
+    } catch { ll.disabled = false; err('No se pudo guardar. Probá de nuevo.'); }
+  });
+  b.querySelectorAll('[data-vsube]').forEach(bt => bt.addEventListener('click', async () => {
+    const n = Number(bt.dataset.vsube), v = lzVid(L, n), val = k => { const i = b.querySelector(`[data-${k}="${n}"]`); return i ? i.value.trim() : ''; };
+    const conLinks = !b.querySelector(`[data-vdr="${n}"]`), drive = conLinks ? v.drive : val('vdr'), ig = val('vig'), tiktok = val('vtt');
+    if (!conLinks && (!/^https?:\/\/\S+\.\S+/i.test(drive) || /instagram\.com|tiktok\.com/i.test(drive))) return alert('Pegá el link de Drive (o iCloud, WeTransfer) con tu video.');
+    if (conLinks && !ig && !tiktok) return alert('Pegá el link del reel y el de TikTok.');
+    if (ig && !/instagram\.com\/(reels?|p|tv)\//i.test(ig)) return alert('El link de Instagram tiene que ser el del reel (instagram.com/reel/...).');
+    if (tiktok && !/tiktok\.com\//i.test(tiktok)) return alert('El link de TikTok tiene que ser tiktok.com/...');
+    const antes = bt.textContent; bt.disabled = true; bt.textContent = 'Guardando…';
+    try {
+      if (DEMO){ const x = v || { n: ((D.extras = D.extras || []).length + 1), camp: L.id, campN: n }; if (!v) D.extras.push(x);
+        if (conLinks){ if (ig) x.reel = { url: ig, views: 0 }; if (tiktok) x.tiktok = { url: tiktok, views: 0 }; } else { x.drive = drive; x.cambiosMotivo = null; x.aprobadoEn = null; } }
+      else { const j = await api('entregar_extra', { drive, ig, tiktok, camp: L.id, campN: n }); if (!j.ok) throw 0; D = Object.assign(D, j.creadora); }
+      pintarLanz(e);
+    } catch { bt.disabled = false; bt.textContent = antes; alert('No se pudo subir. Revisá los links y probá de nuevo.'); }
+  }));
+}
 const LANZS = () => (CFG.lanzamientos && CFG.lanzamientos.length ? CFG.lanzamientos : (CFG.lanzamiento ? [CFG.lanzamiento] : []));
 const lzDe = id => (D && D.lanzs && D.lanzs[id]) || (D && CFG.lanzamiento && id === CFG.lanzamiento.id ? D.lanz : null) || null;
 const lzAbierta = L => !!(L && L.abierta && (!L.hasta || hoyAR() <= L.hasta));
@@ -1699,26 +1769,27 @@ function pintarLanz(e){
   if (l && l.estado === 'elegida'){
     const dias = l.dias || {}, links = l.links || {}, hechos = Object.keys(dias).length;
     b.innerHTML = SW + `<h2>¡Quedaste en ${L.titulo}! 🎉</h2>
-      ${l.despachadoEn ? `<div class="lz-req" style="margin-top:10px">📦 <b>Tu producto ya salió.</b>${CFG.diasEnvio ? ` Llega en ${CFG.diasEnvio} días.` : ''}${l.seguimiento ? ` <a href="${l.seguimiento.url}" target="_blank" rel="noopener">Seguilo en ${l.seguimiento.correo} ↗</a>${l.seguimiento.tipo === 'remito' ? `<br><small>En la página elegí «Remito» y poné <b>${l.seguimiento.codigo}</b>.</small>` : ''}` : ''}</div>` : ''}
-      ${L.producto ? `<details class="lz-broll" style="margin-top:12px" open><summary><b>Qué es y qué contar</b></summary>
+      ${l.despachadoEn && !l.recibidoEn ? `<div class="lz-req" style="margin-top:10px">📦 <b>Tu producto ya salió.</b>${CFG.diasEnvio ? ` Llega en ${CFG.diasEnvio} días.` : ''}${l.seguimiento ? ` <a href="${l.seguimiento.url}" target="_blank" rel="noopener">Seguilo en ${l.seguimiento.correo} ↗</a>${l.seguimiento.tipo === 'remito' ? `<br><small>En la página elegí «Remito» y poné <b>${l.seguimiento.codigo}</b>.</small>` : ''}` : ''}</div>` : ''}
+      ${L.videos ? (L.elegida ? `<small style="display:block;margin:8px 0">${L.elegida}</small>` : '') + lzVideosHTML(L, l) : ''}
+      ${L.producto ? `<details class="lz-broll" style="margin-top:12px" ${L.videos ? '' : 'open'}><summary><b>Qué es y qué contar</b></summary>
         <p style="margin:8px 0">${L.producto.que}</p>
         <p style="margin:10px 0 4px"><b>Lo que tiene que quedar claro</b></p><ul>${L.producto.decir.map(t => `<li>${t}</li>`).join('')}</ul>
         <p style="margin:10px 0 4px"><b>Cómo se usa</b> (mostralo así)</p><ol>${L.producto.modo.map(t => `<li>${t}</li>`).join('')}</ol>
         <p style="margin:10px 0 4px"><b>Qué tiene</b></p><ul>${L.producto.activos.map(([n, t]) => `<li><b>${n}</b>: ${t}</li>`).join('')}</ul>
         <p style="margin:10px 0 0"><small>${L.producto.nota}</small></p></details>` : ''}
-      ${L.elegida ? `<small>${L.elegida}</small>` : ''}
+      ${L.elegida && !L.videos ? `<small>${L.elegida}</small>` : ''}
       ${(L.noDecir || []).length ? `<details class="lz-broll" style="margin-top:12px"><summary><b>Lo que no se dice ni se hace</b></summary><ul>${L.noDecir.map(t => `<li>${t}</li>`).join('')}</ul></details>` : ''}
       ${L.semana.length ? `<small>Tu semana: tildá cada día cuando lo grabes. ${hechos} de ${L.semana.length} hechos.</small>` : ''}
       ${L.semana.map((t, i) => `<label class="lz-dia ${dias[i+1] ? 'hecho' : ''}"><input type="checkbox" data-dia="${i+1}" ${dias[i+1] ? 'checked' : ''}><span><b>Día ${i+1}.</b> ${t}</span></label>`).join('')}
-      ${L.entregas.length ? '<h3 style="margin:18px 0 4px">Lo que entregás</h3>' : ''}
-      ${L.entregas.map(x => `<div class="lz-ent"><b>${x.t}</b>${links[x.id] ? ' <span style="color:var(--acento)">✓ cargado</span>' : ''}<small style="display:block;margin-top:2px">${x.a}</small>
-        <input type="url" data-ent="${x.id}" placeholder="Pegá el link acá" value="${links[x.id] ? links[x.id].url.replace(/"/g, '&quot;') : ''}">
-        <button class="btn sec" data-guardar="${x.id}" style="width:100%">${links[x.id] ? 'Cambiar el link' : 'Guardar el link'}</button></div>`).join('')}
+      ${L.videos ? lzMasHTML(L) : ''}
+      ${L.entregas.length && !L.videos ? '<h3 style="margin:18px 0 4px">Lo que entregás</h3>' : ''}
+      ${L.videos ? '' : L.entregas.map(x => lzEntHTML(x, links)).join('')}
       ${(L.broll || []).length ? `<details class="lz-broll" style="margin-top:14px"><summary><b>Ideas de b-roll (opcional)</b></summary><p style="margin:8px 0 0;font-size:.88rem">No tenés que grabarlas: son solo ideas por si te sirven.</p><ul>${L.broll.map(t => `<li>${t}</li>`).join('')}</ul></details>` : ''}
       ${L.gpt ? `<a class="btn sec" href="${L.gpt}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:12px">Armá tus guiones con el GPT</a>` : ''}
-      <div class="lz-gana" style="margin-top:14px">${L.ganas}.${D.codigo ? ` Tu código: <b>${D.codigo}</b>.` : ''}${l.aprobadoEn ? '<br><b>✓ Videos aprobados: ya se te acreditó el pago fijo.</b>' : ''}</div>
+      <div class="lz-gana" style="margin-top:14px">${L.ganas}.${D.codigo ? ` Tu código: <b>${D.codigo}</b>.` : ''}${l.aprobadoEn ? '<br><b>✓ Videos aprobados: ya se te acreditó el pago fijo.</b>' : ''}${lzBonoHTML(L)}</div>
       ${secreto}<p class="r2-err oculto" id="lz-err"></p>`;
     const err = t => { const x = b.querySelector('#lz-err'); x.textContent = t; x.classList.remove('oculto'); };
+    if (L.videos) lzEngancharVideos(b, L, l, e, err);
     b.querySelectorAll('[data-dia]').forEach(inp => inp.addEventListener('change', async () => {
       const n = Number(inp.dataset.dia);
       try {
@@ -1741,10 +1812,11 @@ function pintarLanz(e){
   }
 
   b.innerHTML = SW + `<h2>${L.titulo} · postulate ✨</h2>
-    <small>${L.intro}</small>
+    ${L.foto ? `<img class="lz-foto" src="${L.foto}" alt="${L.titulo}">` : ''}<small>${L.intro}</small>
     <div class="lz-req"><b>Para postularte tenés que…</b><br>${L.requisito}</div>
     <div class="lz-haces">${(L.haces || []).map(t => `<div>${t}</div>`).join('')}</div>
     <div class="lz-gana">${L.ganas}</div>
+    ${L.presentacion ? `<a class="btn sec" href="${L.presentacion}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Ver la presentación de la campaña</a>` : ''}
     <p style="margin:12px 0 0;font-weight:700">${L.fotos.q}</p><small>${L.fotos.a}</small>
     <div class="r2-fotos">${[0,1].map(n => `<label class="r2-slot" data-n="${n}">${LZ.fotos[n] ? `<img src="${LZ.fotos[n]}" alt="Foto ${n+1}">` : ((L.fotos.slots || ['📷 De atrás', '📷 De cerca'])[n])}<input type="file" accept="image/*"></label>`).join('')}</div>
     ${L.preguntas.map(p => `<p class="lz-q">${p.q}</p><div class="lz-ops">${p.ops.map(([id, t]) => `<label><input type="radio" name="lz-${p.id}" value="${id}" ${LZ.resp[p.id] === id ? 'checked' : ''}> ${t}</label>`).join('')}</div>`).join('')}
@@ -2363,7 +2435,7 @@ function pintarExtras(e){
   caja.classList.toggle('oculto', !ok);
   if (!ok) return;
   const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const mios = (D && D.extras) || [];
+  const mios = ((D && D.extras) || []).filter(v => !v.camp);   // los de una campaña se cargan en su bloque
   const ed = EXTRA_N ? mios.find(v => v.n === EXTRA_N) : null;
   const estado = v => v.cambiosMotivo ? `<b style="color:#B4541E">Te pedimos un cambio:</b> ${esc(v.cambiosMotivo)}`
     : !v.aprobadoEn ? 'En revisión: todavía no lo publiques.'
@@ -2376,11 +2448,11 @@ function pintarExtras(e){
   const nomKit = id => ((CFG.opciones || []).find(o => o.id === id) || {}).nom || id;
   caja.innerHTML = `<h2>Más videos</h2>
     <small style="margin-bottom:12px">¿Hiciste otro video? Subilo cuando quieras, todos los que tengas: no hay límite. Lo revisamos y, cuando esté aprobado, lo publicás etiquetando a @${esc(CFG.cuentaIg)}. <b style="color:var(--tx)">Sus vistas suman para tus bonos.</b></small>` +
-    mios.map(v => `<div class="bono"><div class="bono-cab"><b>Video extra ${v.n}${v.kit ? ' · ' + esc(nomKit(v.kit)) : ''}</b><span>${((v.reel ? v.reel.views : 0) + (v.tiktok ? v.tiktok.views : 0)).toLocaleString('es-AR')} vistas</span></div>
+    mios.map((v, i) => `<div class="bono"><div class="bono-cab"><b>Video extra ${i + 1}${v.kit ? ' · ' + esc(nomKit(v.kit)) : ''}</b><span>${((v.reel ? v.reel.views : 0) + (v.tiktok ? v.tiktok.views : 0)).toLocaleString('es-AR')} vistas</span></div>
       <small style="display:block;margin:2px 0 4px">${estado(v)}</small>
       <small>${DRIVES(v.drive).map((u, k, a) => `<a href="${esc(u)}" target="_blank" rel="noopener">Drive${a.length > 1 ? ' ' + (k + 1) : ''}</a>`).join(' · ')}${v.reel ? ` · <a href="${esc(v.reel.url)}" target="_blank" rel="noopener">Reel</a>` : ''}${v.tiktok ? ` · <a href="${esc(v.tiktok.url)}" target="_blank" rel="noopener">TikTok</a>` : ''}
       · <a href="#" class="ex-editar" data-n="${v.n}">${accion(v)}</a></small></div>`).join('') +
-    `<div style="margin-top:12px"><p style="margin:0 0 8px"><b>${ed ? 'Video extra ' + ed.n : 'Subir un video ' + (mios.length ? 'más' : 'extra')}</b></p>
+    `<div style="margin-top:12px"><p style="margin:0 0 8px"><b>${ed ? 'Video extra ' + (mios.indexOf(ed) + 1) : 'Subir un video ' + (mios.length ? 'más' : 'extra')}</b></p>
       ${porGrabar.length > 1 ? `<select id="ex-kit" aria-label="¿De qué producto es el video?" style="width:100%;box-sizing:border-box;margin:0 0 8px"><option value="">¿De qué producto es?</option>${porGrabar.map(y => `<option value="${esc(y.kit)}">${esc(nomKit(y.kit))}</option>`).join('')}</select>` : ''}
       <input id="ex-drive" inputmode="url" placeholder="Link de Drive con el video" value="${ed ? esc(ed.drive) : ''}" style="width:100%;box-sizing:border-box;margin:0 0 8px">
       ${conLinks ? `<input id="ex-ig" inputmode="url" placeholder="Link del reel en Instagram" value="${ed.reel ? esc(ed.reel.url) : ''}" style="width:100%;box-sizing:border-box;margin:0 0 8px">
@@ -2539,16 +2611,17 @@ function pintarPlata(){
   $('#bono-podio').classList.toggle('oculto', !((B.podio || []).length));
   if (!BONO_VIEWS()) { $('#bonos-intro').textContent = 'Además del kit, ganás plata con lo que se venda con tu código. Y cuando terminás una collab podés pedir otro kit y hacer +1.'; $('#tt-intro').textContent = 'El mismo video, en tu cuenta de TikTok. Pegá el link cuando lo subas.'; }
 
-  const ganoViral = B.viralViews > 0 && views >= B.viralViews;
+  const vViral = D.viewsBono ?? views;   // sin los videos de campañas con bono propio
+  const ganoViral = B.viralViews > 0 && vViral >= B.viralViews;
   $('#bono-viral').classList.toggle('ganado', ganoViral);
   $('#bono-viral-monto').textContent = pesos(B.viralMonto);
   $('#bono-viral-cond').textContent = `Si tu reel + tu TikTok pasan las ${numero(B.viralViews)} views.`;
-  $('#bono-viral-barra').style.width = Math.min(100, views / B.viralViews * 100) + '%';
+  $('#bono-viral-barra').style.width = Math.min(100, vViral / B.viralViews * 100) + '%';
   $('#bono-viral-txt').textContent = !publicado
     ? `Se mide sobre tu reel cuando lo publiquemos.`
     : ganoViral
-      ? `¡Lo ganaste! ${numero(views)} views.`
-      : `${numero(views)} de ${numero(B.viralViews)} views.`;
+      ? `¡Lo ganaste! ${numero(vViral)} views.`
+      : `${numero(vViral)} de ${numero(B.viralViews)} views.`;
 
   const RK = D.rankingMes;
   if (RK && !D.posicionMes && RK.puesto) D.posicionMes = RK.puesto;
