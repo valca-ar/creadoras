@@ -1913,6 +1913,8 @@ window.marcarPublicado = ix => {
   }).catch(() => alert('No se pudo guardar el link. Reintentá.'));
 };
 window.resolverEntrega = (ix, ok) => {
+  // 30/12: «Rechazar» cerraba la collab con un solo clic
+  if (!ok && !confirm(`¿Rechazás el video de @${ENTREGAS[ix].ig}?\nQueda «Rechazada» y no sigue en la collab. Si solo hay que corregir algo, usá «Pedir cambios».`)) return;
   if (!DEMO) api('resolver', { id: ENTREGAS[ix].id, decision: ok ? 'aprobar' : 'rechazar' }).catch(() => {});
   ENTREGAS[ix].estado = ok ? 'cumplida' : 'rechazada'; ENTREGAS[ix].cerradaEn = Date.now(); pintarEntregas();
 };
@@ -2549,7 +2551,10 @@ document.addEventListener('click', e => {
   if (!DEMO) api('desbloquear', { id: b.dataset.id }).catch(() => alert('No se pudo desbloquear.'));
 });
 function pintarCreadoras(){
-  const q = ($('#buscar')?.value || '').trim().toLowerCase();
+  // 30/12: busca sin importar los acentos y también por celular
+  const sinAc = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const q = sinAc(($('#buscar')?.value || '').trim()).replace(/^@/, '');
+  const qTel = /^[\d\s+().-]+$/.test(q) ? q.replace(/\D/g, '').slice(-8) : '';
   const PREVIAS = ['iniciada','enviada','en_cola','revisar','por_revisar','descartada','rechazada'];
   const SIN_AVISO = c => c.estado === 'invitada' && !c.avisadaEn;
   const FILTROS = {
@@ -2577,7 +2582,7 @@ function pintarCreadoras(){
   document.querySelector('[data-f=repetidos]')?.classList.toggle('oculto', !nRep && filtroCre !== 'repetidos');
   const lista = CREADORAS
     .filter(pasaFiltro)
-    .filter(c => !q || c.nom.toLowerCase().includes(q) || c.ig.toLowerCase().includes(q))
+    .filter(c => !q || sinAc(c.nom).includes(q) || sinAc(c.ig).includes(q) || (qTel.length >= 6 && String(c.tel || '').replace(/\D/g, '').includes(qTel)))
     .sort((a,b) => {
       const x = a[ordenCre], y = b[ordenCre];
       const cmp = typeof x === 'string' ? x.localeCompare(y) : x - y;
